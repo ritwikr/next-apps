@@ -1045,7 +1045,9 @@
 
       <div class="song-speed" id="songSpeed" role="group" aria-label="Song speed">
         <span class="bpm-label">🐢 Speed</span>
-        <button class="rate-chip" data-rate="0.8" title="Play the whole song at 80% speed (band, sheet and lights)">80%</button>
+        <button class="rate-chip" data-rate="0.5" title="Play the whole song at half speed (band, sheet and lights)">50%</button>
+        <button class="rate-chip" data-rate="0.6" title="Play the whole song at 60% speed">60%</button>
+        <button class="rate-chip" data-rate="0.8" title="Play the whole song at 80% speed">80%</button>
         <button class="rate-chip" data-rate="0.9" title="Play the whole song at 90% speed">90%</button>
         <button class="rate-chip" data-rate="1" title="The band’s own tempo">100%</button>
         <span class="ss-note" id="songSpeedNote"></span>
@@ -1190,7 +1192,7 @@
         <dt>⇣ Follow</dt><dd>On a wide screen (iPad, laptop) the controls sit on the left and the song sheet on the right. While you play, the section you’re on lights up yellow, its squares light up with the beat, finished sections fade, and the sheet scrolls by itself so you can always see what’s now and what’s next. Scroll the sheet yourself and it waits a few seconds before following again. Turn Follow off to scroll freely (<kbd>F</kbd>).</dd>
         <dt>Pasoori (YouTube)</dt><dd>Play along with the real song: the video is the band and the sheet follows it. Play, Pause, Loop and tapping a section all move the video too (so does its own play button). If the lit squares run early or late, nudge with − / +; if the grooves change in the wrong place, move a whole bar. Or tap <b>Tap on the 1</b> four times on the first beat of bars while it plays. <b>Guide cajon</b> plays the transcription quietly along with you. Needs the internet.</dd>
         <dt>🔁 Loop</dt><dd>Repeats one part of the song again and again, with the band, until you stop. Turn it on and the section you’re on loops. Tap a second section to stretch the loop from one to the other (say Pre-chorus → Chorus); tap again to go back to a single section. The looped part is shaded yellow and the bar counter shows which time round you’re on.</dd>
-        <dt>🐢 Speed</dt><dd>Plays the whole song slower — band, groove sheet and lights together — so you can learn a fast song (Night Freight, Calle Sol) before you can play it at full speed. 80% → 90% → 100%. The band sounds a little lower when slowed; that’s normal. Each song remembers its speed. Change it while stopped or paused. Not for Pasoori (the video sets the tempo).</dd>
+        <dt>🐢 Speed</dt><dd>Plays the whole song slower — band, groove sheet and lights together — so you can learn a hard song before you can play it at full speed. Start at 50% or 60%, then 80% → 90% → 100%. The band sounds lower when slowed (at 50% it’s much lower); that’s normal. Each song remembers its speed. Change it while stopped or paused. Not for Pasoori (the video sets the tempo).</dd>
         <dt>⏺ Record</dt><dd>Records you playing with the band, so you can hear how it really sounds. Turn it on (or press <kbd>R</kbd>) and allow the mic once. Everything from Play until you pause or stop becomes one take, and works with 🔁 Loop too. Each take appears under the buttons with a player and <b>⤓ Save</b>. The last five stay until you close the page. Nothing is uploaded. Headphones give the cleanest take; on speakers the mic hears the band as well. The band in the take is lined up with your hits using the Timing check calibration. With Pasoori the take is mic only.</dd>
         <dt>Next up</dt><dd>In the last bar of each section the next groove appears faintly under the grid.</dd>
         <dt>Full band</dt><dd>All six of our own songs are fully arranged: the band plays its own part in every section — quieter verses, bigger choruses, solos, stops and a final chord.</dd>
@@ -3032,8 +3034,10 @@ var songPausedBar = null;   // Pause: the bar to carry on from (null = not pause
 const SONG_RATE_KEY = 'cajon-song-speed';
 var songRates = (function(){ try{ return JSON.parse(localStorage.getItem(SONG_RATE_KEY) || '{}') || {}; }catch(e){ return {}; } })();
 var songRateReal = 1;
-function songRateFor(s){ if(!s || s.youtube || !s.audio) return 1; const r = +(songRates || {})[s.title]; return (r === 0.8 || r === 0.9) ? r : 1; }
-function songTargetBpm(s){ return Math.round(s.bpm * songRateFor(s)); }
+const SONG_RATES = [0.5, 0.6, 0.8, 0.9];
+function songRateFor(s){ if(!s || s.youtube || !s.audio) return 1; const r = +(songRates || {})[s.title]; return SONG_RATES.includes(r) ? r : 1; }
+// Tempo can't go below 40 bpm, so a slow song at 50% plays at 40 (e.g. Slow Tide: 40 of 72).
+function songTargetBpm(s){ return Math.max(40, Math.round(s.bpm * songRateFor(s))); }
 var songNowIdx = -1;        // the bar being heard right now
 // Loop: sections loopA..loopB repeat until stopped. The anchor says which song bar
 // is heard at audio time songAnchorT — it moves every time the loop jumps back.
@@ -3662,7 +3666,7 @@ function songSpeedUI(){
     c.classList.toggle('active', +c.dataset.rate === r);
     c.disabled = on;
   });
-  document.getElementById('songSpeedNote').textContent = on ? 'Stop or pause to change speed.' : (r < 1 ? songTargetBpm(s) + ' bpm instead of ' + s.bpm + ' · the band sounds a little lower' : '');
+  document.getElementById('songSpeedNote').textContent = on ? 'Stop or pause to change speed.' : (r < 1 ? songTargetBpm(s) + ' bpm instead of ' + s.bpm + (r <= 0.6 ? ' · the band sounds much lower' : ' · the band sounds a little lower') : '');
 }
 document.querySelectorAll('#songSpeed .rate-chip').forEach(c => c.addEventListener('click', () => {
   if(isPlaying && playSource === 'song') return;
