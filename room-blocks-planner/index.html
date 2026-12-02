@@ -104,8 +104,9 @@
   .wallseg button[aria-pressed="true"]{background:var(--teal);color:var(--teal-ink)}
   .moderow .spacer{flex:1 1 auto}
   .roomdims{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.78rem;color:var(--muted)}
-  .roomdims input{width:52px;font-family:inherit;font-weight:800;font-size:.8rem;border:2px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--paper);color:var(--ink);text-align:center}
+  .roomdims input{width:60px;font-family:inherit;font-weight:800;font-size:.8rem;border:2px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--paper);color:var(--ink);text-align:center}
   .roomdims label{color:var(--muted)}
+  .ceil-ic{display:flex;color:var(--muted)} .ceil-ic svg{width:17px;height:17px;display:block}
   .mini{font-family:inherit;font-weight:800;font-size:.76rem;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;cursor:pointer;white-space:nowrap}
   .mini.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .mini:disabled{opacity:.4;cursor:default}
@@ -305,11 +306,17 @@
     <div class="spacer"></div>
     <div class="roomdims" id="roomdims">
       <label>Room</label>
-      <input type="number" id="roomW" min="6" max="60" step="1" value="19" title="Room width (feet)">
+      <input type="number" id="roomW" min="6" max="60" step="any" value="19" title="Room width (feet)">
       <span>×</span>
-      <input type="number" id="roomH" min="6" max="60" step="1" value="26" title="Room depth (feet)">
+      <input type="number" id="roomH" min="6" max="60" step="any" value="26" title="Room depth (feet)">
       <span>ft</span>
       <button class="mini icon" id="rotateRoom" title="Rotate the whole room 90°" style="margin-left:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8"/><path d="M21 3v5h-5"/></svg><span>90°</span></button>
+    </div>
+    <div class="roomdims" id="ceildims" title="How high the ceiling is (feet)">
+      <span class="ceil-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16M4 21h16M12 6v12M9 9l3-3 3 3M9 15l3 3 3-3"/></svg></span>
+      <label for="roomZ">Ceiling</label>
+      <input type="number" id="roomZ" min="7" max="40" step="0.5" value="9" title="Ceiling height (feet)">
+      <span>ft</span>
     </div>
     <button class="mini icon" id="undoBtn" title="Undo (Ctrl/⌘ Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span class="ml">Undo</span></button>
     <button class="mini icon" id="redoBtn" title="Redo (Ctrl/⌘ ⇧ Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg><span class="ml">Redo</span></button>
@@ -346,7 +353,7 @@
 
       <div class="furnipanel">
         <button class="furni-master" id="furniMaster" aria-expanded="true" title="Show / hide furniture">
-          <span class="agebadge">Furniture · ages 3–4</span>
+          <span class="agebadge">Furniture</span>
           <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div id="furniBody">
@@ -372,6 +379,9 @@
       <div class="cheat-card"><h3>↩️ Oops!</h3><p><b>Ctrl/⌘ + Z</b> undoes anything. Did it again by mistake? <b>Ctrl/⌘ + Shift + Z</b> redoes.</p></div>
       <div class="cheat-card"><h3>🪄 Copy magic</h3><p><b>Ctrl/⌘ + C</b> to copy, <b>Ctrl/⌘ + V</b> to paste, <b>Ctrl/⌘ + D</b> to make a twin.</p></div>
       <div class="cheat-card"><h3>🧱 Wall views</h3><p>You're standing in the <b>middle of the room</b> looking at a wall. You only see the stuff in front of you — and you can only change what you can see!</p></div>
+      <div class="cheat-card"><h3>💃 Ready-made rooms</h3><p>Tap <b>＋</b> and pick <b>Dance studio</b> to start in the real room — walls, columns and door are already there. Change the <b>Ceiling</b> height in the box at the top.</p></div>
+      <div class="cheat-card"><h3>🎪 Keep it clear</h3><p><b>Aerial silks</b> and <b>hoops</b> need 5 ft of space all round. If a wall, column or anything else gets inside the dashed circle, it turns red and says <b>too close!</b></p></div>
+      <div class="cheat-card"><h3>🪞 Up on the wall</h3><p>Mirrors, barres and speakers stick to the walls — drag them along a wall, or to another wall. In <b>Wall views</b>, drag them up or down to the right height.</p></div>
       <div class="cheat-card"><h3>🪟 Make it grow</h3><p>Pick a window and tap <b>+</b> on Width or Height. Beams and columns get their own size boxes too.</p></div>
       <div class="cheat-card kbd-card"><h3>⌨️ Secret keys</h3>
         <div class="kbd-grid">
@@ -379,7 +389,7 @@
           <span><kbd>↑↓←→</kbd> nudge</span><span><kbd>Shift</kbd>+drag box</span>
           <span><kbd>Del</kbd> remove</span><span><kbd>Esc</kbd> stop</span>
           <span><kbd>Ctrl/⌘</kbd>+<kbd>A</kbd> all</span><span><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd> undo</span>
-          <span><kbd>Space</kbd>+drag pan</span>
+          <span><kbd>Space</kbd>+drag pan</span><span><kbd>Shift</kbd>+drag a thing: straight line</span>
         </div>
       </div>
     </div>
@@ -399,6 +409,13 @@
   </div>
 </div>
 
+<div class="files" id="newRoom" aria-hidden="true" role="dialog" aria-label="Start a new room">
+  <div class="files-inner">
+    <div class="files-top"><h2>Start a new room</h2><button class="files-btn" id="newRoomClose">Cancel</button></div>
+    <p class="files-sub">Start with an empty room, or with a real space that's ready to design.</p>
+    <div class="files-list" id="presetList"></div>
+  </div>
+</div>
 <div class="files" id="files" aria-hidden="true" role="dialog" aria-label="All your rooms">
   <div class="files-inner">
     <div class="files-top"><h2>All your rooms</h2><button class="files-btn" id="filesNew">＋ New room</button><button class="files-btn" id="filesClose">Done</button></div>
@@ -573,8 +590,163 @@ var CATALOG={
       return s; },
     elevFront:function(){ return '<rect x="0" y="0" width="8" height="0.8" rx="0.05" fill="#7c7688" stroke="#4a4557" stroke-width="1.4" vector-effect="non-scaling-stroke"/>'; },
     elevSide:function(){ return '<rect x="0" y="0" width="0.8" height="0.8" rx="0.05" fill="#7c7688" stroke="#4a4557" stroke-width="1.4" vector-effect="non-scaling-stroke"/>'; }
+  },
+
+  /* ---- Dance & aerial (real, grown-up sizes) ----
+     zone:true  = an aerial rig with a round "keep clear" circle (radius ZONE_R ft). Hangs floor→ceiling.
+     liveH:true = the wall-view drawing is given the real height to fill (elevFront(H)), so it never stretches. */
+  silks:{
+    name:"Aerial silks", sub:"5 ft clear all round", dims:"10 ft circle",
+    fw:10, fd:10, ew:10, eh:9, wall:false, zone:true, fullH:true, liveH:true, round:true,
+    plan:function(warn){ var s='';
+      s+=R(1,2.5,8,5,0.3,FSOFT); s+=R(1.3,2.8,7.4,4.4,0.2,'none');            // crash mat (8 x 5)
+      s+='<path d="M4.82 5 C4.3 5.7 4.1 6.3 3.95 6.9 L4.45 7.0 C4.6 6.4 4.8 5.8 5 5.2 Z" fill="'+SILK+'" stroke="'+FINK+'" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';   // two fabric tails
+      s+='<path d="M5.18 5 C5.7 5.7 5.9 6.3 6.05 6.9 L5.55 7.0 C5.4 6.4 5.2 5.8 5 5.2 Z" fill="'+SILK+'" stroke="'+FINK+'" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';  //   spread on the mat
+      s+=C(5,5,0.3,FINK);                                                        // rig point above
+      return zonePlan(warn,s,"SILKS"); },
+    elevFront:function(H){ return silksElev(H,8); },
+    elevSide:function(H){ return silksElev(H,5); }
+  },
+  hoop:{
+    name:"Aerial hoop", sub:"5 ft clear all round", dims:"10 ft circle",
+    fw:10, fd:10, ew:10, eh:9, wall:false, zone:true, fullH:true, liveH:true, round:true,
+    plan:function(warn){ var s='';
+      s+=R(2,2,6,6,0.3,FSOFT); s+=R(2.3,2.3,5.4,5.4,0.2,'none');                 // crash mat (6 x 6)
+      s+='<circle cx="5" cy="5" r="1.5" fill="none" stroke="'+FINK+'" stroke-width="3.2" vector-effect="non-scaling-stroke"/>';   // the hoop ring
+      s+='<circle cx="5" cy="5" r="1.5" fill="none" stroke="'+SILK+'" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
+      s+=C(5,5,0.3,FINK);
+      return zonePlan(warn,s,"HOOP"); },
+    elevFront:function(H){ return hoopElev(H); },
+    elevSide:function(H){ return hoopElev(H); }
+  },
+  dancefloor:{
+    name:"Dance floor", sub:"sprung floor", dims:"20 × 15 ft",
+    fw:20, fd:15, ew:20, eh:0.2, wall:false, under:true,
+    plan:function(){ var s='';
+      s+=R(0,0,20,15,0.3,FSOFT);
+      for(var x=5;x<20;x+=5) s+='<line x1="'+x+'" y1="0.2" x2="'+x+'" y2="14.8" stroke="'+FINK+'" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="5 4" opacity="0.5"/>';   // floor rolls
+      s+='<text x="10" y="7.9" font-size="1.1" text-anchor="middle" fill="'+FINK+'" opacity="0.55" font-family="Gotham Rounded,Nunito,system-ui,sans-serif" font-weight="900">dance floor</text>';
+      return s; },
+    elevFront:function(){ return R(0,0,20,0.2,0.05,FSOFT); },
+    elevSide:function(){ return R(0,0,15,0.2,0.05,FSOFT); }
+  },
+  stretchmat:{
+    name:"Stretch mat", sub:"warm-ups", dims:"6 × 2 ft",
+    fw:6, fd:2, ew:6, eh:0.15, wall:false, under:true,
+    plan:function(){ return R(0,0,6,2,0.3,FSOFT)+R(0.18,0.18,5.64,1.64,0.2,'none'); },
+    elevFront:function(){ return R(0,0,6,0.15,0.06,FSOFT); },
+    elevSide:function(){ return R(0,0,2,0.15,0.06,FSOFT); }
+  },
+  mirror:{
+    name:"Wall mirror", sub:"on the wall", dims:"6 × 7 ft",
+    fw:6, fd:0.3, ew:6, eh:7, wall:true, wallFix:true, mountY:4.5,
+    plan:function(){ return R(0,0,6,0.3,0.03,MIRROR)+L(0.1,0.24,5.9,0.24); },
+    elevFront:function(){ var s='';
+      s+=R(0,0,6,7,0.05,MIRROR); s+=R(0.14,0.14,5.72,6.72,0.03,'none');
+      s+=GLINT(0.7,2.2,2.4,0.6)+GLINT(0.9,3.4,3.6,0.8)+GLINT(3.6,6.5,5.4,4.8);   // shine
+      return s; },
+    elevSide:function(){ return R(0,0,0.3,7,0.03,MIRROR); }
+  },
+  barre:{
+    name:"Ballet barre", sub:"on the wall · 2 heights", dims:"8 ft long",
+    fw:8, fd:0.75, ew:8, eh:1.3, wall:true, wallFix:true, mountY:3.05,
+    plan:function(){ var s='';
+      [0.5,3.91,7.32].forEach(function(x){ s+=R(x,0,0.18,0.6,0.03,FCOL); });   // brackets
+      s+=R(0.05,0.46,7.9,0.22,0.11,FCOL);                                         // rail
+      return s; },
+    elevFront:function(){ var s='';
+      [0.55,3.95,7.35].forEach(function(x){ s+=R(x,0,0.1,1.3,0.02,FCOL); });
+      s+=R(0,0.04,8,0.17,0.08,FCOL); s+=R(0,0.94,8,0.17,0.08,FCOL);            // top rail ~3.6 ft, low rail ~2.7 ft
+      return s; },
+    elevSide:function(){ var s='';
+      s+=R(0,0,0.1,1.3,0.02,FCOL); s+=L(0.1,0.13,0.55,0.13); s+=L(0.1,1.03,0.55,1.03);
+      s+=C(0.62,0.13,0.09,FCOL); s+=C(0.62,1.03,0.09,FCOL);
+      return s; }
+  },
+  bench:{
+    name:"Bench", sub:"seats 3", dims:"5 × 1.4 ft",
+    fw:5, fd:1.4, ew:5, eh:1.5, wall:false,
+    plan:function(){ return R(0,0,5,1.4,0.1,FCOL)+L(0.1,0.47,4.9,0.47)+L(0.1,0.93,4.9,0.93); },
+    elevFront:function(){ var s='';
+      s+=R(0,0,5,0.28,0.06,FCOL);
+      s+=R(0.3,0.28,0.18,1.22,0); s+=R(4.52,0.28,0.18,1.22,0); s+=R(0.48,0.95,4.04,0.1,0);
+      return s; },
+    elevSide:function(){ return R(0,0,1.4,0.28,0.06,FCOL)+R(0.15,0.28,0.16,1.22,0)+R(1.09,0.28,0.16,1.22,0); }
+  },
+  speaker:{
+    name:"Wall speaker", sub:"on the wall", dims:"1 × 1.7 ft",
+    fw:1.1, fd:0.8, ew:1.1, eh:1.7, wall:true, wallFix:true, mountY:7.5,
+    plan:function(){ return R(0,0,1.1,0.8,0.08,SPK)+R(0.1,0.6,0.9,0.12,0.03,SPK2); },
+    elevFront:function(){ var s='';
+      s+=R(0,0,1.1,1.7,0.1,SPK);
+      s+=C(0.55,0.42,0.17,SPK2); s+=C(0.55,1.1,0.36,SPK2); s+=C(0.55,1.1,0.13,SPK);
+      return s; },
+    elevSide:function(){ return R(0,0,0.8,1.7,0.08,SPK); }
+  },
+  musicdesk:{
+    name:"Music desk", sub:"laptop + sound", dims:"3 × 2 ft",
+    fw:3, fd:2, ew:3, eh:3.25, wall:false,
+    plan:function(){ return R(0,0,3,2,0.08,FCOL)+R(0.8,0.45,1.4,0.95,0.06,FSOFT)+L(0.8,0.92,2.2,0.92); },
+    elevFront:function(){ var s='';
+      s+=R(0.9,0,1.2,0.68,0.05,SPK);                                             // laptop screen
+      s+=R(0,0.72,3,0.14,0.03,FCOL);                                             // desk top (2.5 ft high)
+      s+=R(0.12,0.86,0.14,2.39,0); s+=R(2.74,0.86,0.14,2.39,0);
+      return s; },
+    elevSide:function(){ var s='';
+      s+=R(0.95,0,0.08,0.7,0.02,SPK);
+      s+=R(0,0.72,2,0.14,0.03,FCOL);
+      s+=R(0.12,0.86,0.14,2.39,0); s+=R(1.74,0.86,0.14,2.39,0);
+      return s; }
+  },
+  costumes:{
+    name:"Costume rack", sub:"on wheels", dims:"4 × 1.8 ft",
+    fw:4, fd:1.8, ew:4, eh:5.5, wall:false,
+    plan:function(){ var s='';
+      s+=R(0,0,0.25,1.8,0.05,FCOL); s+=R(3.75,0,0.25,1.8,0.05,FCOL);            // feet
+      for(var x=0.7;x<3.4;x+=0.38) s+=L(x,0.35,x,1.45);                          // hangers
+      s+=R(0.1,0.82,3.8,0.16,0.08,FCOL);                                         // rail
+      return s; },
+    elevFront:function(){ var s='';
+      s+=R(0.1,0,0.14,5.15,0); s+=R(3.76,0,0.14,5.15,0); s+=R(0,0,4,0.16,0.08,FCOL);
+      for(var i=0;i<5;i++){ var x=0.55+i*0.62; s+='<path d="M'+x+' 0.3 L'+(x+0.5)+' 0.3 L'+(x+0.62)+' 3.4 L'+(x-0.12)+' 3.4 Z" fill="'+FSOFT+'" stroke="'+FINK+'" stroke-width="1.2" vector-effect="non-scaling-stroke"/>'; }
+      s+=R(0,5.0,4,0.15,0); s+=C(0.22,5.3,0.18,FINK); s+=C(3.78,5.3,0.18,FINK);
+      return s; },
+    elevSide:function(){ var s='';
+      s+=R(0.83,0,0.14,5.15,0);
+      s+='<path d="M0.6 0.3 L1.2 0.3 L1.35 3.4 L0.45 3.4 Z" fill="'+FSOFT+'" stroke="'+FINK+'" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+      s+=R(0,5.0,1.8,0.15,0); s+=C(0.22,5.3,0.18,FINK); s+=C(1.58,5.3,0.18,FINK);
+      return s; }
   }
 };
+/* ---- dance & aerial helpers ---- */
+var SILK='#BDBDBD', MIRROR='#DCE6EC', SPK='#2B2B2B', SPK2='#575757';
+var ZONE_R=5;                       // aerial "keep clear" radius, feet (10 ft circle)
+function GLINT(x1,y1,x2,y2){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"/>'; }
+// the round keep-clear zone drawn under an aerial rig (plan view, 12 x 12 box); warn = something is inside it
+function zonePlan(warn,inner,label){ var col=warn?'#E0474C':FINK, s='', font=' text-anchor="middle" font-family="Gotham Rounded,Nunito,system-ui,sans-serif" font-weight="900"';
+  s+='<circle cx="5" cy="5" r="4.95" fill="'+(warn?'rgba(224,71,76,0.14)':'rgba(0,0,0,0.045)')+'" stroke="'+col+'" stroke-width="'+(warn?2:1.4)+'" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/>';
+  s+=inner;
+  if(label) s+='<text x="5" y="1.75" font-size="0.72" letter-spacing="0.08" fill="'+FINK+'"'+font+'>'+label+'</text>';
+  s+='<text x="5" y="9.05" font-size="0.6" fill="'+col+'"'+font+'>'+(warn?'too close!':'keep clear')+'</text>';
+  return s;
+}
+// wall view: keep-clear band, ceiling rig, two fabric tails pooling on a crash mat (matW wide). H = height to fill.
+function silksElev(H,matW){ var s='', mh=0.67, fl=H-mh;
+  s+='<rect x="0" y="0" width="10" height="'+H+'" fill="rgba(0,0,0,0.035)" stroke="'+FINK+'" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="6 4" opacity="0.6"/>';
+  s+=R(4.5,0,1,0.22,0.04,FINK); s+=L(5,0.22,5,0.8); s+=R(4.78,0.8,0.44,0.4,0.12,FCOL);   // rig + figure-8
+  s+='<path d="M4.86 1.2 L4.98 1.2 L4.62 '+fl+' L4.15 '+fl+' Z" fill="'+SILK+'" stroke="'+FINK+'" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+  s+='<path d="M5.02 1.2 L5.14 1.2 L5.85 '+fl+' L5.38 '+fl+' Z" fill="'+SILK+'" stroke="'+FINK+'" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+  s+=R(3.8,fl-0.24,2.4,0.26,0.12,SILK);                                                  // fabric pooled on the mat
+  s+=R((10-matW)/2,fl,matW,mh,0.12,FSOFT);                                               // crash mat
+  return s;
+}
+function hoopElev(H){ var s='', mh=0.67, fl=H-mh, cy=H-5;      // hoop centre 5 ft above the floor
+  s+='<rect x="0" y="0" width="10" height="'+H+'" fill="rgba(0,0,0,0.035)" stroke="'+FINK+'" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="6 4" opacity="0.6"/>';
+  s+=R(4.5,0,1,0.22,0.04,FINK); s+=L(5,0.22,5,cy-2.3); s+=L(5,cy-2.3,4.7,cy-1.45); s+=L(5,cy-2.3,5.3,cy-1.45);
+  s+=C(5,cy,1.5,'none'); s+=C(5,cy,1.38,'none');
+  s+=R(2,fl,6,mh,0.12,FSOFT);
+  return s;
+}
 function groupElev(){ var s='';
   s+=R(0.5,0.5,5.0,0.24,0.06,FCOL);
   s+=R(1.1,0.74,0.16,0.85,0); s+=R(4.74,0.74,0.16,0.85,0);
@@ -582,7 +754,7 @@ function groupElev(){ var s='';
   s+=R(3.7,0.95,0.7,0.6,0.08,FSOFT); s+=R(4.85,0.95,0.65,0.6,0.08,FSOFT);
   return s;
 }
-var CATORDER=["chowki","desk2","group","rug","cupboard","cubbies","shoerack","tv","column","beam"];
+var CATORDER=["chowki","desk2","group","rug","cupboard","cubbies","shoerack","tv","silks","hoop","dancefloor","stretchmat","mirror","barre","bench","speaker","musicdesk","costumes","column","beam"];
 
 /* =========================================================================
    STATE  — projects (tabs), each with room + openings + furniture + wall items
@@ -633,6 +805,7 @@ function liveProjects(){ return state.projects.filter(function(p){ return !inBin
 function binDaysLeft(p){ return Math.max(1, Math.ceil((p.binnedAt + binDays()*864e5 - Date.now())/864e5)); }
 function emptyOldBin(){ var n=state.projects.length, now=Date.now(); state.projects=state.projects.filter(function(p){ return !(inBin(p) && now-p.binnedAt >= binDays()*864e5); }); return state.projects.length!==n; }
 function save(){
+  fixWallItems(active());
   try{ NextAccount.setItem(KEY, JSON.stringify({ projects:state.projects, activeId:state.activeId, seq:state.seq })); }catch(e){}
 }
 function load(){
@@ -677,10 +850,38 @@ function itemBBox(it){
   return {minx:Math.min.apply(0,xs), maxx:Math.max.apply(0,xs), miny:Math.min.apply(0,ys), maxy:Math.max.apply(0,ys)};
 }
 function pointInItem(it,wx,wy){
+  if(CATALOG[it.type].zone) return Math.hypot(wx-it.x,wy-it.y) <= fW(it)/2+0.05;   // aerial rigs: the round keep-clear circle
   // transform point into item local (unrotated) frame
   var dx=wx-it.x, dy=wy-it.y; var r=rot(dx,dy,-(it.rot||0));
   return Math.abs(r.x)<=fW(it)/2+0.05 && Math.abs(r.y)<=fD(it)/2+0.05;
 }
+// shortest distance from a point to an item's footprint (0 if inside)
+function distToItem(it,px,py){
+  var r=rot(px-it.x,py-it.y,-(it.rot||0));
+  return Math.hypot(Math.max(Math.abs(r.x)-fW(it)/2,0), Math.max(Math.abs(r.y)-fD(it)/2,0));
+}
+// is a wall, column or piece of furniture inside this aerial rig's keep-clear circle?
+function zoneRadius(it){ return ZONE_R*sc(it); }
+function zoneClash(p,it){ var R=zoneRadius(it)-0.05;
+  if(it.x<R || it.y<R || p.room.w-it.x<R || p.room.h-it.y<R) return true;
+  return p.furniture.some(function(o){ if(o===it) return false; var f=CATALOG[o.type];
+    if(!f || f.flat || f.under || f.ceiling) return false;          // floors, mats and overhead beams are fine
+    if(f.zone) return Math.hypot(o.x-it.x,o.y-it.y) < R+zoneRadius(o)-0.05;   // two rigs each need their own circle
+    return distToItem(o,it.x,it.y) < R; });
+}
+// wall-fixed things (mirror, barre, speaker) always sit flat against the nearest wall, facing into the room,
+// like doors and windows. Picks the wall that needs the smallest move, so they don't jump walls at corners.
+function snapToWall(p,it){ var W=p.room.w, H=p.room.h, hw=fW(it)/2, hd=fD(it)/2;
+  function cl(v,L){ return L<2*hw ? L/2 : clamp(v,hw,L-hw); }
+  var c=[{x:cl(it.x,W),y:hd,rot:0},{x:cl(it.x,W),y:H-hd,rot:180},{x:W-hd,y:cl(it.y,H),rot:90},{x:hd,y:cl(it.y,H),rot:270}];
+  var best=c[0], bd=1e9; c.forEach(function(o){ var d=Math.hypot(o.x-it.x,o.y-it.y); if(d<bd-1e-6){ bd=d; best=o; } });
+  it.x=best.x; it.y=best.y; it.rot=best.rot;
+}
+function fixWallItems(p){ if(p) p.furniture.forEach(function(it){ var f=CATALOG[it.type]; if(f&&f.wallFix) snapToWall(p,it); }); }
+// plan drawing order: floors & mats underneath, then keep-clear circles, then everything else
+function layerOf(it){ var f=CATALOG[it.type]; return (f.flat||f.under)?0:(f.zone?1:2); }
+function planOrder(p){ return p.furniture.map(function(it,i){ return {it:it,i:i}; })
+  .sort(function(a,b){ return layerOf(a.it)-layerOf(b.it) || a.i-b.i; }).map(function(o){ return o.it; }); }
 
 /* opening geometry in plan (returns endpoints + normal) */
 function openingSeg(p,o){
@@ -713,7 +914,9 @@ function projectToWall(p,it,w){
 function itemZ(it){ var f=CATALOG[it.type];
   if(f.ceiling){ var p=active(); return Math.max(0, (p?p.wallH:9) - fEH(it)); }   // beams ALWAYS hang from the ceiling
   if(it.z!=null) return it.z;
-  return f.mountY!=null ? Math.max(0, f.mountY - fEH(it)/2) : 0;
+  if(f.mountY==null) return 0;
+  var pa=active(), top=(pa?pa.wallH:9)-fEH(it);
+  return Math.max(0, Math.min(top, f.mountY - fEH(it)/2));
 }
 
 /* place a new item so it touches wall w at along-coordinate u, facing into the room */
@@ -773,6 +976,11 @@ function zoomAt(sx,sy,factor){
 /* =========================================================================
    RENDER
    ========================================================================= */
+// feet → "41 ft 9 in" (rooms can be measured to the inch)
+function ftIn(v){ var t=Math.round(v*12); return {f:Math.floor(t/12), i:t%12}; }
+function ftLabel(v){ var a=ftIn(v); return a.i ? a.f+" ft "+a.i+" in" : a.f+" ft"; }
+function ftShort(v){ var a=ftIn(v); return a.i ? a.f+"′"+a.i+"″" : String(a.f); }
+function sizeLabel(p){ var w=p.room.w, h=p.room.h; return (ftIn(w).i||ftIn(h).i) ? ftShort(w)+" × "+ftShort(h) : w+"×"+h+" ft"; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
 function renderPaneNow(){
@@ -799,7 +1007,7 @@ function renderPlan(p){
   s+=gl;
 
   // furniture (draw before walls so walls sit on top edge cleanly)
-  p.furniture.forEach(function(it){ s+=furnPlanNode(it, selHas(it.id)); });
+  planOrder(p).forEach(function(it){ s+=furnPlanNode(it, selHas(it.id)); });
 
   // walls (four thick strokes) with gaps for openings drawn as breaks
   s+=wallsWithOpenings(p);
@@ -821,7 +1029,8 @@ function marqueeNorm(){ return {x0:Math.min(marquee.x0,marquee.x1), y0:Math.min(
 function furnPlanNode(it, selected){
   var f=CATALOG[it.type], s=sc(it), gsx=fW(it)/f.fw, gsy=fD(it)/f.fd;
   var g='<g transform="translate('+it.x+','+it.y+') rotate('+(it.rot||0)+') scale('+gsx+','+gsy+')">';
-  g+='<g transform="translate('+(-f.fw/2)+','+(-f.fd/2)+')">'+f.plan()+'</g>';
+  var warn = f.zone && zoneClash(active(), it);
+  g+='<g transform="translate('+(-f.fw/2)+','+(-f.fd/2)+')">'+f.plan(warn)+'</g>';
   g+='</g>';
   var b=itemBBox(it);
   if(selected){
@@ -905,8 +1114,8 @@ function rulerNodes(p){
   for(var y=0;y<=H;y++){ var big2=(y%5===0); s+='<line x1="'+(-off)+'" y1="'+y+'" x2="'+(-off+(big2?0.6:0.3))+'" y2="'+y+'" stroke="var(--ruler)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>'; if(big2) s+=txt(-off-0.3, y+0.28, String(y), 0.9,"end","var(--ruler)"); }
   s+='<line x1="'+(-off)+'" y1="0" x2="'+(-off)+'" y2="'+H+'" stroke="var(--ruler)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
   // dimension labels
-  s+=txt(W/2, -off-1.1, p.room.w+" ft", 1.25,"middle","var(--ink)","900");
-  s+='<g transform="translate('+(-off-1.4)+','+(H/2)+') rotate(-90)">'+txt(0,0.3, p.room.h+" ft",1.25,"middle","var(--ink)","900")+'</g>';
+  s+=txt(W/2, -off-1.1, ftLabel(p.room.w), 1.25,"middle","var(--ink)","900");
+  s+='<g transform="translate('+(-off-1.4)+','+(H/2)+') rotate(-90)">'+txt(0,0.3, ftLabel(p.room.h),1.25,"middle","var(--ink)","900")+'</g>';
   return s;
 }
 function scaleBar(x,y){
@@ -966,14 +1175,16 @@ function renderElevation(p,w,opts){
   // items first (back) and centre-side items last (front).
   var half=perpDim(p,w)/2 + 0.02;
   var proj=[];
-  p.furniture.forEach(function(it){ var r=elevRect(p,it,w); if(r.depth>half) return; r.it=it; proj.push(r); });
+  p.furniture.forEach(function(it){ var r=elevRect(p,it,w); if(r.depth>half && !CATALOG[it.type].zone) return; r.it=it; proj.push(r); });   // aerial rigs show in every wall view
   proj.sort(function(a,b){ return a.depth-b.depth; });
   proj.forEach(function(r){
     var f=CATALOG[r.it.type], s2=sc(r.it);
-    var draw = r.face==="side" && f.elevSide ? f.elevSide() : f.elevFront();
     var nativeW = r.face==="side" ? f.fd : f.ew;
     var sx = r.uw/nativeW;
     var vs = r.eh/f.eh;                               // maps native drawing height to the drawn height
+    var hArg;                                          // liveH items draw at the real height instead of stretching
+    if(f.liveH){ vs=sx; hArg=r.eh/sx; }
+    var draw = r.face==="side" && f.elevSide ? f.elevSide(hArg) : f.elevFront(hArg);
     s+='<g opacity="0.96" transform="translate('+r.x0+','+r.top+') scale('+sx+','+vs+')">'+draw+'</g>';
     if(selHas(r.it.id)) s+=selBox(r.x0,r.top,r.uw,r.eh);
     if(s2!==1 && !isStruct(r.it)) s+=scaleBadge(r.x0+r.uw, r.top, s2, 0.62);
@@ -983,7 +1194,7 @@ function renderElevation(p,w,opts){
   s+=elevRuler(len,Hh);
   var names={N:"North wall",E:"East wall",S:"South wall",W:"West wall"};
   if(!noTitle) s+=txt(len/2, -2.35, names[w], 0.82,"middle","var(--ink)","900");
-  s+=txt(len/2, Hh+1.75, len+" ft wide", 0.62,"middle","var(--muted)");
+  s+=txt(len/2, Hh+1.75, ftLabel(len)+" wide · "+ftLabel(Hh)+" high", 0.62,"middle","var(--muted)");
   if(placing){ s+='<g class="ghost" opacity="0.55"></g>'; }
   if(marquee) s+=marqueeRect();
   return s;
@@ -1000,7 +1211,9 @@ function openingElevRange(p,o,w){
 function elevRuler(len,Hh){ var s=""; var off=1.15, fs=0.58;
   for(var x=0;x<=len;x++){ var big=(x%5===0); s+='<line x1="'+x+'" y1="'+(-off)+'" x2="'+x+'" y2="'+(-off+(big?0.45:0.24))+'" stroke="var(--ruler)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>'; if(big) s+=txt(x,-off-0.22,String(x),fs,"middle","var(--ruler)"); }
   s+='<line x1="0" y1="'+(-off)+'" x2="'+len+'" y2="'+(-off)+'" stroke="var(--ruler)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
-  for(var y=0;y<=Hh;y++){ var big2=(y%5===0)||y===Hh; s+='<line x1="'+(-off)+'" y1="'+y+'" x2="'+(-off+(big2?0.45:0.24))+'" y2="'+y+'" stroke="var(--ruler)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>'; if(y%5===0||y===Hh) s+=txt(-off-0.22, y+0.18, String(Hh-y), fs,"end","var(--ruler)"); }
+  // height scale counts up from the floor: 0, 5, 10 … plus the ceiling height at the top
+  for(var hf=0;hf<=Hh;hf++){ var y=Hh-hf, big2=(hf%5===0); s+='<line x1="'+(-off)+'" y1="'+y+'" x2="'+(-off+(big2?0.45:0.24))+'" y2="'+y+'" stroke="var(--ruler)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>'; if(big2 && Hh-hf>1.2) s+=txt(-off-0.22, y+0.18, String(hf), fs,"end","var(--ruler)"); }
+  s+=txt(-off-0.22, 0.18, String(Math.round(Hh*10)/10), fs,"end","var(--ruler)");
   s+='<line x1="'+(-off)+'" y1="0" x2="'+(-off)+'" y2="'+Hh+'" stroke="var(--ruler)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
   return s;
 }
@@ -1040,7 +1253,7 @@ function renderFloat(){
       html+='<button data-act="rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8"/><path d="M21 3v5h-5"/></svg>Turn</button><button data-act="dup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg>Copy</button><button class="del" data-act="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>Remove</button>';
     } else {
       html='<span class="fname">'+esc(f.name)+' · '+esc(dimStr(it))+'</span>';
-      if(!f.flat) html+='<button data-act="rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8"/><path d="M21 3v5h-5"/></svg>Turn</button>';
+      if(!f.flat && !f.wallFix) html+='<button data-act="rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8"/><path d="M21 3v5h-5"/></svg>Turn</button>';
       html+=sizeBtns;
       html+='<button data-act="dup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg>Copy</button><button class="del" data-act="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>Remove</button>';
     }
@@ -1072,7 +1285,7 @@ floatEl.addEventListener("click", function(e){
     p.furniture=p.furniture.filter(function(x){return !ids[x.id];});
     p.openings=p.openings.filter(function(x){return !ids[x.id];});
     selClear();
-  } else if(act==="rot"){ furn.forEach(function(it){ if(!CATALOG[it.type].flat) it.rot=((it.rot||0)+45)%360; }); }
+  } else if(act==="rot"){ furn.forEach(function(it){ if(!CATALOG[it.type].flat && !CATALOG[it.type].wallFix) it.rot=((it.rot||0)+45)%360; }); }
   else if(act==="raise"){ furn.forEach(function(it){ it.z=Math.min(p.wallH-CATALOG[it.type].eh*sc(it), itemZ(it)+0.4); }); }
   else if(act==="lower"){ furn.forEach(function(it){ it.z=Math.max(0, itemZ(it)-0.4); if(it.z<0.2) it.z=0; }); }
   else if(act==="bigger"){ furn.forEach(function(it){ if(isStruct(it))return; it.scale=Math.min(3, Math.round((sc(it)+0.25)*100)/100); }); }
@@ -1119,7 +1332,8 @@ var pointers=new Map(), gesture=null, panLast=null, dragItem=null, dragOff=null,
 function hitTest(wx,wy){
   var p=active();
   if(CP.mode==="plan"){
-    for(var i=p.furniture.length-1;i>=0;i--){ if(pointInItem(p.furniture[i],wx,wy)) return {kind:"furniture",id:p.furniture[i].id}; }
+    var ord=planOrder(p);   // top-most drawn first
+    for(var i=ord.length-1;i>=0;i--){ if(pointInItem(ord[i],wx,wy)) return {kind:"furniture",id:ord[i].id}; }
     // openings: near the wall segment
     for(var j=0;j<p.openings.length;j++){ var o=p.openings[j], seg=openingSeg(p,o);
       var horiz=(o.wall==="N"||o.wall==="S");
@@ -1129,9 +1343,14 @@ function hitTest(wx,wy){
   } else {
     var w=state.wall, half=perpDim(p,w)/2 + 0.02;
     // only items the camera can see; front-most (largest depth = closest to centre) picked first
-    var list=p.furniture.map(function(it){ return {it:it, r:elevRect(p,it,w)}; }).filter(function(o){ return o.r.depth<=half; });
+    var list=p.furniture.map(function(it){ return {it:it, r:elevRect(p,it,w)}; }).filter(function(o){ return o.r.depth<=half || CATALOG[o.it.type].zone; });
     list.sort(function(a,b){ return b.r.depth-a.r.depth; });
     for(var k=0;k<list.length;k++){ var r=list[k].r;
+      if(CATALOG[list[k].it.type].zone){   // aerial rig: only the fabric/hoop and the mat are "solid", so things behind stay tappable
+        var cx=r.x0+r.uw/2, kk=r.uw/CATALOG[list[k].it.type].ew;
+        if((Math.abs(wx-cx)<=1.6*kk && wy>=r.top-0.1 && wy<=r.top+r.eh) || (Math.abs(wx-cx)<=4*kk && wy>=r.top+r.eh-1.0 && wy<=r.top+r.eh+0.1)) return {kind:"furniture",id:list[k].it.id};
+        continue;
+      }
       if(wx>=r.x0-0.1 && wx<=r.x0+r.uw+0.1 && wy>=r.top-0.1 && wy<=r.top+r.eh+0.1) return {kind:"furniture",id:list[k].it.id};
     }
     // openings on this wall
@@ -1174,10 +1393,14 @@ function onDown(e){
   var additive = e.shiftKey||e.metaKey||e.ctrlKey;
   var hit=hitTest(w.x,w.y);
   if(hit){
-    if(additive){ selToggle(hit.kind,hit.id); render(); return; }
-    if(!selHas(hit.id)) selSetOne(hit.kind,hit.id);
+    // Shift/⌘-tap still adds or removes from the selection; Shift-drag moves the selection in a straight line
+    var shiftToggle=null;
+    if(additive){
+      if(hit.kind!=="furniture"){ selToggle(hit.kind,hit.id); render(); return; }
+      if(selHas(hit.id)) shiftToggle=hit.id; else selAdd(hit.kind,hit.id);
+    } else if(!selHas(hit.id)) selSetOne(hit.kind,hit.id);
     dragSnap=snap();
-    setupDrag(hit, w, p);
+    setupDrag(hit, w, p); if(dragItem) dragItem.shiftToggle=shiftToggle;
     gesture="drag"; render(); return;
   }
   // empty space
@@ -1193,7 +1416,7 @@ function setupDrag(hit, w, p){
 function commitMarquee(){ var r=marqueeNorm(), p=active();
   p.furniture.forEach(function(it){ var inside;
     if(CP.mode==="plan"){ inside = it.x>=r.x0&&it.x<=r.x1&&it.y>=r.y0&&it.y<=r.y1; }
-    else { var er=elevRect(p,it,state.wall); if(er.depth>perpDim(p,state.wall)/2+0.02) return; inside = er.x0<=r.x1 && (er.x0+er.uw)>=r.x0 && er.top<=r.y1 && (er.top+er.eh)>=r.y0; }
+    else { var er=elevRect(p,it,state.wall); if(er.depth>perpDim(p,state.wall)/2+0.02 && !CATALOG[it.type].zone) return; inside = er.x0<=r.x1 && (er.x0+er.uw)>=r.x0 && er.top<=r.y1 && (er.top+er.eh)>=r.y0; }
     if(inside) selAdd("furniture", it.id);
   });
 }
@@ -1209,10 +1432,15 @@ function onMove(e){
   if(gesture==="drag" && dragItem){
     moved=true;
     if(dragItem.kind==="gplan"){ var dx=w.x-dragItem.anchor.x, dy=w.y-dragItem.anchor.y;
-      dragItem.arr.forEach(function(e2){ e2.it.x=clamp(e2.ox+dx,0,p.room.w); e2.it.y=clamp(e2.oy+dy,0,p.room.h); });
+      if(e.shiftKey){ if(Math.abs(dx)>=Math.abs(dy)) dy=0; else dx=0; }          // Shift = straight line
+      dragItem.arr.forEach(function(e2){ e2.it.x=clamp(e2.ox+dx,0,p.room.w); e2.it.y=clamp(e2.oy+dy,0,p.room.h);
+        if(CATALOG[e2.it.type].wallFix) snapToWall(p,e2.it); });
     }
     else if(dragItem.kind==="gelev"){ var du=w.x-dragItem.anchor.x, dz=-(w.y-dragItem.anchor.y), len=wallLen(p,state.wall);
-      dragItem.arr.forEach(function(e2){ var f=CATALOG[e2.it.type]; elevMoveAlong(p,state.wall, clamp(e2.ou+du,0,len), e2.it);
+      if(e.shiftKey){ if(Math.abs(du)>=Math.abs(dz)) dz=0; else du=0; }          // Shift = straight line
+      dragItem.arr.forEach(function(e2){ var f=CATALOG[e2.it.type], uu=clamp(e2.ou+du,0,len);
+        if(f.wallFix){ var hw=fW(e2.it)/2; uu=clamp(uu,Math.min(hw,len/2),Math.max(len-hw,len/2)); }   // stays on this wall
+        elevMoveAlong(p,state.wall, uu, e2.it);
         if(!f.ceiling && !f.fullH){ var z=clamp(e2.oz+dz,0,p.wallH-fEH(e2.it)); if(z<0.2)z=0; e2.it.z=z; } });   // beams/columns don't move vertically
     }
     else if(dragItem.kind==="opening"){ var o=dragItem.ref; var L=wallLen(p,o.wall); var val;
@@ -1229,6 +1457,7 @@ function onUp(e){
   pointers.delete(e.pointerId);
   if(gesture==="marquee"){ commitMarquee(); marquee=null; gesture=null; dragItem=null; panLast=null; render(); return; }
   if(gesture==="drag" && dragItem){
+    if(!moved && dragItem.shiftToggle){ var tid=dragItem.shiftToggle; selection=selection.filter(function(s){ return s.id!==tid; }); render(); }
     if(moved && dragSnap){ var h=hist(); h.undo.push(dragSnap); if(h.undo.length>80) h.undo.shift(); h.redo.length=0; updateUndoUI(); }
     save();
   }
@@ -1290,7 +1519,7 @@ function updateGhost(e){
   var g=CP.svg.querySelector(".ghost"); if(!g||!placing) return;
   var w=screenToWorld(e.clientX,e.clientY); var f=CATALOG[placing]; var p=active();
   if(CP.mode==="plan"){ g.setAttribute("transform","translate("+(w.x-f.fw/2)+","+(w.y-f.fd/2)+")"); g.innerHTML=f.plan(); }
-  else { var z=itemZ({type:placing}); var eh=f.fullH?p.wallH:f.eh; var vs=eh/f.eh; var y0=p.wallH-z-eh; g.setAttribute("transform","translate("+(w.x-f.ew/2)+","+y0+") scale(1,"+vs+")"); g.innerHTML=f.elevFront(); }
+  else { var z=itemZ({type:placing}); var eh=f.fullH?p.wallH:f.eh; var vs=f.liveH?1:eh/f.eh; var y0=p.wallH-z-eh; g.setAttribute("transform","translate("+(w.x-f.ew/2)+","+y0+") scale(1,"+vs+")"); g.innerHTML=f.elevFront(f.liveH?p.wallH:undefined); }
 }
 
 function startPinch(){ var a=[...pointers.values()]; pinch={d:dist(a[0],a[1]), zoom:CP.view.zoom, mid:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}}; }
@@ -1316,8 +1545,10 @@ function dist(a,b){ return Math.hypot(a.x-b.x,a.y-b.y); }
    SIDEBAR — tools + blocks
    ========================================================================= */
 var CATEGORIES=[
-  {key:"tables",  label:"Tables & seating", items:["chowki","desk2","group","rug"]},
+  {key:"tables",  label:"Tables & seating · ages 3–4", items:["chowki","desk2","group","rug"]},
   {key:"storage", label:"Storage & fixtures", items:["cupboard","cubbies","shoerack","tv"]},
+  {key:"dance",   label:"Dance & aerial", items:["silks","hoop","dancefloor","stretchmat","mirror","barre"]},
+  {key:"studio",  label:"Studio extras", items:["bench","speaker","musicdesk","costumes"]},
   {key:"structure", label:"Structure (columns & beams)", items:["column","beam"]}
 ];
 var folds={};
@@ -1474,6 +1705,7 @@ function roomThumb(p){
   (p.furniture||[]).forEach(function(it){
     if(!CATALOG[it.type] || CATALOG[it.type].ceiling) return;
     var w=fW(it), d=fD(it);
+    if(CATALOG[it.type].round){ s+='<circle cx="'+it.x+'" cy="'+it.y+'" r="'+(w/2)+'" fill="var(--furn)" fill-opacity="0.6" stroke="var(--furn-ink)" stroke-width="0.12"/>'; return; }
     s+='<g transform="translate('+it.x+','+it.y+') rotate('+(it.rot||0)+')"><rect x="'+(-w/2)+'" y="'+(-d/2)+'" width="'+w+'" height="'+d+'" rx="0.15" fill="var(--furn)" stroke="var(--furn-ink)" stroke-width="0.12"/></g>';
   });
   return s+'</svg>';
@@ -1490,7 +1722,7 @@ function renderFiles(){
     var nm=document.createElement("div"); nm.className="fname";
     var b=document.createElement("b"); b.textContent=p.name;
     var n=(p.furniture||[]).length;
-    var sm=document.createElement("small"); sm.textContent=p.room.w+"×"+p.room.h+" ft · "+n+(n===1?" item":" items")+(p.id===state.activeId?" · showing now":(isOpenP(p)?" · in a tab":""));
+    var sm=document.createElement("small"); sm.textContent=sizeLabel(p)+" · "+n+(n===1?" item":" items")+(p.id===state.activeId?" · showing now":(isOpenP(p)?" · in a tab":""));
     nm.appendChild(b); nm.appendChild(sm);
     var del=document.createElement("button"); del.className="fdel"; del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>'; del.title='Delete "'+p.name+'" (it waits in the Bin for 15 days)'; del.setAttribute("aria-label","Delete "+p.name);
     del.addEventListener("click",function(){ deleteProject(p.id); });
@@ -1529,14 +1761,52 @@ function openFromFiles(id){
 }
 document.getElementById("filesBtn").addEventListener("click",openFiles);
 document.getElementById("filesClose").addEventListener("click",closeFiles);
-document.getElementById("filesNew").addEventListener("click",function(){ closeFiles(); document.getElementById("newTab").click(); });
+document.getElementById("filesNew").addEventListener("click",function(){ closeFiles(); openNewRoom(); });
 filesEl.addEventListener("click",function(e){ if(e.target===filesEl) closeFiles(); });
 document.addEventListener("keydown",function(e){
+  if(newRoomShown()){ if(e.key==="Escape"){ e.preventDefault(); closeNewRoom(); } e.stopImmediatePropagation(); return; }
   if(!filesShown()) return;
   if(e.key==="Escape"){ e.preventDefault(); closeFiles(); }
   e.stopImmediatePropagation();
 },true);
-document.getElementById("newTab").addEventListener("click",function(){ var p=defaultProject(); p.openings=[]; state.projects.push(p); switchProject(p.id); });
+/* ---- New room: empty, or a ready-made real space (preset) ---- */
+function uniqueName(base){ var names={}; liveProjects().forEach(function(p){ names[p.name]=1; });
+  if(!names[base]) return base; for(var n=2;;n++){ if(!names[base+" "+n]) return base+" "+n; } }
+// Dance studio: 41 ft 9 in × 27 ft 5 in, solid block walls all round, door in the east wall,
+// columns where the drawing shows them (north & south walls at the middle and east corners, one on the west wall).
+function makeDanceStudio(){
+  var p=defaultProject(uniqueName("Dance studio"));
+  p.room={w:41.75, h:27.42}; p.wallH=18;
+  p.openings=[{id:uid("o"), wall:"E", pos:13.7, width:4, kind:"door", flip:false}];
+  function col(x,y){ return {id:uid("f"), type:"column", x:x, y:y, rot:0, w:1.5, d:1.5}; }
+  p.furniture=[col(20.9,0.75), col(41.0,0.75), col(0.75,15), col(20.9,26.67), col(41.0,26.67)];
+  return p;
+}
+var PRESETS=[
+  {name:"Empty room", sub:"19 × 26 ft · add your own doors", make:function(){ var p=defaultProject(); p.openings=[]; return p; }},
+  {name:"Dance studio", sub:"41 ft 9 in × 27 ft 5 in · ceiling 18 ft", make:makeDanceStudio}
+];
+var newRoomEl=document.getElementById("newRoom");
+function newRoomShown(){ return newRoomEl.classList.contains("show"); }
+function closeNewRoom(){ newRoomEl.classList.remove("show"); newRoomEl.setAttribute("aria-hidden","true"); }
+function openNewRoom(){
+  var list=document.getElementById("presetList"); list.innerHTML="";
+  PRESETS.forEach(function(pr){
+    var card=document.createElement("div"); card.className="fcard";
+    var th=document.createElement("button"); th.className="fthumb"; th.title="Start: "+pr.name; th.setAttribute("aria-label","Start "+pr.name);
+    var seq=state.seq; th.innerHTML=roomThumb(pr.make()); state.seq=seq;   // preview only
+    var meta=document.createElement("div"); meta.className="fmeta";
+    var nm=document.createElement("div"); nm.className="fname";
+    var b=document.createElement("b"); b.textContent=pr.name; var sm=document.createElement("small"); sm.textContent=pr.sub;
+    nm.appendChild(b); nm.appendChild(sm); meta.appendChild(nm);
+    card.appendChild(th); card.appendChild(meta); list.appendChild(card);
+    th.addEventListener("click",function(){ closeNewRoom(); var p=pr.make(); state.projects.push(p); switchProject(p.id); });
+  });
+  newRoomEl.classList.add("show"); newRoomEl.setAttribute("aria-hidden","false");
+}
+document.getElementById("newRoomClose").addEventListener("click",closeNewRoom);
+newRoomEl.addEventListener("click",function(e){ if(e.target===newRoomEl) closeNewRoom(); });
+document.getElementById("newTab").addEventListener("click",openNewRoom);
 
 /* =========================================================================
    MODE / WALL SWITCH
@@ -1579,16 +1849,27 @@ document.getElementById("wallseg").addEventListener("click",function(e){ var b=e
 /* =========================================================================
    ROOM SIZE / MISC CONTROLS
    ========================================================================= */
-function syncRoomInputs(){ var p=active(); document.getElementById("roomW").value=p.room.w; document.getElementById("roomH").value=p.room.h; }
+function syncRoomInputs(){ var p=active(); document.getElementById("roomW").value=p.room.w; document.getElementById("roomH").value=p.room.h; document.getElementById("roomZ").value=p.wallH; }
 function onRoom(){ var p=active(); var w=parseFloat(document.getElementById("roomW").value)||p.room.w; var h=parseFloat(document.getElementById("roomH").value)||p.room.h;
-  if(Math.round(w)===p.room.w && Math.round(h)===p.room.h) return;
-  pushUndo(); p.room.w=clamp(Math.round(w),6,60); p.room.h=clamp(Math.round(h),6,60);
+  w=clamp(Math.round(w*100)/100,6,60); h=clamp(Math.round(h*100)/100,6,60);   // to the inch is fine (e.g. 41.75 = 41 ft 9 in)
+  if(w===p.room.w && h===p.room.h){ syncRoomInputs(); return; }
+  pushUndo(); p.room.w=w; p.room.h=h;
   // keep openings/furniture within bounds
   p.openings.forEach(function(o){ var L=wallLen(p,o.wall); o.pos=clamp(o.pos,o.width/2,L-o.width/2); });
   p.furniture.forEach(function(it){ it.x=clamp(it.x,0,p.room.w); it.y=clamp(it.y,0,p.room.h); });
   save(); render(); fit();
 }
 document.getElementById("roomW").addEventListener("change",onRoom);
+// ceiling height: aerial rigs and columns reach it, beams hang from it; wall things stay below it
+function onCeil(){ var p=active(); var v=parseFloat(document.getElementById("roomZ").value);
+  if(!isFinite(v)){ syncRoomInputs(); return; }
+  v=clamp(Math.round(v*2)/2,7,40); if(v===p.wallH){ syncRoomInputs(); return; }
+  pushUndo(); p.wallH=v;
+  p.furniture.forEach(function(it){ var f=CATALOG[it.type]; if(!f||f.ceiling||f.fullH||it.z==null) return; it.z=clamp(it.z,0,Math.max(0,v-fEH(it))); });
+  p.openings.forEach(function(o){ if(o.kind!=="window") return; if(winHead(o)>v-0.2){ o.head=v-0.2; o.sill=Math.min(winSill(o),Math.max(0.2,o.head-0.8)); } });
+  save(); syncRoomInputs(); render(); fit();
+}
+document.getElementById("roomZ").addEventListener("change",onCeil);
 document.getElementById("roomH").addEventListener("change",onRoom);
 // rotate the whole room (and everything in it) 90° clockwise
 function rotateRoom(){ var p=active(); pushUndo(); var W=p.room.w, H=p.room.h;
@@ -1647,7 +1928,7 @@ window.addEventListener("keydown",function(e){
     p.openings=p.openings.filter(function(x){return !ids[x.id];});
     selClear(); save(); render();
   }
-  else if(e.key==="r"||e.key==="R"){ var fr=selFurn(); if(fr.length){ pushUndo(); fr.forEach(function(it){ if(!CATALOG[it.type].flat) it.rot=((it.rot||0)+45)%360; }); save(); render(); } }
+  else if(e.key==="r"||e.key==="R"){ var fr=selFurn(); if(fr.length){ pushUndo(); fr.forEach(function(it){ if(!CATALOG[it.type].flat && !CATALOG[it.type].wallFix) it.rot=((it.rot||0)+45)%360; }); save(); render(); } }
   else if(e.key.indexOf("Arrow")===0){ var fr2=selFurn(); if(fr2.length){ e.preventDefault(); nudge(e.key, e.shiftKey?1:0.25); } }
 });
 function selectAll(){ var p=active(); selection = p.furniture.map(function(x){return {kind:"furniture",id:x.id};}); render(); }
