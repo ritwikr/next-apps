@@ -474,9 +474,9 @@
     <hr class="divider phone-more">
 
     <div class="dims phone-more">
-      <div class="dim"><span class="dimlab">Width</span><input type="number" id="dimW" min="2" max="200" value="16" aria-label="Width" title="Type a number and press Enter to apply"></div>
+      <div class="dim"><span class="dimlab">Width</span><input type="number" id="dimW" min="2" max="200" value="48" aria-label="Width" title="Type a number and press Enter to apply"></div>
       <span class="dimx">×</span>
-      <div class="dim"><span class="dimlab">Height</span><input type="number" id="dimH" min="2" max="200" value="16" aria-label="Height" title="Type a number and press Enter to apply"></div>
+      <div class="dim"><span class="dimlab">Height</span><input type="number" id="dimH" min="2" max="200" value="48" aria-label="Height" title="Type a number and press Enter to apply"></div>
       <span class="dimhint">↵ apply</span>
     </div>
     <div class="realsize phone-more mo-only" id="realSize" title="Actual finished size: 25 mm tiles with 1.97 mm grout joints">—</div>
@@ -755,7 +755,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   var canvas=document.getElementById("canvas");
   var ctx=canvas.getContext("2d");
 
-  var cols=16, rows=16, tool="pencil", currentColor=soften("#7C4DE0"), gridOn=true, gridOnM=false;
+  var cols=48, rows=48, tool="pencil", currentColor=soften("#7C4DE0"), gridOn=true, gridOnM=false;
   // per artwork: which view it's in, its grout, and its "your colours → tiles" list
   var viewMode="pixel", grout=DEFAULT_GROUT, tmap={}, tmapDirty=false, currentTile="siennared", mosaicImported=false;
   var model=new Array(cols*rows).fill(null);
@@ -848,7 +848,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
       seq=v2.seq||0;
       projects=v2.projects.map(projFrom);
       mosaicImported=!!v2.mosaicImported;
-      emptyOldBin(); if(!liveList().length) projects.push(makeProject(null,16,16,null));
+      emptyOldBin(); if(!liveList().length) projects.push(makeProject(null,48,48,null));
       activeId=v2.activeId; if(!activeProj()||inBin(activeProj())) activeId=(openList()[0]||liveList()[0]).id; activeProj().open=true;
       if(typeof v2.color==="string") currentColor=v2.soft90 ? v2.color : soften(v2.color.toUpperCase());
       if(typeof v2.grid==="boolean") gridOn=v2.grid;
@@ -864,7 +864,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
           if(typeof d.grid==="boolean") gridOn=d.grid;
         }
       }
-      if(!projects.length) projects=[makeProject("Art 1",16,16,null)];
+      if(!projects.length) projects=[makeProject("Art 1",48,48,null)];
       activeId=projects[0].id;
     }
     importOldMosaics();
@@ -2128,7 +2128,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   }
   function newProject(){
     commitActive();
-    var p=makeProject(null,16,16,null); projects.push(p); activeId=p.id;
+    var p=makeProject(null,48,48,null); projects.push(p); activeId=p.id;
     loadProject(p);
   }
   // Tabs are just "what's open". Closing a tab never deletes; deleting lives in the All-artworks panel.
@@ -2152,7 +2152,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     var oi=openList().indexOf(p), wasActive=(id===activeId);
     if(isBlank(p)) projects.splice(projects.indexOf(p),1); // nothing drawn → nothing to keep
     else { p.binnedAt=Date.now(); p.open=false; }        // into the Bin for 15 days
-    if(!openList().length){ projects.push(makeProject(null,16,16,null)); wasActive=true; oi=0; }
+    if(!openList().length){ projects.push(makeProject(null,48,48,null)); wasActive=true; oi=0; }
     if(wasActive){ var rest=openList(); activeId=rest[Math.max(0,Math.min(oi,rest.length-1))].id; loadProject(activeProj()); }
     else { renderTabs(); save(); }
     renderFiles();
