@@ -374,6 +374,31 @@
     .tilepal .swgrid{grid-template-columns:none;grid-template-rows:repeat(3,30px);grid-auto-flow:column;grid-auto-columns:30px;gap:5px}
     .tsw:hover{transform:none}
   }
+  /* quick double taps (Undo, Undo) never zoom the page on an iPad */
+  button,.sw,.tsw{touch-action:manipulation}
+  /* 👆 Finger mode (iPad without a Pencil): wider tool bar, bigger colour buttons with more room between */
+  .finger-btn{font-family:inherit;font-weight:800;font-size:.82rem;width:100%;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .finger-btn .st{font-size:.7rem;color:var(--muted)}
+  .finger-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .finger-btn[aria-pressed="true"] .st{color:var(--accent-ink)}
+  @media (min-width:700px){
+    body.finger .toolbar{width:248px}
+    body.finger .toolbar .swatches{grid-template-columns:repeat(4,1fr);gap:9px}
+    body.finger .toolbar .swgrid{grid-template-columns:repeat(4,1fr);gap:8px}
+  }
+  /* iPad sideways: the art is limited by height, so the tool bar can be wider and keep every colour in view */
+  @media (min-width:700px) and (orientation:landscape){
+    body.finger .toolbar{width:320px}
+    body.finger .toolbar .swatches,body.finger .toolbar .swgrid{grid-template-columns:repeat(6,1fr)}
+  }
+  body.finger .sw{border-radius:11px}
+  body.finger .ramps{gap:8px}
+  body.finger .ramp{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  body.finger .current .chip,body.finger .custom input{width:42px;height:42px}
+  @media (max-width:699px){
+    body.finger .swatches{grid-template-columns:repeat(8,1fr);gap:8px}
+    body.finger .tilepal .swgrid{grid-template-rows:repeat(3,40px);grid-auto-columns:40px;gap:7px}
+  }
 </style>
 
 <div class="app-shell">
@@ -494,6 +519,7 @@
     </div>
 
     <hr class="divider phone-more">
+    <button class="finger-btn phone-more" id="fingerBtn" aria-pressed="false" title="Bigger colour buttons, for drawing with a finger"><span>👆 Finger mode</span><span class="st">Off</span></button>
     <button class="cheats-btn phone-more" id="cheatsBtn">🕹️ Cheat codes</button>
   </div>
   </div>
@@ -521,11 +547,12 @@
       <div class="cheat-card"><h3>✏️ Draw</h3><p>Pick a colour (or a tile in Mosaic view) and <b>Draw</b> — tap, or drag for a line. <b>Erase</b> takes it away. <b>Fill</b> floods a whole patch of the same colour.</p></div>
       <div class="cheat-card"><h3>🧱 Pixel or Mosaic</h3><p>Every artwork has two views. <b>Pixel</b> is flat colours. <b>Mosaic</b> shows real Piccolo tiles with grout, just like you'd build it. Switch any time — nothing is lost.</p></div>
       <div class="cheat-card"><h3>🎨 Colours → tiles</h3><p>In Mosaic view each of your colours becomes the closest tile. Tap <b>Colours → tiles</b> to choose a different tile for any colour. <b>Tile count</b> shows how many of each tile you need.</p></div>
-      <div class="cheat-card"><h3>▦ Grout &amp; grid</h3><p>In Mosaic view the <b>Grout</b> button (top left) picks the colour of the gaps between tiles — or none. <b>Grid</b> shows guide lines; they're not in your saved picture.</p></div>
+      <div class="cheat-card"><h3>▦ Grout &amp; grid</h3><p>In Mosaic view the <b>Grout</b> button (top left) picks the colour of the gaps between tiles — or none. <b>Grid</b> shows guide lines, with darker lines across the middle to help you keep things even. They're not in your saved picture.</p></div>
       <div class="cheat-card"><h3>✂️ Select</h3><p>Drag a box with <b>Select</b> and a menu pops up: <b>Move</b>, <b>Copy</b>, <b>Fill</b>, <b>Mirror</b>, <b>Flip</b>, <b>Rotate</b>, <b>Resize</b>, <b>Delete</b>. Drag inside the box to move it. Copy, then tap to stamp it as many times as you like.</p></div>
       <div class="cheat-card"><h3>↔️ Resize</h3><p>Tap <b>Resize</b>, then drag a corner — you see it change as you go. <b>½</b> and <b>2×</b> make it exactly half or double. <b>Done</b> keeps it; <b>✕</b> puts it back.</p></div>
       <div class="cheat-card"><h3>📏 Canvas size</h3><p>Type a width and height and press <b>Enter</b>. If the new size would cut off some of your art, it asks first. In Mosaic view you also see the real size in cm.</p></div>
       <div class="cheat-card"><h3>🔍 Move around</h3><p>Pinch with two fingers (or scroll) to zoom, and drag with two fingers (or hold <b>Space</b> and drag) to move around. Tap the <b>zoom %</b> button to snap back.</p></div>
+      <div class="cheat-card"><h3>👆 Finger mode</h3><p>No pencil? Turn on <b>Finger mode</b> at the bottom of the tools for bigger colour buttons. It stays on for this iPad until you turn it off.</p></div>
       <div class="cheat-card kbd-card"><h3>⌨️ Secret keys</h3>
         <div class="kbd-grid">
           <span><kbd>D</kbd> draw</span><span><kbd>E</kbd> erase</span>
@@ -927,7 +954,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   // drawCellToBase(i): patch ONE cell of the cache (a dab of Draw / Erase)
   // composite(): blit the cache + overlays (grid lines, selection, paste / move / resize previews)
   var baseCache=document.createElement("canvas"), bctx=baseCache.getContext("2d");
-  var GRID_INK="rgba(24,20,34,0.10)";
+  var GRID_INK="rgba(24,20,34,0.10)", CENTRE_INK="rgba(24,20,34,0.34)";
   function flatOf(v){ return !v ? null : (isTile(v) ? TILES[v].look : v); }
   // Mosaic view: which tile a cell shows. Colours use the artwork's "colours → tiles" list (best guess if new).
   function tileFor(v){
@@ -990,6 +1017,10 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
       for(var gx=0;gx<=cols;gx++){ var px=Math.round(gx*u)+go; ctx.moveTo(px,0); ctx.lineTo(px,canvas.height); }
       for(var gy=0;gy<=rows;gy++){ var py=Math.round(gy*u)+go; ctx.moveTo(0,py); ctx.lineTo(canvas.width,py); }
       ctx.stroke();
+      // centre lines: a little darker and thicker. On an odd size they run through the middle cell.
+      var cx=Math.round(cols/2*u), cy=Math.round(rows/2*u), clw=glw*2;
+      ctx.strokeStyle=CENTRE_INK; ctx.lineWidth=clw;
+      ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,canvas.height); ctx.moveTo(0,cy); ctx.lineTo(canvas.width,cy); ctx.stroke();
     }
     var accent=SEL_INK;
     if(selection){
@@ -1048,7 +1079,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   // ---- editing ----
   function paintCell(i){
     if(i<0 || i===lastCell) return;
-    lastCell=i;
+    lastCell=i; if(tapEdit) tapEdit.cells++;
     model[i] = (tool==="eraser") ? null : currentValue();
     drawCellToBase(i); requestComposite();
   }
@@ -1174,6 +1205,17 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   // ---- gestures (pan / pinch) ----
   function xy(e){ return {x:e.clientX,y:e.clientY}; }
   function two(){ var a=[]; pointers.forEach(function(v){a.push(v);}); return a; }
+  // Fingers: the first finger of a pinch lands a moment before the second, so it would leave a stray
+  // dot (or a fill). If the second finger comes quickly, that first touch is taken back.
+  var tapEdit=null;
+  function undoTapEdit(){
+    var te=tapEdit; tapEdit=null;
+    if(!te || !pointers.has(te.id) || performance.now()-te.t>400 || te.cells>4 || !undoStack.length) return;   // that finger is still down
+    if(gesture==="draw"){ drawing=false; gesture=null; }
+    model=undoStack.pop().model.slice(); redoStack=te.redo;
+    var p=activeProj(); if(p){ p.model=model; p.redo=redoStack; }
+    render(); save(); refreshEdit();
+  }
   function cancelActive(){
     if(gesture==="move"){ gesture=null; cancelMove(); }
     if(gesture==="rzmove"&&rz) rz.mv=null;
@@ -1205,7 +1247,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     e.preventDefault();
     pointers.set(e.pointerId, xy(e));
     try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
-    if(pointers.size===2){ cancelActive(); startPinch(); return; }
+    if(pointers.size===2){ undoTapEdit(); cancelActive(); startPinch(); return; }
     if(pointers.size>2) return;
     if(spaceHeld || e.button===1){ startPan(e); return; }
     if(rz){ var rp=cellAt(e), rb=rz.box;
@@ -1227,8 +1269,9 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     }
     if(tool==="select" && inSel(p)){ if(liftSelection(p.c-selection.c0, p.r-selection.r0)){ gesture="move"; updateCursor(); } return; }
     if(tool==="select"){ gesture="select"; selecting=true; selAnchor={c:p.c,r:p.r}; selection={c0:p.c,r0:p.r,c1:p.c,r1:p.r}; render(); refreshEdit(); return; }
-    if(tool==="fill"){ floodFill(p.r*cols+p.c); return; }
-    gesture="draw"; pushState(); drawing=true; lastCell=-1; paintCell(p.r*cols+p.c);
+    var keepRedo=redoStack.slice(), nUndo=undoStack.length;
+    if(tool==="fill"){ floodFill(p.r*cols+p.c); if(undoStack.length>nUndo) tapEdit={id:e.pointerId, t:performance.now(), redo:keepRedo, cells:0}; return; }
+    gesture="draw"; pushState(); drawing=true; lastCell=-1; tapEdit={id:e.pointerId, t:performance.now(), redo:keepRedo, cells:0}; paintCell(p.r*cols+p.c);
   });
   canvas.addEventListener("pointermove", function(e){
     if(pointers.has(e.pointerId)) pointers.set(e.pointerId, xy(e));
@@ -2056,6 +2099,20 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   window.addEventListener("blur", function(){ altHeld=false; spaceHeld=false; document.body.classList.remove("space-pan","panning"); updateCursor(); });
 
   // ---- theme (dark by default) ----
+  // 👆 Finger mode: remembered on this device (like light / dark)
+  var fingerBtn=document.getElementById("fingerBtn");
+  function setFinger(on){
+    document.body.classList.toggle("finger", on);
+    fingerBtn.setAttribute("aria-pressed", on?"true":"false");
+    fingerBtn.querySelector(".st").textContent = on ? "On" : "Off";
+  }
+  try{ setFinger(localStorage.getItem("pixelpad-finger")==="1"); }catch(e){}
+  fingerBtn.addEventListener("click", function(){
+    var on=!document.body.classList.contains("finger"); setFinger(on);
+    try{ localStorage.setItem("pixelpad-finger", on?"1":"0"); }catch(e){}
+  });
+  // in Finger mode a pinch outside the canvas doesn't zoom the whole page (iPad Safari)
+  document.addEventListener("gesturestart", function(e){ if(document.body.classList.contains("finger")) e.preventDefault(); });
   var themeBtn=document.getElementById("themeBtn");
   function applyThemeIcon(){
     var t=document.documentElement.getAttribute("data-theme");
