@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <style>html,body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}
   /* phone / narrow: slim tool row; size + save live behind More (parity with Pixel Mosaic) */
   @media (max-width:699px){
@@ -58,7 +58,8 @@
   @media (min-width:700px){ .editor{flex-direction:row} }
 
   .tabbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--card);border-bottom:1px solid var(--line)}
-  .tabs{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;min-width:0}
+  .tabs{display:flex;gap:6px;overflow-x:auto;flex:0 1 auto;min-width:0}
+  .tabspacer{flex:1 1 auto}   /* ＋ sits right after the last tab, like browser tabs */
   .tab{flex:0 0 auto;display:flex;align-items:stretch;border:2px solid var(--line);background:transparent;border-radius:10px;overflow:hidden}
   .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
   .tabname{font-family:inherit;font-weight:800;font-size:.78rem;color:var(--ink);background:none;border:none;cursor:pointer;padding:7px 9px 7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
@@ -66,7 +67,9 @@
   .tabx{font-family:inherit;background:none;border:none;border-left:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:.8rem;font-weight:800;padding:6px 10px;line-height:1;align-self:stretch}
   .tab[aria-selected="true"] .tabx{color:var(--accent-ink);border-left-color:color-mix(in srgb, currentColor 35%, transparent);opacity:.9}
   .tabedit{font-family:inherit;font-weight:800;font-size:.78rem;border:none;background:var(--card);color:var(--ink);padding:7px 8px 7px 12px;width:112px;max-width:130px;border-radius:8px;outline:2px solid var(--teal)}
-  .newtab{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--muted);font-size:1.2rem;font-weight:800;cursor:pointer}
+  .newtab{flex:0 0 auto;width:36px;height:36px;padding:0;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+  .newtab svg{width:18px;height:18px;display:block}
+  .savebtn{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
   .filesbtn{flex:0 0 auto;height:36px;padding:0 11px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-weight:800;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
   .filesbtn .ic{font-size:1rem;line-height:1}
   @media (max-width:520px){ .filesbtn .lbl{display:none} .filesbtn{padding:0 9px} }
@@ -107,14 +110,27 @@
     background:var(--canvas-paper);touch-action:none;cursor:crosshair;
     box-shadow:0 8px 30px -10px var(--shadow), 0 0 0 1px rgba(0,0,0,0.06);
   }
-  .theme-btn{
-    position:absolute;top:12px;right:12px;z-index:3;
-    border:2px solid var(--line);background:var(--card);color:var(--ink);
-    width:40px;height:40px;border-radius:11px;font-size:1.1rem;cursor:pointer;
+  /* top right of the canvas area: Finger mode + light / dark */
+  .corner-tr{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:8px}
+  .corner-btn{
+    border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0;
+    width:40px;height:40px;border-radius:11px;font-size:1.15rem;line-height:1;cursor:pointer;
     display:grid;place-items:center;box-shadow:0 4px 12px -6px var(--shadow);
   }
+  .finger-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  /* bottom left of the canvas area: canvas size + zoom */
+  .stagebar{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:calc(100% - 24px)}
+  .sizebar{display:inline-flex;align-items:center;gap:4px;padding:3px 5px 3px 10px;min-height:40px;
+    border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;box-shadow:0 4px 12px -6px var(--shadow)}
+  .sizeic svg{width:16px;height:16px;display:block;color:var(--muted);margin-right:2px}
+  .sizebar input{font-family:inherit;font-weight:800;font-size:16px;width:48px;padding:4px 2px;text-align:center;
+    border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;min-height:30px;-moz-appearance:textfield}
+  .sizebar input::-webkit-outer-spin-button,.sizebar input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .sizebar input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  .sizebar .dimx{color:var(--muted);font-weight:800;font-size:.9rem}
+  .sizebar .realsize{font-size:.7rem;font-weight:800;color:var(--muted);padding:0 6px 0 4px;white-space:nowrap}
   .zoom-reset{
-    position:absolute;left:12px;bottom:12px;z-index:3;display:none;
+    display:none;min-height:40px;
     border:2px solid var(--line);background:var(--card);color:var(--ink);
     font-family:inherit;font-weight:800;font-size:.78rem;padding:7px 12px;border-radius:999px;
     cursor:pointer;box-shadow:0 4px 12px -6px var(--shadow);align-items:center;gap:6px;
@@ -196,7 +212,7 @@
   .cntn{font-weight:900;font-size:.9rem;font-variant-numeric:tabular-nums}
   .cnttotal{display:flex;justify-content:space-between;font-weight:900;font-size:.86rem;padding:8px 0 0;border-top:2px solid var(--line);margin-top:4px}
   .paste-hint{
-    position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+    position:absolute;left:50%;bottom:66px;transform:translateX(-50%);
     display:none;background:var(--teal);color:var(--teal-ink);
     font-weight:800;font-size:.8rem;padding:8px 14px;border-radius:999px;
     box-shadow:0 6px 16px -6px var(--shadow);max-width:92%;text-align:center;z-index:4;
@@ -221,6 +237,17 @@
     #moreToolsBtn{display:none}
     #moreTools[hidden]{display:flex!important}
     .toolbar .blocks.primary{grid-template-columns:repeat(2,1fr)}
+  }
+  /* iPads / computers: every tool in one compact grid, so the colours stay in view on an iPad held sideways.
+     (On phones the wrappers vanish and the bottom bar works as before.) */
+  .toolgrid{display:contents}
+  @media (min-width:700px){
+    .toolbar .toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .toolbar .toolgrid .blocks,.toolbar .toolgrid #moreTools{display:contents!important}
+    .toolgrid .divider{display:none}
+    .toolgrid #gridBtn{order:1}
+    .toolgrid #undoBtn,.toolgrid #redoBtn,.toolgrid #clearBtn{order:2}
+    .toolgrid .blk{min-height:52px}
   }
   .blk{
     font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
@@ -261,16 +288,6 @@
   .ramp .sw{flex:1 1 0;min-width:0}
   [hidden]{display:none!important}
 
-  .dims{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
-  .dim{display:flex;flex-direction:column;gap:3px}
-  .dimlab{font-size:.58rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);padding-left:3px}
-  .dims input{
-    font-family:inherit;font-weight:800;font-size:.92rem;width:54px;padding:5px 3px;text-align:center;
-    border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:36px;
-  }
-  .dimx{color:var(--muted);font-weight:800;font-size:1rem;padding-bottom:8px}
-  .dimhint{font-size:.56rem;font-weight:800;color:var(--muted);opacity:.7;padding-bottom:9px;text-transform:uppercase;letter-spacing:.4px}
-  .realsize{margin-top:-2px;font-size:.66rem;font-weight:800;color:var(--muted);letter-spacing:.2px}
   .realsize b{color:var(--ink);font-weight:800}
 
   /* Pixel | Mosaic switch (each artwork has both views) */
@@ -299,21 +316,25 @@
   body.view-mosaic .px-only, body:not(.view-mosaic) .mo-only{display:none!important}
   body.view-mosaic canvas{image-rendering:auto}   /* tile photos are over-sampled: scale smoothly */
 
-  .saverow{display:flex;flex-direction:column}
-  button.save{
-    width:100%;font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;
-    background:var(--teal);color:var(--teal-ink);border:2px solid var(--teal);
-    border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;
-  }
-  .save .ic{font-size:1.15rem}
-  .scale-opts{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-  .scale-opts button{
-    min-width:48px;height:48px;border-radius:24px;padding:0 14px;cursor:pointer;
-    font-family:inherit;font-weight:800;font-size:.8rem;
-    border:2px solid var(--teal);background:transparent;color:var(--teal);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .scale-opts .close{border-color:var(--line);color:var(--muted);font-size:1.05rem;min-width:48px;padding:0}
+  /* Save picture: a small window with the size choices (the biggest is picked for you) */
+  .savemodal{max-width:400px}
+  .saveprev{display:grid;place-items:center;background:var(--paper);border-radius:14px;padding:14px;margin:8px 0 12px}
+  .modal .saveprev img{display:block;width:auto;height:auto;max-width:100%;max-height:170px;margin:0;border-radius:4px;box-shadow:0 4px 12px -6px var(--shadow)}
+  .savemodal .savesub{margin:0 0 8px;text-align:left;color:var(--ink);font-weight:800;font-size:.86rem}
+  .sizeopts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+  .modal .sizeopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  .sizeopt .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center}
+  .sizeopt .nm{flex:1;min-width:0}
+  .sizeopt .nm b{display:block;font-size:.95rem;font-weight:900}
+  .sizeopt .nm small{display:block;font-size:.74rem;font-weight:700;color:var(--muted)}
+  .sizeopt .tag{font-size:.66rem;font-weight:900;text-transform:uppercase;letter-spacing:.4px;background:var(--teal);color:var(--teal-ink);border-radius:999px;padding:3px 8px}
+  .modal .sizeopt[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .sizeopt[aria-checked="true"] .dot{border-color:var(--accent);background:var(--accent)}
+  .sizeopt[aria-checked="true"] .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-ink)}
+  .savebtns{display:flex;gap:10px}
+  .savebtns button{flex:1}
+  .modal .savego{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;gap:8px;font-size:1rem}
+  .savego svg{width:19px;height:19px;display:block}
 
   .cheats-btn{font-family:inherit;font-weight:800;font-size:.82rem;width:100%;border:2px solid var(--teal);background:var(--teal);color:var(--teal-ink);border-radius:12px;padding:10px 12px;cursor:pointer}
   .sheet{position:fixed;inset:0;z-index:50;background:rgba(20,16,30,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px}
@@ -353,7 +374,6 @@
   .theme-btn svg{width:19px;height:19px;display:block;margin:auto}
   .zoom-reset svg{width:15px;height:15px;display:block}
   .filesbtn .ic svg{width:17px;height:17px;display:block}
-  .save .ic svg{width:19px;height:19px;display:block}
   .fdel svg{width:17px;height:17px;display:block}
   .fdel{color:var(--muted)}
 
@@ -374,13 +394,14 @@
     .tilepal .swgrid{grid-template-columns:none;grid-template-rows:repeat(3,30px);grid-auto-flow:column;grid-auto-columns:30px;gap:5px}
     .tsw:hover{transform:none}
   }
-  /* quick double taps (Undo, Undo) never zoom the page on an iPad */
+  /* The page itself never zooms on an iPad — not by pinching, not by double tapping. Only the art zooms.
+     (touch-action works as "the strictest wins" down the page, so this covers every button and panel;
+     panels can still scroll. The canvas area has touch-action:none — the app handles pinch there.) */
+  html,body{touch-action:pan-x pan-y}
+  .stage{touch-action:none}
   button,.sw,.tsw{touch-action:manipulation}
+  input,select,textarea{font-size:16px}   /* smaller text makes iPad Safari zoom in when you tap a box */
   /* 👆 Finger mode (iPad without a Pencil): wider tool bar, bigger colour buttons with more room between */
-  .finger-btn{font-family:inherit;font-weight:800;font-size:.82rem;width:100%;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .finger-btn .st{font-size:.7rem;color:var(--muted)}
-  .finger-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .finger-btn[aria-pressed="true"] .st{color:var(--accent-ink)}
   @media (min-width:700px){
     body.finger .toolbar{width:248px}
     body.finger .toolbar .swatches{grid-template-columns:repeat(4,1fr);gap:9px}
@@ -390,6 +411,7 @@
   @media (min-width:700px) and (orientation:landscape){
     body.finger .toolbar{width:320px}
     body.finger .toolbar .swatches,body.finger .toolbar .swgrid{grid-template-columns:repeat(6,1fr)}
+    body.finger .toolbar .toolgrid{grid-template-columns:repeat(5,1fr)}
   }
   body.finger .sw{border-radius:11px}
   body.finger .ramps{gap:8px}
@@ -404,15 +426,29 @@
 <div class="app-shell">
   <div class="tabbar">
     <div class="tabs" id="tabs"></div>
-    <button class="newtab" id="newTab" title="New artwork" aria-label="New artwork">＋</button>
+    <button class="newtab" id="newTab" title="New artwork" aria-label="New artwork"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <span class="tabspacer"></span>
     <button class="filesbtn" id="filesBtn" title="See all your artworks — open or delete them" aria-label="All artworks"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="lbl">All artworks</span></button>
+    <button class="filesbtn savebtn" id="saveBtn" title="Save a picture of your art (⌘/Ctrl+S)" aria-label="Save picture"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="lbl">Save picture</span></button>
     <div id="naMount" style="display:contents"></div>
   </div>
   <div class="editor">
   <div class="stage" id="stage">
     <canvas id="canvas" width="320" height="320" aria-label="Pixel drawing canvas"></canvas>
-    <button class="theme-btn" id="themeBtn" title="Switch light / dark" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
-    <button class="zoom-reset" id="zoomReset" title="Reset zoom (0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="zoomPct">100%</span></button>
+    <div class="corner-tr">
+      <button class="corner-btn finger-btn" id="fingerBtn" aria-pressed="false" title="Finger mode — bigger colour buttons, for drawing with a finger" aria-label="Finger mode">👆</button>
+      <button class="corner-btn theme-btn" id="themeBtn" title="Switch light / dark" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </div>
+    <div class="stagebar">
+      <div class="sizebar" title="Canvas size — type a number, then press Enter (or tap away)">
+        <span class="sizeic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>
+        <input type="number" inputmode="numeric" id="dimW" min="2" max="200" value="48" aria-label="Width">
+        <span class="dimx">×</span>
+        <input type="number" inputmode="numeric" id="dimH" min="2" max="200" value="48" aria-label="Height">
+        <span class="realsize mo-only" id="realSize" title="Actual finished size: 25 mm tiles with 1.97 mm grout joints">—</span>
+      </div>
+      <button class="zoom-reset" id="zoomReset" title="Reset zoom (0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="zoomPct">100%</span></button>
+    </div>
     <div class="selmenu" id="selMenu" role="toolbar" aria-label="Selection actions">
       <button data-act="move" title="Move — or just drag the selection (M)"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20"/><path d="m9 5 3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></span>Move</button>
       <button data-act="copy" title="Copy, then tap to place it (⌘/Ctrl+C)"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span>Copy</button>
@@ -450,6 +486,7 @@
       <button data-view="pixel" aria-pressed="true" title="Pixel view — flat colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Pixel</button>
       <button data-view="mosaic" aria-pressed="false" title="Mosaic view — real Piccolo tiles with grout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/></svg>Mosaic</button>
     </div>
+    <div class="toolgrid">
     <div class="blocks primary" role="group" aria-label="Drawing tools">
       <button class="blk tool" data-tool="pencil" aria-pressed="true" title="Draw (D)"><span class="key">D</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2 3 21l4.8-.8Z"/><path d="m15 5 4 4"/></svg></span><span class="lb">Draw</span></button>
       <button class="blk tool" data-tool="eraser" aria-pressed="false" title="Erase (E)"><span class="key">E</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></span><span class="lb">Erase</span></button>
@@ -468,9 +505,9 @@
     <div class="blocks">
       <button class="blk" id="undoBtn" title="Undo (Ctrl/⌘+Z)"><span class="key">⌘Z</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></span><span class="lb">Undo</span></button>
       <button class="blk" id="redoBtn" title="Redo (Ctrl/⌘+Y)"><span class="key">⌘Y</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg></span><span class="lb">Redo</span></button>
-      <button class="blk" id="pasteBtn" title="Paste (Ctrl/⌘+V or P)"><span class="key">⌘V</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span><span class="lb">Paste</span></button>
       <button class="blk" id="gridBtn" aria-pressed="true" title="Grid (G)"><span class="key">G</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span class="lb">Grid</span></button>
       <button class="blk" id="clearBtn" title="Clear all"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></span><span class="lb">Clear</span></button>
+    </div>
     </div>
     </div>
 
@@ -497,31 +534,18 @@
     </div>
 
     <hr class="divider phone-more">
-
-    <div class="dims phone-more">
-      <div class="dim"><span class="dimlab">Width</span><input type="number" id="dimW" min="2" max="200" value="48" aria-label="Width" title="Type a number and press Enter to apply"></div>
-      <span class="dimx">×</span>
-      <div class="dim"><span class="dimlab">Height</span><input type="number" id="dimH" min="2" max="200" value="48" aria-label="Height" title="Type a number and press Enter to apply"></div>
-      <span class="dimhint">↵ apply</span>
-    </div>
-    <div class="realsize phone-more mo-only" id="realSize" title="Actual finished size: 25 mm tiles with 1.97 mm grout joints">—</div>
-
-    <div class="saverow phone-more">
-      <button class="save" id="saveBtn" title="Save picture (Ctrl/⌘+S)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>Save</button>
-      <div class="scale-opts" id="scaleOpts" hidden>
-        <button class="px-only" data-x="1" title="Download 1× (tiny)">1×</button>
-        <button class="px-only" data-x="2" title="Download 2×">2×</button>
-        <button class="px-only" data-x="16" title="Download 16× (biggest)">16×</button>
-        <button class="mo-only" data-x="24" title="Download big (recommended)">Big</button>
-        <button class="mo-only" data-x="48" title="Download extra large">XL</button>
-        <button class="close" id="scaleClose" title="Cancel">✕</button>
-      </div>
-    </div>
-
-    <hr class="divider phone-more">
-    <button class="finger-btn phone-more" id="fingerBtn" aria-pressed="false" title="Bigger colour buttons, for drawing with a finger"><span>👆 Finger mode</span><span class="st">Off</span></button>
     <button class="cheats-btn phone-more" id="cheatsBtn">🕹️ Cheat codes</button>
   </div>
+  </div>
+</div>
+
+<div class="overlay" id="saveDlg" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+  <div class="modal savemodal">
+    <h2 id="saveTitle">Save picture</h2>
+    <div class="saveprev"><img id="savePrev" alt="Your art"></div>
+    <p class="savesub">How big should the picture be?</p>
+    <div class="sizeopts" id="sizeOpts" role="radiogroup" aria-label="Picture size"></div>
+    <div class="savebtns"><button id="saveCancel">Cancel</button><button class="savego" id="saveGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Save</button></div>
   </div>
 </div>
 
@@ -550,9 +574,10 @@
       <div class="cheat-card"><h3>▦ Grout &amp; grid</h3><p>In Mosaic view the <b>Grout</b> button (top left) picks the colour of the gaps between tiles — or none. <b>Grid</b> shows guide lines, with darker lines across the middle to help you keep things even. They're not in your saved picture.</p></div>
       <div class="cheat-card"><h3>✂️ Select</h3><p>Drag a box with <b>Select</b> and a menu pops up: <b>Move</b>, <b>Copy</b>, <b>Fill</b>, <b>Mirror</b>, <b>Flip</b>, <b>Rotate</b>, <b>Resize</b>, <b>Delete</b>. Drag inside the box to move it. Copy, then tap to stamp it as many times as you like.</p></div>
       <div class="cheat-card"><h3>↔️ Resize</h3><p>Tap <b>Resize</b>, then drag a corner — you see it change as you go. <b>½</b> and <b>2×</b> make it exactly half or double. <b>Done</b> keeps it; <b>✕</b> puts it back.</p></div>
-      <div class="cheat-card"><h3>📏 Canvas size</h3><p>Type a width and height and press <b>Enter</b>. If the new size would cut off some of your art, it asks first. In Mosaic view you also see the real size in cm.</p></div>
+      <div class="cheat-card"><h3>📏 Canvas size</h3><p>The size box is at the <b>bottom left</b>. Type a width and height and press <b>Enter</b> (or tap away). If the new size would cut off some of your art, it asks first. In Mosaic view you also see the real size in cm.</p></div>
       <div class="cheat-card"><h3>🔍 Move around</h3><p>Pinch with two fingers (or scroll) to zoom, and drag with two fingers (or hold <b>Space</b> and drag) to move around. Tap the <b>zoom %</b> button to snap back.</p></div>
-      <div class="cheat-card"><h3>👆 Finger mode</h3><p>No pencil? Turn on <b>Finger mode</b> at the bottom of the tools for bigger colour buttons. It stays on for this iPad until you turn it off.</p></div>
+      <div class="cheat-card"><h3>👆 Finger mode</h3><p>No pencil? Tap <b>👆</b> at the top right, next to light / dark, for bigger colour buttons. It stays on for this iPad until you turn it off.</p></div>
+      <div class="cheat-card"><h3>💾 Save picture</h3><p>Your art saves by itself as you draw. To keep a picture of it, tap <b>Save picture</b> at the top, pick a size (<b>Big</b> is already picked) and tap <b>Save</b>.</p></div>
       <div class="cheat-card kbd-card"><h3>⌨️ Secret keys</h3>
         <div class="kbd-grid">
           <span><kbd>D</kbd> draw</span><span><kbd>E</kbd> erase</span>
@@ -912,11 +937,23 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     if(canvas.width!==cols*u || canvas.height!==rows*u){ canvas.width=cols*u; canvas.height=rows*u; }
     render();
   }
+  // The art never sits under the size box (bottom left) or the buttons in the top corners: if there's no room
+  // beside the art for them (an iPad held sideways), the art leaves a strip for them above / below instead.
+  var stageBar=document.querySelector(".stagebar .sizebar"), cornerTR=document.querySelector(".corner-tr");
   function fitCanvas(){
-    var availW=stage.clientWidth-2*PAD, availH=stage.clientHeight-2*PAD;
-    if(availW<=0||availH<=0) return;
-    var aspect=cols/rows, w, h;
-    if(availW/availH > aspect){ h=availH; w=h*aspect; } else { w=availW; h=w/aspect; }
+    var sw=stage.clientWidth, sh=stage.clientHeight;
+    if(sw-2*PAD<=0||sh-2*PAD<=0) return;
+    var aspect=cols/rows, w, h, padT=PAD, padB=PAD;
+    function fit(aw,ah){ if(aw/ah > aspect){ h=ah; w=h*aspect; } else { w=aw; h=w/aspect; } }
+    fit(sw-2*PAD, sh-2*PAD);
+    var botW=(stageBar?stageBar.offsetWidth:0)+12+8, botH=(stageBar?stageBar.offsetHeight:0)+12+8;
+    var gc=document.getElementById("groutCtl");
+    var topW=Math.max(cornerTR?cornerTR.offsetWidth:0, gc&&gc.offsetWidth?gc.offsetWidth:0)+12+8, topH=40+12+8;
+    if((sw-w)/2<botW && (sh-h)/2<botH){ padB=botH; fit(sw-2*PAD, sh-padT-padB); }
+    if((sw-w)/2<topW && (sh-padB-padT-h)/2+padT<topH){ padT=topH; fit(sw-2*PAD, sh-padT-padB); }
+    if(stage.style.paddingTop!==padT+"px") stage.style.paddingTop=padT+"px";
+    if(stage.style.paddingBottom!==padB+"px") stage.style.paddingBottom=padB+"px";
+    if(w<=0||h<=0) return;
     fitW=Math.floor(w); fitH=Math.floor(h);
     canvas.style.width=fitW+"px"; canvas.style.height=fitH+"px";
     rasterize();
@@ -1118,13 +1155,11 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     if(rz) rzCommit();
     pasteMode=true; previewing=false; selection=null;
     toolBtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
-    pasteBtn.setAttribute("aria-pressed","true");
     pasteHint.classList.add("show");
     centerPreview(); render();
   }
   function exitPaste(){
     pasteMode=false; previewing=false; pastePreview=null;
-    pasteBtn.setAttribute("aria-pressed","false");
     pasteHint.classList.remove("show");
   }
   function updatePreview(e){
@@ -1352,7 +1387,6 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
 
   var undoBtn=document.getElementById("undoBtn");
   var redoBtn=document.getElementById("redoBtn");
-  var pasteBtn=document.getElementById("pasteBtn");
   var pasteHint=document.getElementById("pasteHint");
   var gridBtn=document.getElementById("gridBtn");
   var zoomReset=document.getElementById("zoomReset");
@@ -1671,7 +1705,6 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   function clearAll(){ if(rz) rzCancel(); if(model.some(function(v){return v;})){ pushState(); model=new Array(cols*rows).fill(null); selection=null; render(); save(); refreshEdit(); } }
   undoBtn.addEventListener("click", undo);
   redoBtn.addEventListener("click", redo);
-  pasteBtn.addEventListener("click", enterPaste);
   gridBtn.addEventListener("click", toggleGrid);
   document.getElementById("clearBtn").addEventListener("click", clearAll);
   zoomReset.addEventListener("click", resetView);
@@ -1679,7 +1712,6 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     if(typeof mapPanel!=="undefined" && mapPanel && !mapPanel.hidden){ if(viewMode==="mosaic") autoMap(false); renderMap(); }
     undoBtn.disabled=undoStack.length===0;
     redoBtn.disabled=redoStack.length===0;
-    pasteBtn.disabled=!clip;
   }
 
   // ---- size: applies on Enter (or tapping away), asks before cropping art ----
@@ -1689,7 +1721,8 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   function updateRealSize(w,h){
     w=w||cols; h=h||rows;
     var wmm=w*TILE_MM+(w-1)*JOINT_MM, hmm=h*TILE_MM+(h-1)*JOINT_MM;
-    realSize.innerHTML="Real size <b>"+Math.round(wmm)+" × "+Math.round(hmm)+" mm</b> · "+(wmm/10).toFixed(1)+" × "+(hmm/10).toFixed(1)+" cm";
+    realSize.innerHTML="<b>"+(wmm/10).toFixed(1)+" × "+(hmm/10).toFixed(1)+" cm</b> real size";
+    realSize.title="Real size: "+Math.round(wmm)+" × "+Math.round(hmm)+" mm (25 mm tiles with 1.97 mm grout joints)";
   }
   function syncDims(){ dimW.value=cols; dimH.value=rows; updateRealSize(); }
   function resizeTo(nw,nh){
@@ -2034,15 +2067,46 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
       triggerDownload(off.toDataURL("image/png"));
     }
   }
+  // Save picture: a small window to choose the size. The biggest is picked for you; tap Save to download.
   var saveBtn=document.getElementById("saveBtn");
-  var scaleOpts=document.getElementById("scaleOpts");
-  function openScale(){ saveBtn.hidden=true; scaleOpts.hidden=false; }
-  function closeScale(){ scaleOpts.hidden=true; saveBtn.hidden=false; }
-  saveBtn.addEventListener("click", openScale);
-  scaleOpts.querySelectorAll("button[data-x]").forEach(function(b){
-    b.addEventListener("click", function(){ downloadScale(+b.dataset.x); closeScale(); });
-  });
-  document.getElementById("scaleClose").addEventListener("click", closeScale);
+  var saveDlg=document.getElementById("saveDlg");
+  var sizeOpts=document.getElementById("sizeOpts");
+  var saveX=16;
+  function saveChoices(){
+    return viewMode==="mosaic"
+      ? [{x:24,nm:"Big",best:true},{x:48,nm:"Extra big"}]
+      : [{x:16,nm:"Big",best:true},{x:2,nm:"Small"},{x:1,nm:"Tiny",note:"one dot for each square"}];
+  }
+  function markSaveChoice(){
+    sizeOpts.querySelectorAll(".sizeopt").forEach(function(b){ b.setAttribute("aria-checked", +b.dataset.x===saveX ? "true":"false"); });
+  }
+  function openSave(){
+    if(mv) dropMove();
+    if(rz) rzCommit();
+    var ch=saveChoices(); saveX=ch[0].x;
+    sizeOpts.innerHTML="";
+    ch.forEach(function(c){
+      var b=document.createElement("button");
+      b.type="button"; b.className="sizeopt"; b.dataset.x=c.x; b.setAttribute("role","radio");
+      b.innerHTML='<span class="dot"></span><span class="nm"><b>'+c.nm+'</b><small>'+(cols*c.x)+' × '+(rows*c.x)+' pixels'+(c.note?' · '+c.note:'')+'</small></span>'+(c.best?'<span class="tag">Best</span>':'');
+      b.addEventListener("click", function(){ saveX=c.x; markSaveChoice(); });
+      b.addEventListener("dblclick", function(){ saveX=c.x; doSave(); });
+      sizeOpts.appendChild(b);
+    });
+    markSaveChoice();
+    var px=Math.max(cols,rows), ex=Math.max(1, Math.min(viewMode==="mosaic"?24:16, Math.ceil(340/px)));
+    var prev=document.getElementById("savePrev");
+    prev.style.imageRendering = viewMode==="mosaic" ? "auto" : "pixelated";
+    prev.src=renderExport(ex).toDataURL("image/png");
+    saveDlg.classList.add("open");
+    document.getElementById("saveGo").focus({preventScroll:true});
+  }
+  function closeSave(){ saveDlg.classList.remove("open"); }
+  function doSave(){ closeSave(); downloadScale(saveX); }
+  saveBtn.addEventListener("click", openSave);
+  document.getElementById("saveGo").addEventListener("click", doSave);
+  document.getElementById("saveCancel").addEventListener("click", closeSave);
+  saveDlg.addEventListener("click", function(e){ if(e.target===saveDlg) closeSave(); });
   document.getElementById("closeModal").addEventListener("click", function(){ overlay.classList.remove("open"); });
   overlay.addEventListener("click", function(e){ if(e.target===overlay) overlay.classList.remove("open"); });
 
@@ -2051,6 +2115,12 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     var tag=(e.target.tagName||"").toLowerCase();
     if(tag==="input"||tag==="textarea") return;
     var k=e.key.toLowerCase();
+    if(saveDlg.classList.contains("open")){        // the Save window takes the keys while it's open
+      if(k==="escape"){ closeSave(); }
+      else if(k==="enter"){ e.preventDefault(); doSave(); }
+      else if(k==="arrowup"||k==="arrowdown"){ e.preventDefault(); var xs=saveChoices().map(function(c){return c.x;}), i=xs.indexOf(saveX); saveX=xs[(i+(k==="arrowdown"?1:xs.length-1))%xs.length]; markSaveChoice(); }
+      return;
+    }
     if(e.key==="Alt"){ if(!altHeld){ altHeld=true; updateCursor(); } e.preventDefault(); return; }
     if(e.ctrlKey||e.metaKey){
       if(k==="z"){ e.preventDefault(); e.shiftKey?redo():undo(); }
@@ -2058,7 +2128,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
       else if(k==="c"){ e.preventDefault(); copyAndPaste(); }
       else if(k==="v"){ e.preventDefault(); enterPaste(); }
       else if(k==="x"){ e.preventDefault(); cutAndPaste(); }
-      else if(k==="s"){ e.preventDefault(); downloadScale(viewMode==="mosaic"?24:16); }
+      else if(k==="s"){ e.preventDefault(); if(!saveDlg.classList.contains("open")) openSave(); }
       return;
     }
     if(e.key===" "){ spaceHeld=true; e.preventDefault(); document.body.classList.add("space-pan"); return; }
@@ -2085,7 +2155,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     else if(k==="r") rotate(!e.shiftKey);
     else if(k==="]") scaleSel(true);
     else if(k==="[") scaleSel(false);
-    else if(k==="escape"){ if(cheatsSheet.classList.contains("show")) closeCheats(); else if(!groutPop.hidden) closeGroutPop(); else if(!mapPanel.hidden) closeMap(); else if(!scaleOpts.hidden) closeScale(); else if(pasteMode) selectTool(tool); }
+    else if(k==="escape"){ if(cheatsSheet.classList.contains("show")) closeCheats(); else if(!groutPop.hidden) closeGroutPop(); else if(!mapPanel.hidden) closeMap(); else if(pasteMode) selectTool(tool); }
     else if(k==="+"||k==="=") zoomCenter(1.15);
     else if(k==="-"||k==="_") zoomCenter(1/1.15);
     else if(k==="0") resetView();
@@ -2103,15 +2173,21 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   function setFinger(on){
     document.body.classList.toggle("finger", on);
     fingerBtn.setAttribute("aria-pressed", on?"true":"false");
-    fingerBtn.querySelector(".st").textContent = on ? "On" : "Off";
+    fingerBtn.title = "Finger mode is "+(on?"on":"off")+" — bigger colour buttons, for drawing with a finger";
   }
   try{ setFinger(localStorage.getItem("pixelpad-finger")==="1"); }catch(e){}
   fingerBtn.addEventListener("click", function(){
     var on=!document.body.classList.contains("finger"); setFinger(on);
     try{ localStorage.setItem("pixelpad-finger", on?"1":"0"); }catch(e){}
   });
-  // in Finger mode a pinch outside the canvas doesn't zoom the whole page (iPad Safari)
-  document.addEventListener("gesturestart", function(e){ if(document.body.classList.contains("finger")) e.preventDefault(); });
+  // The whole page never zooms on an iPad (it moved the tool bars away and confused young learners).
+  // Only the art zooms, with the app's own pinch. Belt and braces for iPad Safari, which ignores
+  // user-scalable=no: block its pinch gesture, any pinching touch move, and double-tap zoom.
+  ["gesturestart","gesturechange","gestureend"].forEach(function(t){
+    document.addEventListener(t, function(e){ e.preventDefault(); }, {passive:false});
+  });
+  document.addEventListener("touchmove", function(e){ if(typeof e.scale==="number" && e.scale!==1) e.preventDefault(); }, {passive:false});
+  document.addEventListener("dblclick", function(e){ if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); }, {passive:false});
   var themeBtn=document.getElementById("themeBtn");
   function applyThemeIcon(){
     var t=document.documentElement.getAttribute("data-theme");
@@ -2300,7 +2376,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   newTabBtn.addEventListener("click", newProject);
 
   // ---- keep fitted ----
-  if(window.ResizeObserver){ new ResizeObserver(fitCanvas).observe(stage); }
+  if(window.ResizeObserver){ try{ new ResizeObserver(fitCanvas).observe(stage,{box:"border-box"}); }catch(e){ new ResizeObserver(fitCanvas).observe(stage); } }
   window.addEventListener("resize", fitCanvas);
   window.addEventListener("orientationchange", function(){ setTimeout(fitCanvas,120); });
 
