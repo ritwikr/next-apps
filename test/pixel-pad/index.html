@@ -272,7 +272,7 @@
     max-height:50vh;overflow:auto;
   }
   @media (min-width:700px){
-    .toolbar{width:196px;border-top:none;border-left:1px solid var(--line);max-height:none;height:100%;scrollbar-gutter:stable}
+    .toolbar{width:208px;border-top:none;border-left:1px solid var(--line);max-height:none;height:100%;scrollbar-gutter:stable}
   }
 
   .blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
@@ -418,7 +418,7 @@
   }
   /* minimal line icons (greyscale UI) */
   .mi svg{width:16px;height:16px;display:block}
-  .theme-btn svg{width:19px;height:19px;display:block;margin:auto}
+  .theme-btn svg,.finger-btn svg{width:19px;height:19px;display:block;margin:auto}
   .zoom-reset svg{width:15px;height:15px;display:block}
   .filesbtn .ic svg{width:17px;height:17px;display:block}
   .fdel svg{width:17px;height:17px;display:block}
@@ -471,6 +471,58 @@
     body.finger .swatches{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
     body.finger .tilepal .swgrid{grid-template-rows:repeat(3,40px);grid-auto-columns:40px;gap:7px}
   }
+
+  /* ===== Tiles (Dec 2026) — iPads and computers =====
+     Buttons sit edge to edge in a grid, split by thin lines, instead of separate rounded buttons with gaps
+     and borders around each. Space is tight on an iPad, so the room this frees goes into bigger tap areas
+     and slightly bigger text. (Phones keep their bottom bar as it was.) */
+  @media (min-width:700px){
+    /* --- top bar: every button is a full-height tile --- */
+    .tabbar{padding:0;gap:0;align-items:stretch;min-height:50px}
+    .tabs{gap:0;align-items:stretch}
+    .tab{border:none;border-radius:0;border-right:1px solid var(--line);min-height:50px}
+    .tabname{font-size:.86rem;padding:0 16px}
+    .tabedit{font-size:.86rem;margin:7px 8px;border-radius:8px}
+    .tabx{width:46px}
+    .tabx svg{width:16px;height:16px}
+    .newtab{width:52px;height:auto;border:none;border-radius:0;border-right:1px solid var(--line)}
+    .newtab svg{width:20px;height:20px}
+    .filesbtn{height:auto;border:none;border-radius:0;border-left:1px solid var(--line);padding:0 18px;font-size:.86rem;gap:8px}
+    .filesbtn .ic svg{width:19px;height:19px}
+    .tabbar .na-wrap{align-self:stretch;align-items:stretch;gap:0}
+    .tabbar .na-acct,.tabbar .na-status{height:auto;border:none;border-radius:0;border-left:1px solid var(--line);font-size:.86rem;padding:0 18px}
+    .tabbar .na-acct:not(.out){padding:0 18px 0 12px}
+    .tabbar .na-acct svg,.tabbar .na-status svg{width:19px;height:19px}
+
+    /* --- tool bar: sections split by lines, tools in one tiled grid --- */
+    .toolbar{padding:0;gap:0}
+    .toolbar .divider{display:none}
+    .toolbar > *{border-bottom:1px solid var(--line);flex-shrink:0}   /* a long tile list scrolls; it never squashes the parts above */
+    /* one connected pill, split down the middle by a straight line; the chosen half fills yellow
+       (round outer end, straight at the centre) */
+    .toolbar > .viewsw{margin:10px 8px;border:2px solid var(--line);border-radius:999px;padding:0;gap:0;background:var(--paper);overflow:hidden;grid-template-columns:auto auto}
+    .viewsw button{min-height:42px;font-size:.82rem;background:transparent;border:none;border-radius:0;gap:6px;padding:0 12px;white-space:nowrap}   /* "auto auto": leftover room is shared, so both labels get the same side padding */
+    .viewsw button + button{border-left:2px solid var(--line)}
+    .viewsw button svg{width:17px;height:17px;flex:0 0 auto}
+    .viewsw button[aria-pressed="true"]{background:var(--accent)}
+    .toolbar .toolgrid{border-top:1px solid var(--line)}
+    /* lines come from each tile's own edge, so a part-filled last row leaves no grey gap */
+    .toolbar .toolgrid,body.finger .toolbar .toolgrid{gap:1px}
+    .toolgrid .blk{border:none;border-radius:0;min-height:64px;background:var(--card);gap:4px;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
+    .toolgrid .blk .lb{font-size:.72rem}
+    .toolgrid .blk .ic svg{width:25px;height:25px}
+    .toolgrid .blk[aria-pressed="true"]{background:var(--accent)}
+    .toolgrid #gridBtn[aria-pressed="true"]{background:var(--teal)}
+    .toolgrid .blk:disabled{opacity:1}
+    .toolgrid .blk:disabled > *{opacity:.32}
+    .toolgrid .blk .key{top:5px;right:6px;font-size:.55rem}
+    /* colours keep their own spaced, rounded buttons (the gaps make them easier to hit) */
+    .toolbar .colors{padding:12px}
+    .toolbar .custom{font-size:.86rem}
+    .toolbar .tilepal{padding:10px 12px}
+    .toolbar .cheats-btn{margin-top:auto;border:none;border-top:1px solid var(--line);border-radius:0;min-height:50px;font-size:.88rem;flex:0 0 auto}
+    .toolbar > .cheats-btn{border-bottom:none}
+  }
 </style>
 
 <div class="app-shell">
@@ -478,23 +530,23 @@
     <div class="tabs" id="tabs"></div>
     <button class="newtab" id="newTab" title="New artwork" aria-label="New artwork"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <span class="tabspacer"></span>
-    <button class="filesbtn" id="filesBtn" title="See all your artworks — open or delete them" aria-label="All artworks"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="lbl">All artworks</span></button>
-    <button class="filesbtn savebtn" id="saveBtn" title="Save a picture of your art (⌘/Ctrl+S)" aria-label="Save picture"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="lbl">Save picture</span></button>
+    <button class="filesbtn" id="filesBtn" title="See all your art — open or delete it" aria-label="All art"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="lbl">All art</span></button>
+    <button class="filesbtn savebtn" id="saveBtn" title="Save a picture of your art (⌘/Ctrl+S)" aria-label="Save"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="lbl">Save</span></button>
     <div id="naMount" style="display:contents"></div>
   </div>
   <div class="editor">
   <div class="stage" id="stage">
     <canvas id="canvas" width="320" height="320" aria-label="Pixel drawing canvas"></canvas>
     <div class="corner-tr">
-      <button class="corner-btn finger-btn" id="fingerBtn" aria-pressed="false" title="Finger mode — bigger colour buttons, for drawing with a finger" aria-label="Finger mode">👆</button>
+      <button class="corner-btn finger-btn" id="fingerBtn" aria-pressed="false" title="Finger mode — bigger colour buttons, for drawing with a finger" aria-label="Finger mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button>
       <button class="corner-btn theme-btn" id="themeBtn" title="Switch light / dark" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
     </div>
     <div class="stagebar">
       <div class="sizebar" id="sizeBar" title="Canvas size — tap a number to change it">
         <span class="sizeic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>
-        <span class="dimhit" data-dim="w"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" id="dimW" value="48" aria-label="Width"></span>
+        <span class="dimhit" data-dim="w"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" id="dimW" value="24" aria-label="Width"></span>
         <span class="dimx">×</span>
-        <span class="dimhit" data-dim="h"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" id="dimH" value="48" aria-label="Height"></span>
+        <span class="dimhit" data-dim="h"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" id="dimH" value="24" aria-label="Height"></span>
         <span class="realsize mo-only" id="realSize" title="Actual finished size: 25 mm tiles with 1.97 mm grout joints">—</span>
       </div>
       <button class="zoom-reset" id="zoomReset" title="Reset zoom (0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="zoomPct">100%</span></button>
@@ -502,9 +554,9 @@
     <!-- On an iPad, tapping the size opens this small number pad instead of the full keyboard -->
     <div class="numpad" id="numPad" role="dialog" aria-label="Canvas size" hidden>
       <div class="np-dims">
-        <button class="np-dim" data-dim="w" aria-label="Width"><small>Width</small><span class="np-val" id="npW">48</span></button>
+        <button class="np-dim" data-dim="w" aria-label="Width"><small>Width</small><span class="np-val" id="npW">24</span></button>
         <span class="np-x" aria-hidden="true">×</span>
-        <button class="np-dim" data-dim="h" aria-label="Height"><small>Height</small><span class="np-val" id="npH">48</span></button>
+        <button class="np-dim" data-dim="h" aria-label="Height"><small>Height</small><span class="np-val" id="npH">24</span></button>
       </div>
       <div class="np-quick" id="npQuick"></div>
       <div class="np-keys" id="npKeys"></div>
@@ -637,9 +689,9 @@
       <div class="cheat-card"><h3>↔️ Resize</h3><p>Tap <b>Resize</b>, then drag a corner — you see it change as you go. <b>½</b> and <b>2×</b> make it exactly half or double. <b>Done</b> keeps it; <b>✕</b> puts it back.</p></div>
       <div class="cheat-card"><h3>📏 Canvas size</h3><p>The size box is at the <b>bottom left</b>. Tap a number and a number pad pops up: type the new size or tap a quick size like <b>32</b>, then <b>Done</b>. If the new size would cut off some of your art, it asks first. In Mosaic view you also see the real size in cm.</p></div>
       <div class="cheat-card"><h3>🔍 Move around</h3><p>Pinch with two fingers (or scroll) to zoom, and drag with two fingers (or hold <b>Space</b> and drag) to move around. Tap the <b>zoom %</b> button to snap back.</p></div>
-      <div class="cheat-card"><h3>👆 Finger mode</h3><p>No pencil? Tap <b>👆</b> at the top right, next to light / dark, for bigger colour buttons. It stays on for this iPad until you turn it off.</p></div>
-      <div class="cheat-card"><h3>🗂️ All artworks</h3><p>Tap <b>All artworks</b> at the top to see everything you've made. Deleted artworks fly into the <b>Bin</b> — tap Bin to see them and bring one back (they stay 15 days). <b>Download all my work</b> keeps a copy as a file.</p></div>
-      <div class="cheat-card"><h3>💾 Save picture</h3><p>Your art saves by itself as you draw. To keep a picture of it, tap <b>Save picture</b> at the top, pick a size (<b>Big</b> is already picked) and tap <b>Save</b>.</p></div>
+      <div class="cheat-card"><h3>👆 Finger mode</h3><p>No pencil? Tap the <b>finger</b> button at the top right, next to light / dark, for bigger colour buttons. It stays on for this iPad until you turn it off.</p></div>
+      <div class="cheat-card"><h3>🗂️ All art</h3><p>Tap <b>All art</b> at the top to see everything you've made. Deleted artworks fly into the <b>Bin</b> — tap Bin to see them and bring one back (they stay 15 days). <b>Download all my work</b> keeps a copy as a file.</p></div>
+      <div class="cheat-card"><h3>💾 Save</h3><p>Your art saves by itself as you draw. To keep a picture of it, tap <b>Save</b> at the top, pick a size (<b>Big</b> is already picked) and tap <b>Save</b>. Each picture is named after your artwork with the date and time, so a new save never replaces an old one.</p></div>
       <div class="cheat-card kbd-card"><h3>⌨️ Secret keys</h3>
         <div class="kbd-grid">
           <span><kbd>D</kbd> draw</span><span><kbd>E</kbd> erase</span>
@@ -659,9 +711,9 @@
   </div>
 </div>
 
-<div class="files" id="files" aria-hidden="true" role="dialog" aria-label="All your artworks">
+<div class="files" id="files" aria-hidden="true" role="dialog" aria-label="All your art">
   <div class="files-inner">
-    <div class="files-top"><h2>All your artworks</h2><button class="files-btn" id="filesNew">＋ New artwork</button><button class="files-btn" id="filesClose">Done</button></div>
+    <div class="files-top"><h2>All your art</h2><button class="files-btn" id="filesNew">＋ New artwork</button><button class="files-btn" id="filesClose">Done</button></div>
     <p class="files-sub" id="filesSub">Tap an artwork to open it. Closing a tab never deletes anything — your artworks wait here.</p>
     <div class="files-list" id="filesList"></div>
     <div class="files-foot">
@@ -875,7 +927,8 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   var canvas=document.getElementById("canvas");
   var ctx=canvas.getContext("2d");
 
-  var cols=48, rows=48, tool="pencil", currentColor=soften("#7C4DE0"), gridOn=true, gridOnM=false;
+  var NEW_SIZE=24;   // new artworks start at 24 × 24 (saved artworks keep their size)
+  var cols=NEW_SIZE, rows=NEW_SIZE, tool="pencil", currentColor=soften("#7C4DE0"), gridOn=true, gridOnM=false;
   // per artwork: which view it's in, its grout, and its "your colours → tiles" list
   var viewMode="pixel", grout=DEFAULT_GROUT, tmap={}, tmapDirty=false, currentTile="siennared", mosaicImported=false;
   var model=new Array(cols*rows).fill(null);
@@ -968,7 +1021,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
       seq=v2.seq||0;
       projects=v2.projects.map(projFrom);
       mosaicImported=!!v2.mosaicImported;
-      emptyOldBin(); if(!liveList().length) projects.push(makeProject(null,48,48,null));
+      emptyOldBin(); if(!liveList().length) projects.push(makeProject(null,NEW_SIZE,NEW_SIZE,null));
       activeId=v2.activeId; if(!activeProj()||inBin(activeProj())) activeId=(openList()[0]||liveList()[0]).id; activeProj().open=true;
       if(typeof v2.color==="string") currentColor=v2.soft90 ? v2.color : soften(v2.color.toUpperCase());
       if(typeof v2.grid==="boolean") gridOn=v2.grid;
@@ -984,7 +1037,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
           if(typeof d.grid==="boolean") gridOn=d.grid;
         }
       }
-      if(!projects.length) projects=[makeProject("Art 1",48,48,null)];
+      if(!projects.length) projects=[makeProject("Art 1",NEW_SIZE,NEW_SIZE,null)];
       activeId=projects[0].id;
     }
     importOldMosaics();
@@ -2224,9 +2277,18 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     return off;
   }
   var canDownload = (window.self===window.top); // sandboxed artifact frames block downloads
+  // Every saved picture gets its own name (artwork name + date + time), so saves never replace each other,
+  // e.g. "Dragon 2026-12-12 at 10.42.07.png" (or "… mosaic …" in Mosaic view)
+  function saveName(){
+    var p=activeProj(), d=new Date();
+    function two(n){ return (n<10?"0":"")+n; }
+    var nm=String((p&&p.name)||"My art").replace(/[\\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim()||"My art";
+    return nm+(viewMode==="mosaic"?" mosaic":"")+" "+d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+
+      " at "+two(d.getHours())+"."+two(d.getMinutes())+"."+two(d.getSeconds())+".png";
+  }
   function triggerDownload(url){
     var a=document.createElement("a");
-    a.href=url; a.download=(viewMode==="mosaic")?"my-mosaic.png":"my-pixel-art.png";
+    a.href=url; a.download=saveName();
     document.body.appendChild(a); a.click(); a.remove();
   }
   function showSaveModal(off){
@@ -2444,7 +2506,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
   }
   function newProject(){
     commitActive();
-    var p=makeProject(null,48,48,null); projects.push(p); activeId=p.id;
+    var p=makeProject(null,NEW_SIZE,NEW_SIZE,null); projects.push(p); activeId=p.id;
     loadProject(p);
   }
   // Tabs are just "what's open". Closing a tab never deletes; deleting lives in the All-artworks panel.
@@ -2468,7 +2530,7 @@ window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k
     var oi=openList().indexOf(p), wasActive=(id===activeId);
     if(isBlank(p)) projects.splice(projects.indexOf(p),1); // nothing drawn → nothing to keep
     else { p.binnedAt=Date.now(); p.open=false; }        // into the Bin for 15 days
-    if(!openList().length){ projects.push(makeProject(null,48,48,null)); wasActive=true; oi=0; }
+    if(!openList().length){ projects.push(makeProject(null,NEW_SIZE,NEW_SIZE,null)); wasActive=true; oi=0; }
     if(wasActive){ var rest=openList(); activeId=rest[Math.max(0,Math.min(oi,rest.length-1))].id; loadProject(activeProj()); }
     else { renderTabs(); save(); }
     renderFiles();
