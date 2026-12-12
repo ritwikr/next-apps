@@ -604,6 +604,15 @@ var CSS = "" +
 ".na-menu button{display:block;width:100%;text-align:left;padding:10px;border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}" +
 ".na-menu button:hover{background:var(--teal,rgba(0,0,0,.06))}" +
 ".na-menu hr{border:0;border-top:1px solid var(--line,#ddd);margin:6px 0}" +
+".na-menu.na-join{width:300px;padding:16px}" +
+".na-perks{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:12px}" +
+".na-perks li{display:flex;align-items:center;gap:12px;font-size:.86rem;font-weight:700;line-height:1.3}" +
+".na-perks .na-pic{width:36px;height:36px;flex:0 0 auto;border-radius:10px;background:color-mix(in srgb, var(--accent,#FDB913) 22%, transparent);color:var(--ink,#222);display:grid;place-items:center}" +
+".na-perks .na-pic svg{width:20px;height:20px;display:block}" +
+".na-menu button.na-go{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:48px;border-radius:12px;background:var(--accent,#FDB913);color:var(--accent-ink,#111);font-weight:900;font-size:.98rem}" +
+".na-menu button.na-go:hover{background:var(--accent,#FDB913);filter:brightness(1.05)}" +
+".na-menu button.na-go svg{width:19px;height:19px;display:block}" +
+".na-menu .na-fine{margin:10px 2px 0;color:var(--muted,#777);font-size:.74rem;line-height:1.4;text-align:center}" +
 ".na-back{position:fixed;inset:0;z-index:1004;background:rgba(10,8,16,.45);display:flex;align-items:center;justify-content:center;padding:16px}" +
 ".na-modal{width:100%;max-width:440px;max-height:calc(100dvh - 32px);overflow:auto;background:var(--card,#fff);color:var(--ink,#222);border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:inherit}" +
 ".na-modal h3{margin:0 0 8px;font-size:1.1rem}" +
@@ -631,6 +640,10 @@ var ICON = {
   person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   ok:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 1.6-9.7A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/><path d="m9.5 14 2 2 3.5-3.5"/></svg>',
   busy:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 1.6-9.7A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/><path d="M12 16v-4m0 0-2 2m2-2 2 2"/></svg>',
+  drive:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 1.6-9.7A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/><path d="M12 16v-5m0 0-2 2m2-2 2 2"/></svg>',
+  devices:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="1.5"/><path d="M5 19h8"/><rect x="17" y="8" width="5" height="11" rx="1.2"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  enter:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>',
   off:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 1.6-9.7A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/><path d="M12 11v3m0 2.5v.01"/></svg>'
 };
 var STATUS = {
@@ -687,19 +700,36 @@ function openMenu(){
     m.appendChild(who);
     item("Sync to Drive now", syncNow);
     item("Bring in guest " + W(2) + "…", function(){ closeMenu(); try { app.flush(); } catch(e) {} offerGuestWork(true).then(function(){ reloadApp(); scheduleSync(); }); });
-    m.appendChild(document.createElement("hr"));
-    item("Download all my work", downloadBackup);
-    item("Restore from a backup…", restoreBackup);
+    if (!app.backupInApp) {
+      m.appendChild(document.createElement("hr"));
+      item("Download all my work", downloadBackup);
+      item("Restore from a backup…", restoreBackup);
+    }
     m.appendChild(document.createElement("hr"));
     item("Sign out", signOut);
   } else {
-    item("Sign in with Google", signIn);
-    var n = document.createElement("div"); n.className = "na-note";
-    n.textContent = "Optional. Saves your work to your own Google Drive so it follows you to any device. Open to " + DOMAINS.map(function(d){ return "@" + d; }).join(" and ") + " accounts for now.";
+    // What signing in gives you (with icons), then one clear yellow button
+    m.className += " na-join";
+    var perks = document.createElement("ul"); perks.className = "na-perks";
+    [["drive", "Your " + W(2) + " save to your own Google Drive"],
+     ["devices", "Open them on any iPad or computer"],
+     ["shield", "Safe even if something happens to " + here()]].forEach(function(p){
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="na-pic">' + ICON[p[0]] + '</span><span></span>';
+      li.lastChild.textContent = p[1]; perks.appendChild(li);
+    });
+    m.appendChild(perks);
+    var go = document.createElement("button"); go.className = "na-go";
+    go.innerHTML = ICON.enter + "<span>Sign in with Google</span>"; go.addEventListener("click", signIn);
+    m.appendChild(go);
+    var n = document.createElement("p"); n.className = "na-fine";
+    n.textContent = "For " + DOMAINS.map(function(d){ return "@" + d; }).join(" and ") + " accounts. Signing in is optional.";
     m.appendChild(n);
-    m.appendChild(document.createElement("hr"));
-    item("Download all my work", downloadBackup);
-    item("Restore from a backup…", restoreBackup);
+    if (!app.backupInApp) {
+      m.appendChild(document.createElement("hr"));
+      item("Download all my work", downloadBackup);
+      item("Restore from a backup…", restoreBackup);
+    }
   }
   document.body.appendChild(m); menuEl = m;
   var r = ui.acct.getBoundingClientRect(), w = m.offsetWidth;
@@ -804,6 +834,8 @@ function register(o){
 
 window.NextAccount = {
   register: register, getItem: getItem, setItem: setItem,
+  // an app can show these itself (register with backupInApp:true to leave them out of the account menu)
+  downloadBackup: function(){ if (app) downloadBackup(); }, restoreBackup: function(){ if (app) restoreBackup(); },
   // for testing / debugging
   _debug: { sync: function(){ return sync(); }, unsynced: unsyncedCount, state: function(){ return { user: user, token: token, sealed: sealed, needSignIn: needSignIn, status: status }; } }
 };
