@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>html,body{margin:0;padding:0}[hidden]{display:none!important}</style>
+<title>Climbing Wall Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Mulish:wght@500;600;700;800;900&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23FBF6EE%22%20stroke%3D%22rgba%2844%2C39%2C64%2C0.12%29%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M6%2027V5h11l9%209v13Z%22%20fill%3D%22%23E8D3AE%22%20stroke%3D%22%232C2740%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M17%205v22%22%20stroke%3D%22%232C2740%22%20stroke-width%3D%221%22%20opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2222%22%20r%3D%222%22%20fill%3D%22%232EAD5B%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2215.5%22%20r%3D%222%22%20fill%3D%22%232EAD5B%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%229.5%22%20r%3D%222%22%20fill%3D%22%232EAD5B%22%2F%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2221%22%20r%3D%222.2%22%20fill%3D%22%23F25FA6%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2214%22%20r%3D%222%22%20fill%3D%22%23F25FA6%22%2F%3E%3C%2Fsvg%3E">
+<style>
+  :root{
+    --font-display:"Gotham Rounded","Nunito",system-ui,sans-serif; --font-sans:"Proxima Nova","Mulish",system-ui,sans-serif;
+    --paper:#F2F2F2; --card:#FFFFFF; --ink:#111111; --muted:#6B6B6B; --line:#E2E2E2; --accent:#FDB913; --accent-ink:#111111;
+    --teal:#E6E6E6; --teal-ink:#111111; --shadow:rgba(0,0,0,0.14); --sel:#FDB913;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --paper:#0E0E0E; --card:#1B1B1B; --ink:#F5F5F5; --muted:#A3A3A3; --line:#2E2E2E; --teal:#3A3A3A; --teal-ink:#F5F5F5; --shadow:rgba(0,0,0,0.55); } }
+  :root[data-theme="dark"]{ --paper:#0E0E0E; --card:#1B1B1B; --ink:#F5F5F5; --muted:#A3A3A3; --line:#2E2E2E; --teal:#3A3A3A; --teal-ink:#F5F5F5; --shadow:rgba(0,0,0,0.55); }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-user-select:none;user-select:none}
+  h1,h2,h3{font-family:var(--font-display)}
+  button,.sw{touch-action:manipulation}
+  input,select{font-size:16px}
+  .app-shell{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+
+  /* ---- top tab bar ---- */
+  .tabbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;min-width:0}
+  .tab{flex:0 0 auto;display:flex;align-items:stretch;border:2px solid var(--line);background:transparent;border-radius:10px;overflow:hidden}
+  .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
+  .tabname{font-family:inherit;font-weight:800;font-size:.78rem;color:var(--ink);background:none;border:none;cursor:pointer;padding:7px 9px 7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+  .tab[aria-selected="true"] .tabname{color:var(--accent-ink)}
+  .tabx{font-family:inherit;background:none;border:none;border-left:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:.8rem;font-weight:800;padding:6px 12px;line-height:1}
+  .tab[aria-selected="true"] .tabx{color:var(--accent-ink);border-left-color:rgba(0,0,0,.2)}
+  .tabedit{font-family:inherit;font-weight:800;font-size:16px;border:none;background:var(--card);color:var(--ink);padding:5px 8px;width:150px;border-radius:8px;outline:2px solid var(--accent)}
+  .newtab{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--muted);font-size:1.2rem;font-weight:800;cursor:pointer}
+  .filesbtn{flex:0 0 auto;height:36px;padding:0 11px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-weight:800;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .filesbtn svg{width:17px;height:17px;display:block}
+  @media (max-width:520px){ .filesbtn .lbl{display:none} .filesbtn{padding:0 9px} }
+
+  /* ---- mode row ---- */
+  .moderow{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+  .seg button{font-family:inherit;font-weight:800;font-size:.8rem;border:none;background:none;color:var(--muted);padding:6px 13px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .seg button svg{width:16px;height:16px;display:block}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .spacer{flex:1 1 auto}
+  .dims{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.76rem;color:var(--muted)}
+  .dims input{width:62px;font-family:inherit;font-weight:800;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:3px 6px;min-height:34px;background:var(--card);color:var(--ink);text-align:center}
+  .dims svg{width:17px;height:17px;display:block}
+  .dims .wtot{color:var(--ink)}
+  .mini{font-family:inherit;font-weight:800;font-size:.76rem;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:34px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  .mini svg{width:16px;height:16px;display:block}
+  .mini:disabled{opacity:.4;cursor:default}
+  @media (max-width:1250px){ .mini .ml{display:none} }
+  @media (max-width:900px){ .dims label{display:none} .seg button{padding:6px 9px} }
+  @media (max-width:700px){ .seg button span{display:none} }
+
+  /* ---- editor ---- */
+  .editor{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  @media (min-width:700px){ .editor{flex-direction:row} }
+  .stage{position:relative;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;background:var(--paper)}
+  .panes{position:absolute;inset:0;display:flex}
+  .pane{position:relative;flex:1 1 0;min-width:0;height:100%;overflow:hidden;touch-action:none}
+  .panes.both .pane + .pane{border-left:2px solid var(--line)}
+  svg.surface{position:absolute;inset:0;width:100%;height:100%;display:block}
+  body.space-pan svg.surface, body.space-pan svg.surface *{cursor:grab!important}
+  body.panning svg.surface, body.panning svg.surface *{cursor:grabbing!important}
+  body.space-pan .v3host canvas{cursor:grab!important}
+  body.panning .v3host canvas{cursor:grabbing!important}
+  body.placing svg.surface .secr{cursor:copy}
+  .surface [data-id]{cursor:move}
+  .pane-tag{position:absolute;top:8px;left:10px;z-index:4;font-weight:900;font-size:.68rem;color:var(--muted);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:3px 9px;pointer-events:none}
+  .v3host{position:absolute;inset:0}
+  .v3host canvas{display:block;width:100%;height:100%;touch-action:none}
+  .v3msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font-weight:800;font-size:.92rem;color:var(--muted);pointer-events:none}
+  .v3msg.show{display:flex}
+  .v3bar{position:absolute;right:12px;bottom:12px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .v3bar button{font-family:inherit;font-weight:800;font-size:.78rem;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer;box-shadow:0 4px 12px -6px var(--shadow)}
+  .v3bar button svg{width:17px;height:17px;display:block}
+
+  .float{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;display:none;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:5px 6px;box-shadow:0 10px 26px -8px var(--shadow);width:max-content;max-width:calc(100% - 124px);flex-wrap:wrap;justify-content:center}
+  .float.show{display:flex}
+  .float > *, .float .fname{flex:0 0 auto;min-width:auto}
+  .float .fname{font-weight:900;font-size:.74rem;padding:0 6px;color:var(--ink);white-space:nowrap}
+  .float .flab{font-weight:900;font-size:.66rem;color:var(--muted);padding:0 2px 0 6px}
+  .float .fval{font-weight:900;font-size:.74rem;min-width:34px;text-align:center}
+  .float button{font-family:inherit;font-weight:800;font-size:.75rem;border:none;background:transparent;color:var(--ink);border-radius:8px;min-height:34px;padding:5px 9px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  .float button:hover{background:var(--paper)}
+  .float button svg{width:16px;height:16px;display:block}
+  .float button.sq{width:34px;padding:0;border:2px solid var(--line);font-size:1rem}
+  .float button.del:hover{background:rgba(224,71,76,.16)}
+  .float button.on{background:var(--accent);color:var(--accent-ink)}
+  .float .fsep{width:1px;align-self:stretch;background:var(--line);margin:2px 3px}
+  .float .dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(0,0,0,.2);padding:0;min-height:0}
+  .float .dot.on{outline:3px solid var(--accent);outline-offset:1px}
+  .float .hico{padding:4px 5px}
+  .float .hico svg{width:22px;height:18px}
+  @media (max-width:560px){ .float{max-width:calc(100% - 20px);top:58px} }
+
+  .zoombar{position:absolute;left:12px;bottom:12px;z-index:5;display:flex;gap:6px}
+  .zoombar button,.theme-btn{width:40px;height:40px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px -6px var(--shadow)}
+  .zoombar button svg,.theme-btn svg{width:18px;height:18px;display:block}
+  .theme-btn{position:absolute;top:12px;right:12px;z-index:6}
+  .status{position:absolute;left:12px;bottom:62px;z-index:5;width:min(272px,calc(100% - 24px));max-height:calc(100% - 140px);overflow:auto;background:var(--card);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 10px 26px -8px var(--shadow);padding:9px 11px 10px;display:none}
+  .status.show{display:block}
+  .st-head{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;font-family:inherit;color:var(--ink);padding:0;cursor:pointer;text-align:left}
+  .st-head .chev{flex:0 0 auto;width:16px;height:16px;display:block;color:var(--muted);transition:transform .15s}
+  .status.min .chev{transform:rotate(180deg)}
+  .status .checks{margin-top:9px}
+  .status.min .checks{display:none}
+  .hint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:7;background:var(--teal);color:var(--teal-ink);font-weight:800;font-size:.8rem;padding:8px 14px;border-radius:999px;box-shadow:0 6px 16px -6px var(--shadow);max-width:92%;text-align:center;display:none;pointer-events:none}
+  .hint.show{display:block}
+
+  /* ---- side rail ---- */
+  .sidebar{flex:0 0 auto;background:var(--card);border-top:1px solid var(--line);padding:11px 12px 14px;display:flex;flex-direction:column;gap:12px;max-height:46vh;overflow:auto}
+  @media (min-width:700px){ .sidebar{width:310px;border-top:none;border-left:1px solid var(--line);max-height:none;height:100%} }
+  @media (min-width:1100px){ .sidebar{width:350px} }
+  .side-h{font-weight:800;font-size:.6rem;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .toolrow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+  .tbtn{font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:6px 3px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer;position:relative}
+  .tbtn .ic svg{width:22px;height:22px;display:block}
+  .tbtn .lb{font-size:.64rem;font-weight:800}
+  .tbtn .key{position:absolute;top:3px;right:5px;font-size:.5rem;font-weight:800;color:var(--muted);opacity:.7}
+  .tbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .tbtn[aria-pressed="true"] .key{color:var(--accent-ink)}
+  @media (hover:none){ .tbtn .key,.kbd-card{display:none!important} }
+  .divider{height:2px;background:var(--line);border:none;border-radius:2px;margin:0}
+  .ctx{display:flex;flex-direction:column;gap:9px}
+  .ctx .note{font-size:.72rem;color:var(--muted);font-weight:600;line-height:1.45;margin:0}
+  .hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .hgrid.four{grid-template-columns:repeat(4,1fr)}
+  .hbtn{font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer}
+  .hbtn svg{width:40px;height:30px;display:block;overflow:visible}
+  .hbtn .nm{font-size:.62rem;font-weight:800;line-height:1.1;text-align:center}
+  .hbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .sseg{display:flex;border:2px solid var(--line);border-radius:11px;padding:2px;gap:2px}
+  .sseg button{flex:1;font-family:inherit;font-weight:800;font-size:.72rem;border:none;background:none;color:var(--muted);padding:6px 2px;border-radius:8px;cursor:pointer;min-height:32px}
+  .sseg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .swrow{display:flex;flex-wrap:wrap;gap:6px}
+  .sw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
+  .sw[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+  .sw.sq{border-radius:8px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;color:var(--ink);cursor:pointer}
+  .chk input{width:18px;height:18px;accent-color:#FDB913}
+  .sidecard{border:2px solid var(--line);border-radius:12px;background:#FAFAF8;overflow:hidden}
+  .sidecard svg{display:block;width:100%;height:auto}
+  .segrow{display:grid;grid-template-columns:1fr auto;gap:4px 6px;align-items:center;font-size:.72rem;font-weight:700}
+  .segrow .sl{color:var(--muted);font-weight:800}
+  .stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+  .stepper button{font-family:inherit;border:none;background:var(--card);color:var(--ink);width:30px;min-height:30px;font-weight:900;font-size:.95rem;cursor:pointer}
+  .stepper span{min-width:58px;text-align:center;font-weight:800;font-size:.72rem;padding:0 2px}
+  .smallbtns{display:flex;gap:6px;flex-wrap:wrap}
+  .sbtn{font-family:inherit;font-weight:800;font-size:.72rem;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:34px;cursor:pointer}
+  .sbtn.danger:hover{background:rgba(224,71,76,.14)}
+
+  /* routes */
+  .routes{display:flex;flex-direction:column;gap:7px}
+  .route{border:2px solid var(--line);border-radius:12px;overflow:hidden}
+  .route.open{border-color:var(--accent)}
+  .route .chev{flex:0 0 auto;width:16px;height:16px;display:block;color:var(--muted);transition:transform .15s}
+  .route.open .chev{transform:rotate(180deg)}
+  .wico{flex:0 0 auto;width:20px;height:20px;display:grid;place-items:center}
+  .wico svg{width:19px;height:19px;display:block}
+  .toolrow.four{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:0}
+  .toolrow.four .tbtn{min-height:50px;border-radius:12px}
+  .toolrow.four .tbtn .lb{font-size:.6rem}
+  .panseg{flex-wrap:wrap}
+  .prow{display:flex;align-items:center;justify-content:space-between;font-size:.74rem;font-weight:800;color:var(--muted)}
+  .pbtns .sbtn{display:inline-flex;align-items:center;gap:5px;flex:1;justify-content:center}
+  .pbtns .sbtn.danger{flex:0 0 auto}
+  .pbtns svg{width:16px;height:16px;display:block}
+  .panseg button{min-width:28px}
+  .rbody .hgrid.four{gap:4px}
+  .rbody .hgrid.four .nm{font-size:.56rem}
+  .sblock{display:flex;flex-direction:column;gap:9px}
+  .sidetabs{display:flex}
+  .sidetabs button{flex:1;justify-content:center;padding:9px 10px;font-size:.86rem}
+  .sidetabs button svg{width:18px;height:18px}
+  .sidetabs button span{display:inline!important}
+  .sidetabs .cnt{font-size:.66rem;font-weight:900;background:rgba(127,127,127,.25);border-radius:7px;padding:1px 6px}
+  .sub-h{font-size:.7rem;font-weight:800;color:var(--muted)}
+  .sidebar .grow{flex:1 1 auto}
+  .rhead{width:100%;display:flex;align-items:center;gap:8px;padding:8px 9px;background:none;border:none;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+  .rdot{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.2)}
+  .rname{flex:1;min-width:0;font-weight:900;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rgrade{flex:0 0 auto;font-weight:900;font-size:.72rem;background:var(--paper);border-radius:7px;padding:2px 7px}
+  .rbody{padding:2px 10px 10px;display:flex;flex-direction:column;gap:8px}
+  .rbody input[type=text]{width:100%;font-family:inherit;font-weight:800;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:5px 8px;background:var(--card);color:var(--ink)}
+  .rbody select{font-family:inherit;font-weight:800;font-size:16px;border:2px solid var(--line);border-radius:9px;padding:3px 6px;background:var(--card);color:var(--ink)}
+  .rrow{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;color:var(--muted);flex-wrap:wrap}
+  .checks{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+  .checks li{font-size:.72rem;font-weight:700;line-height:1.35;display:flex;gap:6px;align-items:flex-start}
+  .checks li b{font-weight:900}
+  .checks .ic{flex:0 0 auto;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:.6rem;font-weight:900;color:#fff;margin-top:1px}
+  .ok .ic{background:#2EAD5B} .warn .ic{background:#F59E0B} .bad .ic{background:#E0474C} .info .ic{background:#8A8A8A}
+  .newroute{font-family:inherit;font-weight:800;font-size:.74rem;border:2px dashed var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:9px;cursor:pointer;min-height:40px}
+  .whoseg button{font-size:.72rem;padding:7px 1px}
+  .cheats-btn{font-family:inherit;font-weight:800;font-size:.82rem;width:100%;border:2px solid var(--teal);background:var(--teal);color:var(--teal-ink);border-radius:12px;padding:10px 12px;cursor:pointer}
+
+  /* ---- sheets / dialogs ---- */
+  .sheet,.files{position:fixed;inset:0;z-index:70;background:rgba(20,16,30,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
+  .sheet.show,.files.show{display:flex}
+  .sheet-inner,.files-inner{background:var(--card);color:var(--ink);border-radius:18px;max-width:680px;width:100%;padding:18px 18px 22px;box-shadow:0 20px 60px -20px #000}
+  .sheet-top,.files-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .sheet-top h2,.files-top h2{margin:0;font-size:1.3rem;font-weight:900;flex:1}
+  .files-sub{margin:0 0 14px;color:var(--muted);font-size:.82rem;font-weight:600}
+  .files-btn,.sheet-close{font-family:inherit;font-weight:800;font-size:.8rem;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer}
+  .files-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .fcard{border:2px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--card)}
+  .fcard.active{border-color:var(--accent)}
+  .fthumb{display:block;width:100%;aspect-ratio:4/3;border:none;padding:8px;margin:0;background:var(--paper);cursor:pointer}
+  .fthumb svg{display:block;width:100%;height:100%}
+  .fmeta{display:flex;align-items:center;gap:4px;padding:6px 4px 6px 10px}
+  .fname{flex:1;min-width:0}
+  .fname b{display:block;font-size:.8rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fname small{display:block;font-size:.66rem;font-weight:700;color:var(--muted)}
+  .fdesc{font-size:.7rem;font-weight:600;color:var(--muted);padding:0 10px 10px;margin:-2px 0 0}
+  .fdel{flex:0 0 auto;border:none;background:none;cursor:pointer;padding:6px 8px;border-radius:8px;color:var(--muted)}
+  .fdel svg{width:17px;height:17px;display:block}
+  .fdel:hover{background:rgba(224,71,76,.16)}
+  .bin{margin-top:22px;padding-top:14px;border-top:2px dashed var(--line)}
+  .bin-h{margin:0 0 2px;font-size:1rem;font-weight:900}
+  .fcard.binned .fthumb{opacity:.45;cursor:default}
+  .fbin-acts{display:flex;gap:6px;padding:0 8px 8px}
+  .fbin-acts button{flex:1;font-family:inherit;font-weight:800;font-size:.74rem;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 4px;min-height:34px;cursor:pointer}
+  .fbin-acts .restore{border-color:var(--accent)}
+  .cheats-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .cheat-card{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--paper)}
+  .cheat-card h3{margin:0 0 5px;font-size:.92rem;font-weight:800}
+  .cheat-card p{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+  .cheat-card.kbd-card{grid-column:1 / -1}
+  .kbd-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .kbd-grid kbd{display:inline-block;font-family:inherit;font-weight:800;font-size:.72rem;background:var(--ink);color:var(--paper);border-radius:6px;padding:2px 7px;margin-right:3px}
+  @media (max-width:560px){ .cheats-body,.kbd-grid{grid-template-columns:1fr} }
+  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="tabbar">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <button class="newtab" id="newTab" title="New wall" aria-label="New wall">＋</button>
+    <button class="filesbtn" id="filesBtn" title="See all your walls — open or delete them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span class="lbl">All walls</span></button>
+    <div id="naMount" style="display:contents"></div>
+  </div>
+
+  <div class="moderow">
+    <div class="seg" role="tablist">
+      <button id="modeWall" aria-pressed="true" title="The wall, laid flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="16" r="1.3"/><circle cx="12" cy="11" r="1.3"/><circle cx="16" cy="7" r="1.3"/><path d="M9 3v18M15 3v18"/></svg><span>Wall</span></button>
+      <button id="modeBoth" aria-pressed="false" title="Wall and 3D side by side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg><span>Both</span></button>
+      <button id="mode3d" aria-pressed="false" title="See your wall in 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7Z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg><span>3D</span></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="dims" title="How wide the wall is: tap a panel to change its width"><label>Wide</label><span class="wtot" id="wTot">7.5 m</span></div>
+    <div class="dims" title="How tall the wall is (metres)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>
+      <label for="wallH">Tall</label><input type="number" id="wallH" min="2" max="12" step="0.1" value="5"><span>m</span>
+    </div>
+    <div class="dims" title="Height of the lowest beam or duct above the wall (metres)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M7 4v4h10V4"/><path d="M12 11v9M9 17l3 3 3-3"/></svg>
+      <label for="ceilH">Ceiling</label><input type="number" id="ceilH" min="2" max="15" step="0.1" value="5.2"><span>m</span>
+    </div>
+    <button class="mini" id="undoBtn" title="Undo (Ctrl/⌘ Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span class="ml">Undo</span></button>
+    <button class="mini" id="redoBtn" title="Redo (Ctrl/⌘ ⇧ Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg><span class="ml">Redo</span></button>
+    <button class="mini" id="saveBtn" title="Save a picture of your wall and its routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="ml">Save picture</span></button>
+    <button class="mini" id="fitBtn" title="Fit to screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span class="ml">Fit</span></button>
+  </div>
+
+  <div class="editor">
+    <div class="stage" id="stage">
+      <div class="panes" id="panes">
+        <div class="pane" id="paneW"><div class="pane-tag" id="tagW">The wall, laid flat</div><svg class="surface" id="surfaceW" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div class="pane" id="pane3" hidden><div class="v3host" id="v3host"></div><div class="v3msg" id="v3msg"></div></div>
+      </div>
+      <div class="v3bar" id="v3bar" hidden>
+        <button id="v3front" title="Look straight at the wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg><span>Front</span></button>
+        <button id="v3side" title="Look from the side to see the angles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l6 4v5l6 6v3"/><path d="M3 21h18"/></svg><span>Side</span></button>
+        <button id="v3floor" title="Stand at the bottom and look up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 8v6.5M8 11l4-3 4 3M9.5 21.5l2.5-7 2.5 7"/></svg><span>From the floor</span></button>
+      </div>
+      <div class="float" id="float"></div>
+      <button class="theme-btn" id="themeBtn" title="Switch light / dark" aria-label="Switch light or dark mode"></button>
+      <div class="zoombar" id="zoombar">
+        <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+      <div class="sblock" id="side"></div>
+      <div class="grow"></div>
+      <button class="cheats-btn" id="cheatsBtn">Cheat codes</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="cheats" aria-hidden="true">
+  <div class="sheet-inner">
+    <div class="sheet-top"><h2>Cheat codes</h2><button class="sheet-close" id="cheatsClose">✕ Close</button></div>
+    <div class="cheats-body">
+      <div class="cheat-card"><h3>🗂️ The Sample wall</h3><p>The <b>Sample wall</b> shows what you can build. Start your own with <b>＋</b> at the top. The <b>Basement wall</b> is the real one in the basement.</p></div>
+      <div class="cheat-card"><h3>🧱 Shape the wall</h3><p>In the <b>Wall</b> tab pick <b>Panels</b>, or just tap a panel. Pick a shape (Straight, Slab, Bulge, Steep…) or change the angles one bend at a time. Change its width, add a panel next to it or remove it right there.</p></div>
+      <div class="cheat-card"><h3>🎨 Set a route</h3><p>In the <b>Routes</b> tab, tap <b>＋ New route</b>, then tap the wall. Every hold you add joins that route. One colour = one route. Tap a route's name to open it again, and tap it again to close it. Tap any hold to jump to its route.</p></div>
+      <div class="cheat-card"><h3>✋ Hold types</h3><p><b>Jug</b>: a big bucket. <b>Crimp</b>: a thin edge. <b>Sloper</b>: round, nothing to grab. <b>Pocket</b>: a hole for fingers. <b>Pinch</b>: squeeze it. <b>Foot chip</b>: tiny, just for feet. Holds snap to the bolt holes, like a real wall. Untick <b>Snap</b> to put them anywhere.</p></div>
+      <div class="cheat-card"><h3>📏 Can they reach?</h3><p>Pick who's climbing under <b>Check for</b>. While you build, the box at the bottom left checks your route: can you reach the START hold, how big is the biggest move, who it fits and if there's a rope. Lines between holds turn <b>orange</b> for a big stretch and <b>red</b> when it's too far.</p></div>
+      <div class="cheat-card"><h3>🏷️ Grades</h3><p>Give each route a grade, from <b>3</b> (super easy) to <b>7B</b>. We guess a grade too, from the holds, the gaps and the angle. Climb it for real to find out who's right!</p></div>
+      <div class="cheat-card"><h3>🔺 Volumes &amp; paint</h3><p><b>Volumes</b> are big shapes bolted on the wall. Climbers can stand and pull on them, and you can put holds on them too. They stick out in 3D. <b>Paint</b> makes big coloured shapes and stripes, under the holds. Pick one to size, turn and colour it.</p></div>
+      <div class="cheat-card"><h3>🪢 Ropes</h3><p>In the <b>Wall</b> tab pick <b>Ropes</b> and tap the wall to hang one at the top. <b>Auto-belay</b>: a machine at the top catches you by itself. <b>Top rope</b>: a friend on the ground holds the rope. Every route needs a rope above it. Grown-up experts check every rope before anyone climbs.</p></div>
+      <div class="cheat-card"><h3>🧊 3D</h3><p><b>Drag</b> to fly around, <b>pinch</b> to zoom. Try <b>Side</b> to see the angles and <b>From the floor</b> to see what a climber sees. You can add and move holds in 3D too.</p></div>
+      <div class="cheat-card"><h3>📸 Save picture</h3><p>Saves your wall with all its routes, grades and who they're for. In 3D it saves what you see. Great for your presentation!</p></div>
+      <div class="cheat-card kbd-card"><h3>⌨️ Secret keys</h3>
+        <div class="kbd-grid">
+          <span><kbd>V</kbd> panels</span><span><kbd>H</kbd> holds</span>
+          <span><kbd>B</kbd> volumes</span><span><kbd>P</kbd> paint</span>
+          <span><kbd>O</kbd> ropes</span><span><kbd>R</kbd> turn</span>
+          <span><kbd>Esc</kbd> close</span><span></span>
+          <span><kbd>↑↓←→</kbd> nudge</span><span><kbd>Del</kbd> remove</span>
+          <span><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd> undo</span><span><kbd>Ctrl/⌘</kbd>+<kbd>D</kbd> copy it</span>
+          <span><kbd>Space</kbd>+drag move around</span><span><kbd>Shift</kbd>+drag pick a bunch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="files" id="newWall" aria-hidden="true" role="dialog" aria-label="Start a new wall">
+  <div class="files-inner">
+    <div class="files-top"><h2>Start a new wall</h2><button class="files-btn" id="newWallClose">Cancel</button></div>
+    <p class="files-sub">Start with the real basement wall, or try something new.</p>
+    <div class="files-list" id="presetList"></div>
+  </div>
+</div>
+<div class="files" id="files" aria-hidden="true" role="dialog" aria-label="All your walls">
+  <div class="files-inner">
+    <div class="files-top"><h2>All your walls</h2><button class="files-btn" id="filesNew">＋ New wall</button><button class="files-btn" id="filesClose">Done</button></div>
+    <p class="files-sub">Closing a tab doesn't delete anything — your walls wait here. Tap one to open it, or the bin to delete it — it waits in the Bin below for 15 days.</p>
+    <div class="files-list" id="filesList"></div>
+    <div class="bin" id="binBox" hidden><h3 class="bin-h">Bin</h3><p class="files-sub">Deleted walls wait here for 15 days, then they're gone for good.</p><div class="files-list" id="binList"></div></div>
+  </div>
+</div>
+
+<script src="../shared/next-account.js?v=8ed89613"></script>
+<script>/* If the sign-in code can't load (offline, or this file opened on its own), the app still works. */
+window.NextAccount=window.NextAccount||{register:function(){},getItem:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},setItem:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};</script>
+<script>
+"use strict";
+/* =========================================================================
+   CLIMBING WALL DESIGNER
+   A wall is a row of panels (sections). Each panel has a profile: a stack of
+   flat parts, each with an angle (0 = straight up, + = overhang, − = slab).
+   Things on the wall (holds, volumes, paint, ropes) sit at x (metres across
+   from the left) and s (metres up the face, measured along the panel).
+   Wall view = the wall laid flat (x, s). 3D view = the real shape.
+   ========================================================================= */
+var KEY="climbwall.v1", SVGNS="http://www.w3.org/2000/svg";
+var BOLT=0.2;                              // bolt-hole grid, metres (staggered rows)
+var YEL="#FDB913", RED="#E0474C", AMBER="#F59E0B", GREEN="#2EAD5B";
+
+var HOLDS={
+  jug:   {name:"Jug",       w:0.17, h:0.12,  diff:0},
+  crimp: {name:"Crimp",     w:0.12, h:0.045, diff:2.5},
+  sloper:{name:"Sloper",    w:0.2,  h:0.17,  diff:2.2},
+  pocket:{name:"Pocket",    w:0.13, h:0.11,  diff:1.5},
+  pinch: {name:"Pinch",     w:0.07, h:0.18,  diff:1.6},
+  foot:  {name:"Foot chip", w:0.06, h:0.045, diff:0, foot:true}
+};
+var HTYPES=["jug","crimp","sloper","pocket","pinch","foot"];
+var SIZES=[{id:"S",k:0.7,d:0.5},{id:"M",k:1,d:0},{id:"L",k:1.35,d:-0.3},{id:"XL",k:1.8,d:-0.6}];
+function sizeOf(id){ for(var i=0;i<SIZES.length;i++) if(SIZES[i].id===id) return SIZES[i]; return SIZES[1]; }
+
+var PROFILES={
+  vert: {name:"Straight",     segs:[[1,0]]},
+  slab: {name:"Slab",         segs:[[1,-12]]},
+  kink: {name:"Slab start",   segs:[[0.4,-15],[0.6,0]]},
+  lean: {name:"Leaning",      segs:[[1,12]]},
+  belly:{name:"Overhang top", segs:[[0.45,0],[0.55,25]]},
+  bulge:{name:"Bulge",        segs:[[0.35,0],[0.3,35],[0.35,0]]},
+  steep:{name:"Steep",        segs:[[0.2,0],[0.8,30]]}
+};
+var PORDER=["vert","slab","kink","lean","belly","bulge","steep"];
+
+var SURF={
+  wood:    {name:"Wood",     c:"#E8D3AE", side:"#C7AB80"},
+  white:   {name:"White",    c:"#F1EFEA", side:"#CFCBC2"},
+  grey:    {name:"Grey",     c:"#AEB2B6", side:"#8D9195"},
+  charcoal:{name:"Charcoal", c:"#3E4146", side:"#2C2E32"},
+  rock:    {name:"Rock",     c:"#B4A794", side:"#8F836F", rock:true},
+  teal:    {name:"Teal",     c:"#86C9C2", side:"#62A59E"},
+  blush:   {name:"Blush",    c:"#F1C4C0", side:"#CC9F9A"}
+};
+var SORDER=["wood","white","grey","charcoal","rock","teal","blush"];
+
+var RCOLS=["#2EAD5B","#F25FA6","#2F7BEA","#F2811D","#8E5BD9","#E5484D","#F5C518","#14B8A6","#2A2A2A","#F4F4F4"];
+var RNAMES={"#2EAD5B":"Green","#F25FA6":"Pink","#2F7BEA":"Blue","#F2811D":"Orange","#8E5BD9":"Purple","#E5484D":"Red","#F5C518":"Yellow","#14B8A6":"Teal","#2A2A2A":"Black","#F4F4F4":"White"};
+var PCOLS=["#F2A541","#F5C842","#E8664A","#F08DB8","#6FB7E8","#7CC4BE","#9C88D9","#2A2A2A","#FFFFFF"];
+var VCOLS=["#7CC4BE","#F2A541","#E8664A","#6FB7E8","#9C88D9","#F5C842","#3E4146","#F1EFEA"];
+
+var GRADES=["3","4A","4B","4C","5A","5B","5C","6A","6A+","6B","6B+","6C","6C+","7A","7A+","7B"];
+function gradeWord(g){ var i=GRADES.indexOf(g); if(i<0) return ""; return i<=1?"Starter":i<=4?"Easy":i<=7?"Medium":i<=11?"Hard":"Super hard"; }
+var WHO=[{id:"g1",name:"Grade 1",short:"Gr 1",h:1.2},{id:"g4",name:"Grade 4",short:"Gr 4",h:1.38},{id:"g7",name:"Grade 7",short:"Gr 7",h:1.55},{id:"g10",name:"Grade 10",short:"Gr 10",h:1.68},{id:"adult",name:"a grown-up",short:"Adult",h:1.75}];
+function whoOf(id){ for(var i=0;i<WHO.length;i++) if(WHO[i].id===id) return WHO[i]; return WHO[2]; }
+function moveOK(h){ return 0.5*h; } function moveMax(h){ return 0.62*h; } function reachUp(h){ return 1.3*h; }
+
+var VSHAPES={tri:{name:"Triangle",w:0.8,h:0.7,k:0},diamond:{name:"Diamond",w:0.6,h:0.8,k:0},hex:{name:"Hexagon",w:0.75,h:0.65,k:0.5},wedge:{name:"Wedge",w:1.0,h:0.45,k:-1}};
+var VORDER=["tri","diamond","hex","wedge"];
+var PSHAPES={tri:{name:"Triangle",w:1.8,h:1.6,rot:-15},band:{name:"Stripe",w:0.5,h:5,rot:25},circle:{name:"Circle",w:1.2,h:1.2,rot:0},blob:{name:"Blob",w:1.6,h:1.1,rot:0}};
+var PORDER2=["tri","band","circle","blob"];
+
+/* ---- small helpers ---- */
+function n3(v){ return Math.round(v*1000)/1000; }
+function r1(v){ return Math.round(v*10)/10; }
+function r2(v){ return Math.round(v*100)/100; }
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+function mFmt(v){ var t=r2(v); return (t%1===0? t.toFixed(0) : (Math.round(t*10)===t*10? t.toFixed(1): t.toFixed(2)))+" m"; }
+function hexRgb(h){ h=h.replace("#",""); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+function shade(h,f){ var c=hexRgb(h); return "#"+c.map(function(v){ v=f<0? v*(1+f) : v+(255-v)*f; return ("0"+Math.round(clamp(v,0,255)).toString(16)).slice(-2); }).join(""); }
+function lum(h){ var c=hexRgb(h); return (0.299*c[0]+0.587*c[1]+0.114*c[2])/255; }
+function dist(a,b){ return Math.hypot(a.x-b.x,a.y-b.y); }
+function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function angleWords(a){ return a===0?"straight": a>0? a+"° out" : (-a)+"° back"; }
+
+/* =========================================================================
+   STATE
+   ========================================================================= */
+var state={ projects:[], activeId:null, mode:"wall", seq:0 };
+var tool="select";
+var selection=[];                // item ids
+var selSec=null;                 // a picked panel (section id)
+var clipboard=[];
+var brush={t:"jug", z:"M", vsh:"tri", vc:VCOLS[0], psh:"tri", pc:PCOLS[0], rope:"auto"};
+try{ var bb=JSON.parse(localStorage.getItem("climbwall.brush")); if(bb) for(var k in bb) if(bb[k]!=null) brush[k]=bb[k]; }catch(e){}
+function saveBrush(){ try{ localStorage.setItem("climbwall.brush", JSON.stringify(brush)); }catch(e){} }
+
+function uid(p){ state.seq++; return (p||"i")+state.seq.toString(36)+Date.now().toString(36).slice(-3); }
+function active(){ for(var i=0;i<state.projects.length;i++) if(state.projects[i].id===state.activeId) return state.projects[i]; return null; }
+function secs(p){ return p.wall.sections; }
+function findItem(p,id){ for(var i=0;i<p.items.length;i++) if(p.items[i].id===id) return p.items[i]; return null; }
+function findRoute(p,id){ for(var i=0;i<p.routes.length;i++) if(p.routes[i].id===id) return p.routes[i]; return null; }
+function findSec(p,id){ var s=secs(p); for(var i=0;i<s.length;i++) if(s[i].id===id) return s[i]; return null; }
+function selItems(){ var p=active(); return selection.map(function(id){ return findItem(p,id); }).filter(Boolean); }
+
+function mkSec(w,pid,surf){ return {id:uid("s"), w:w, p:pid, segs:JSON.parse(JSON.stringify(PROFILES[pid].segs)), c:surf||"wood"}; }
+function blankProject(name){
+  return { id:uid("p"), name:name||"Wall", sv:1,
+    wall:{H:4, ceil:5, sections:[mkSec(1.5,"vert"),mkSec(1.5,"vert"),mkSec(1.5,"vert"),mkSec(1.5,"vert")]},
+    items:[], routes:[], cur:null, focus:false, who:"g7", snap:true };
+}
+function basementProject(name){
+  var p=blankProject(name||"Basement wall");
+  p.wall={H:5, ceil:5.2, sections:[mkSec(1.5,"kink"),mkSec(1.5,"vert"),mkSec(1.5,"bulge","grey"),mkSec(1.5,"steep"),mkSec(1.5,"vert")]};
+  p.basement=true;
+  [0.75,2.25,3.75,5.25,6.75].forEach(function(x){ p.items.push({id:uid("i"),k:"rope",x:x,kind:"auto"}); });
+  return p;
+}
+function boulderProject(name){
+  var p=blankProject(name||"Low wall");
+  p.wall={H:3, ceil:5.2, sections:[mkSec(1.5,"vert"),mkSec(1.5,"lean"),mkSec(1.5,"steep","grey"),mkSec(1.5,"slab")]};
+  p.boulder=true;
+  return p;
+}
+function sampleProject(name){
+  var p=basementProject(name||"Sample wall");
+  p.items.push({id:uid("i"),k:"paint",sh:"tri",x:3.1,s:3.0,w:3.4,h:3.1,rot:-18,c:"#F2A541"});
+  p.items.push({id:uid("i"),k:"paint",sh:"band",x:6.3,s:2.4,w:0.55,h:6.2,rot:24,c:"#F5C842"});
+  p.items.push({id:uid("i"),k:"vol",sh:"tri",x:3.7,s:1.9,w:0.9,h:0.8,rot:0,c:"#7CC4BE"});
+  var a={id:uid("r"),name:"Little steps",c:"#2EAD5B",g:"3"};
+  var b={id:uid("r"),name:"Pink pockets",c:"#F25FA6",g:"6A+"};
+  p.routes=[a,b]; p.cur=a.id;
+  [[0.6,0.5],[0.95,0.85],[0.55,1.25],[0.95,1.65],[0.6,2.05],[0.95,2.45],[0.55,2.85],[0.95,3.25],[0.6,3.65],[0.95,4.05],[0.6,4.45],[0.8,4.85]].forEach(function(q){
+    p.items.push({id:uid("i"),k:"hold",t:"jug",z:"L",x:q[0],s:q[1],rot:0,r:a.id}); });
+  [[5.0,0.9,"jug","L",0],[5.5,1.65,"pocket","L",20],[4.85,2.45,"sloper","L",0],[5.55,3.2,"pocket","M",-15],[4.95,4.0,"pinch","L",10],[5.5,4.75,"sloper","L",0],[5.2,5.45,"jug","L",0],
+   [5.3,0.35,"foot","M",0],[5.1,1.35,"foot","M",0],[5.3,2.2,"foot","M",0]].forEach(function(q){
+    p.items.push({id:uid("i"),k:"hold",t:q[2],z:q[3],x:q[0],s:q[1],rot:q[4],r:b.id}); });
+  return p;
+}
+
+/* =========================================================================
+   GEOMETRY: panels, profiles and where a point on the face is in 3D
+   ========================================================================= */
+var PCACHE={};
+function profile(H,segs){
+  var k=H+"|"+JSON.stringify(segs), c=PCACHE[k]; if(c) return c;
+  var y=0,z=0,s=0,out=[],minz=0,maxz=0;
+  segs.forEach(function(g){ var h=g[0]*H, ar=g[1]*Math.PI/180, l=h/Math.cos(ar);
+    out.push({y0:y,z0:z,s0:s,a:g[1],ar:ar,h:h,l:l}); y+=h; z+=h*Math.tan(ar); s+=l; minz=Math.min(minz,z); maxz=Math.max(maxz,z); });
+  var off=-minz;
+  out.forEach(function(g){ g.z0+=off; g.y1=g.y0+g.h; g.z1=g.z0+g.h*Math.tan(g.ar); g.s1=g.s0+g.l; });
+  c={segs:out, L:s, zBase:off, zTop:z+off, zMax:maxz+off, H:H};
+  PCACHE[k]=c; return c;
+}
+function secProf(p,sec){ return profile(p.wall.H, sec.segs); }
+function secX0s(p){ var x=0, a=[]; secs(p).forEach(function(s){ a.push(x); x+=s.w; }); a.push(x); return a; }
+function wallW(p){ var x=0; secs(p).forEach(function(s){ x+=s.w; }); return x; }
+function secIndexAt(p,x){ var xs=secX0s(p), n=secs(p).length; for(var i=0;i<n;i++) if(x<xs[i+1]) return i; return n-1; }
+function faceLenAt(p,x){ return secProf(p, secs(p)[secIndexAt(p,x)]).L; }
+function maxLen(p){ var m=0; secs(p).forEach(function(s){ m=Math.max(m, secProf(p,s).L); }); return m; }
+function faceAt(p,x,s){
+  var i=secIndexAt(p,x), pr=secProf(p,secs(p)[i]), g=pr.segs[pr.segs.length-1];
+  s=clamp(s,0,pr.L);
+  for(var j=0;j<pr.segs.length;j++){ if(s<=pr.segs[j].s1+1e-9){ g=pr.segs[j]; break; } }
+  var t=s-g.s0;
+  return {x:x, y:g.y0+t*Math.cos(g.ar), z:g.z0+t*Math.sin(g.ar), a:g.a, ar:g.ar, i:i};
+}
+function zAtY(pr,y){ var g=pr.segs[pr.segs.length-1]; for(var j=0;j<pr.segs.length;j++){ if(y<=pr.segs[j].y1+1e-9){ g=pr.segs[j]; break; } } return g.z0+(y-g.y0)*Math.tan(g.ar); }
+function itemPos(p,it){ return faceAt(p,it.x,it.s); }
+function holdDims(it){ var H=HOLDS[it.t]||HOLDS.jug, k=sizeOf(it.z).k; return {w:H.w*k, h:H.h*k}; }
+function keepOnWall(p,it){
+  var W=wallW(p);
+  if(it.k==="rope"){ it.x=clamp(it.x,0.1,W-0.1); return; }
+  it.x=clamp(it.x,0.02,W-0.02); it.s=clamp(it.s,0.02,faceLenAt(p,it.x)-0.02);
+}
+function keepAll(p){ p.items.forEach(function(it){ keepOnWall(p,it); }); }
+function snapBolt(x,s){ var j=Math.max(0,Math.round((s-0.1)/BOLT)), sy=0.1+j*BOLT, sx;
+  if(j%2===0) sx=Math.round(x/BOLT)*BOLT; else sx=Math.round((x-0.1)/BOLT)*BOLT+0.1; return {x:n3(sx), s:n3(sy)}; }
+
+/* =========================================================================
+   ROUTE CHECKS — moves between holds, who it fits, and a guessed grade
+   ========================================================================= */
+function analyse(p,r){
+  var hs=p.items.filter(function(it){ return it.k==="hold" && it.r===r.id; });
+  var hands=[], feet=[];
+  hs.forEach(function(h){ var q=itemPos(p,h); var o={h:h, x:q.x, y:q.y, z:q.z, a:q.a}; (HOLDS[h.t]&&HOLDS[h.t].foot?feet:hands).push(o); });
+  hands.sort(function(a,b){ return a.y-b.y || a.x-b.x; });
+  var moves=[], maxD=0;
+  for(var i=1;i<hands.length;i++){ var best=-1, bd=1e9;
+    for(var j=0;j<i;j++){ var d=Math.hypot(hands[i].x-hands[j].x, hands[i].y-hands[j].y, hands[i].z-hands[j].z); if(d<bd){ bd=d; best=j; } }
+    moves.push({a:hands[best], b:hands[i], d:bd}); maxD=Math.max(maxD,bd); }
+  var res={holds:hs.length, hands:hands, feet:feet, moves:moves, maxD:maxD, start:hands[0]||null, top:hands.length>1?hands[hands.length-1]:null};
+  // who can climb it: start reachable from the floor and every move within reach
+  res.fitIdx=-1;
+  if(hands.length){ for(var w=0;w<WHO.length;w++){ var H=WHO[w].h; if(hands[0].y<=reachUp(H) && maxD<=moveMax(H)){ res.fitIdx=w; break; } } }
+  // a rope above it?
+  var mx=0; hands.forEach(function(h){ mx+=h.x; }); mx=hands.length?mx/hands.length:0;
+  res.rope=p.items.some(function(it){ return it.k==="rope" && Math.abs(it.x-mx)<=0.9; });
+  // a guessed grade from the holds, the gaps and the angle
+  res.guess=null;
+  if(hands.length>=3){
+    var hd=0, ang=0, gap=0;
+    hands.forEach(function(h){ hd+=Math.max(0,(HOLDS[h.h.t].diff)+sizeOf(h.h.z).d); ang+= h.a>0? h.a/10 : (-h.a)/30; });
+    hd/=hands.length; ang/=hands.length;
+    moves.forEach(function(m){ gap+=m.d; }); gap/=moves.length;
+    var score=hd*0.9 + clamp((gap-0.5)/0.1,0,7)*0.7 + ang + (hd>1 && feet.length<hands.length*0.3?0.6:0);
+    res.guess=GRADES[clamp(Math.round((score-0.4)*1.25),0,GRADES.length-1)];
+  }
+  return res;
+}
+function moveLevel(d,H){ return d<=moveOK(H)?0 : d<=moveMax(H)?1 : 2; }
+
+/* =========================================================================
+   PERSISTENCE (same as the other Next apps: tabs, All walls, a 15-day Bin)
+   ========================================================================= */
+function binDays(){ return 15; }
+function inBin(p){ return !!(p && p.binnedAt); }
+function liveProjects(){ return state.projects.filter(function(p){ return !inBin(p); }); }
+function binDaysLeft(p){ return Math.max(1, Math.ceil((p.binnedAt + binDays()*864e5 - Date.now())/864e5)); }
+function emptyOldBin(){ var n=state.projects.length, now=Date.now(); state.projects=state.projects.filter(function(p){ return !(inBin(p) && now-p.binnedAt >= binDays()*864e5); }); return state.projects.length!==n; }
+function save(){ var p=active(); if(p) keepAll(p);
+  try{ NextAccount.setItem(KEY, JSON.stringify({ projects:state.projects, activeId:state.activeId, seq:state.seq })); }catch(e){} }
+function fixProject(p){
+  if(!p.wall||!p.wall.sections||!p.wall.sections.length) p.wall={H:4,ceil:5,sections:[mkSec(1.5,"vert")]};
+  if(!p.items) p.items=[]; if(!p.routes) p.routes=[];
+  if(!p.who) p.who="g7"; if(p.snap==null) p.snap=true; delete p.showClimber; delete p.cx;
+  if(!p.wall.ceil) p.wall.ceil=Math.max(p.wall.H+0.2,5);
+  p.items=p.items.filter(function(it){ return it.k!=="hold" || findRoute(p,it.r); });
+}
+function load(){
+  var d=null; try{ d=JSON.parse(NextAccount.getItem(KEY)); }catch(e){}
+  if(d && d.projects && d.projects.length){ state.projects=d.projects; state.activeId=d.activeId||d.projects[0].id; state.seq=d.seq||0; }
+  else { var sp=sampleProject(); state.projects=[sp]; state.activeId=sp.id; }
+  state.projects.forEach(fixProject);
+  emptyOldBin(); if(!liveProjects().length){ var np=basementProject(); state.projects.push(np); }
+  var ap=active(); if(!ap||inBin(ap)){ ap=openProjects()[0]||liveProjects()[0]; state.activeId=ap.id; } ap.open=true;
+}
+
+/* ---- undo / redo (per wall) ---- */
+var histories={}, dragSnap=null;
+function hist(){ var id=state.activeId; if(!histories[id]) histories[id]={undo:[],redo:[]}; return histories[id]; }
+function snap(){ var p=active(); return JSON.stringify({wall:p.wall, items:p.items, routes:p.routes, cur:p.cur}); }
+function pushSnap(s){ var h=hist(); h.undo.push(s); if(h.undo.length>80) h.undo.shift(); h.redo.length=0; updateUndoUI(); }
+function pushUndo(){ pushSnap(snap()); }
+function restore(str){ var p=active(), d=JSON.parse(str); p.wall=d.wall; p.items=d.items; p.routes=d.routes; p.cur=d.cur; }
+function undo(){ var h=hist(); if(!h.undo.length) return; h.redo.push(snap()); restore(h.undo.pop()); afterHistory(); }
+function redo(){ var h=hist(); if(!h.redo.length) return; h.undo.push(snap()); restore(h.redo.pop()); afterHistory(); }
+function afterHistory(){ var p=active(); selection=selection.filter(function(id){ return findItem(p,id); }); syncCard(p); if(selSec&&!findSec(p,selSec)) selSec=null; save(); syncInputs(); render(); updateUndoUI(); }
+function updateUndoUI(){ var h=hist(); document.getElementById("undoBtn").disabled=!h.undo.length; document.getElementById("redoBtn").disabled=!h.redo.length; }
+
+/* =========================================================================
+   DRAWING (SVG, metres; y = −s so up is up)
+   ========================================================================= */
+function holdShape(t,k,col){
+  var H=HOLDS[t]||HOLDS.jug, w=n3(H.w*k), h=n3(H.h*k), ink=shade(col,-0.45), s="";
+  var st=' stroke="'+ink+'" stroke-width="1" vector-effect="non-scaling-stroke"';
+  if(t==="jug") s='<ellipse rx="'+w/2+'" ry="'+h/2+'" fill="'+col+'"'+st+'/><path d="M'+n3(-0.34*w)+' '+n3(-0.02*h)+'Q0 '+n3(-0.52*h)+' '+n3(0.34*w)+' '+n3(-0.02*h)+'Q0 '+n3(-0.2*h)+' '+n3(-0.34*w)+' '+n3(-0.02*h)+'Z" fill="rgba(0,0,0,.4)"/>';
+  else if(t==="crimp") s='<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+n3(h*0.45)+'" fill="'+col+'"'+st+'/><rect x="'+n3(-w*0.42)+'" y="'+n3(-h*0.38)+'" width="'+n3(w*0.84)+'" height="'+n3(h*0.22)+'" rx="'+n3(h*0.1)+'" fill="rgba(0,0,0,.32)"/>';
+  else if(t==="sloper") s='<ellipse rx="'+w/2+'" ry="'+h/2+'" fill="'+col+'"'+st+'/><ellipse cx="'+n3(-0.13*w)+'" cy="'+n3(-0.15*h)+'" rx="'+n3(0.24*w)+'" ry="'+n3(0.17*h)+'" fill="rgba(255,255,255,.38)"/>';
+  else if(t==="pocket") s='<ellipse rx="'+w/2+'" ry="'+h/2+'" fill="'+col+'"'+st+'/><ellipse cy="'+n3(-0.04*h)+'" rx="'+n3(0.25*w)+'" ry="'+n3(0.2*h)+'" fill="rgba(0,0,0,.6)"/>';
+  else if(t==="pinch") s='<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+n3(w/2)+'" fill="'+col+'"'+st+'/><path d="M0 '+n3(-h*0.32)+'V'+n3(h*0.32)+'" stroke="rgba(0,0,0,.35)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/>';
+  else s='<ellipse rx="'+w/2+'" ry="'+h/2+'" fill="'+col+'"'+st+'/>';
+  return s;
+}
+function holdIcon(t,col){ var H=HOLDS[t], k=0.22/Math.max(H.w,H.h); k=Math.min(k,2.2);
+  return '<svg viewBox="-0.2 -0.15 0.4 0.3" aria-hidden="true">'+holdShape(t,k,col||"#9AA0A6")+'</svg>'; }
+// volume outlines, y up (maths way round)
+function volPoly(sh,w,h){
+  if(sh==="tri") return [[0,h/2],[-w/2,-h/2],[w/2,-h/2]];
+  if(sh==="diamond") return [[0,h/2],[-w/2,0],[0,-h/2],[w/2,0]];
+  if(sh==="hex"){ var a=[]; for(var i=0;i<6;i++){ var t=Math.PI/2+i*Math.PI/3; a.push([Math.cos(t)*w/2, Math.sin(t)*h/2]); } return a; }
+  return [[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
+}
+function volShape(it){
+  var P=volPoly(it.sh,it.w,it.h), col=it.c, s="", n=P.length, ink=shade(col,-0.45);
+  var k=(VSHAPES[it.sh]||VSHAPES.tri).k;
+  function pt(q){ return n3(q[0])+","+n3(-q[1]); }
+  if(it.sh==="wedge"){ var w=it.w,h=it.h;
+    s+='<polygon points="'+pt([-w/2,-h/2])+' '+pt([w/2,-h/2])+' '+pt([w/2,h/2])+' '+pt([-w/2,h/2])+'" fill="'+shade(col,0.18)+'" stroke="'+ink+'" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+    s+='<rect x="'+n3(-w/2)+'" y="'+n3(-h/2)+'" width="'+n3(w)+'" height="'+n3(h*0.14)+'" fill="'+shade(col,-0.25)+'"/>';
+    return s; }
+  var T=P.map(function(q){ return [q[0]*Math.max(k,0), q[1]*Math.max(k,0)]; });
+  for(var i=0;i<n;i++){ var a=P[i], b=P[(i+1)%n], mxx=(a[0]+b[0])/2, myy=(a[1]+b[1])/2, ang=Math.atan2(myy,mxx);
+    var br=0.12*Math.cos(ang-2.2);   // light from the top left
+    var face=[a,b,T[(i+1)%n],T[i]];
+    s+='<polygon points="'+face.map(pt).join(" ")+'" fill="'+shade(col,br>0?br:br*1.6)+'" stroke="'+ink+'" stroke-width="0.8" stroke-opacity="0.6" vector-effect="non-scaling-stroke"/>'; }
+  if(k>0) s+='<polygon points="'+T.map(pt).join(" ")+'" fill="'+shade(col,0.2)+'" stroke="'+ink+'" stroke-width="0.8" stroke-opacity="0.6" vector-effect="non-scaling-stroke"/>';
+  return s;
+}
+function paintShape(it,fill){
+  var w=n3(it.w), h=n3(it.h), c=fill||it.c;
+  if(it.sh==="tri") return '<polygon points="0,'+n3(-h/2)+' '+n3(-w/2)+','+n3(h/2)+' '+n3(w/2)+','+n3(h/2)+'" fill="'+c+'"/>';
+  if(it.sh==="circle") return '<ellipse rx="'+n3(w/2)+'" ry="'+n3(h/2)+'" fill="'+c+'"/>';
+  if(it.sh==="blob") return '<path d="M'+n3(-w*0.5)+' '+n3(h*0.05)+'C'+n3(-w*0.52)+' '+n3(-h*0.45)+' '+n3(-w*0.1)+' '+n3(-h*0.55)+' '+n3(w*0.12)+' '+n3(-h*0.42)+'C'+n3(w*0.42)+' '+n3(-h*0.3)+' '+n3(w*0.55)+' '+n3(-h*0.12)+' '+n3(w*0.48)+' '+n3(h*0.18)+'C'+n3(w*0.4)+' '+n3(h*0.52)+' '+n3(-w*0.05)+' '+n3(h*0.55)+' '+n3(-w*0.3)+' '+n3(h*0.42)+'C'+n3(-w*0.48)+' '+n3(h*0.33)+' '+n3(-w*0.49)+' '+n3(h*0.2)+' '+n3(-w*0.5)+' '+n3(h*0.05)+'Z" fill="'+c+'"/>';
+  return '<rect x="'+n3(-w/2)+'" y="'+n3(-h/2)+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+}
+function paintIcon(sh){ var d=PSHAPES[sh], k=0.28/Math.max(d.w,d.h);
+  return '<svg viewBox="-0.2 -0.15 0.4 0.3" aria-hidden="true"><g transform="rotate('+(-d.rot)+')">'+paintShape({sh:sh,w:d.w*k,h:d.h*k},"currentColor")+'</g></svg>'; }
+function volIcon(sh,col){ var d=VSHAPES[sh], k=0.26/Math.max(d.w,d.h);
+  return '<svg viewBox="-0.2 -0.15 0.4 0.3" aria-hidden="true">'+volShape({sh:sh,w:d.w*k,h:d.h*k,c:col||"#9AA0A6"})+'</svg>'; }
+// side profile picture, face looking right (climbers stand on the right)
+function profPath(pr,ox,oy,k){ var d="M"+n3(ox+pr.segs[0].z0*k)+" "+n3(oy); pr.segs.forEach(function(g){ d+="L"+n3(ox+g.z1*k)+" "+n3(oy-g.y1*k); }); return d; }
+function profIcon(segs){ var pr=profile(1,segs), k=30;
+  return '<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M4 33.5H38" stroke="currentColor" stroke-width="1.4" opacity=".45"/><path d="M6 33V3" stroke="currentColor" stroke-width="1" opacity=".35"/><path d="'+profPath(pr,7,33,k)+'" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+
+var ROCKP=null;
+function rockPattern(){ if(ROCKP) return ROCKP; var seed=11; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+  var s='<pattern id="rockp" patternUnits="userSpaceOnUse" width="1.6" height="1.6">';
+  for(var i=0;i<34;i++){ var x=rnd()*1.6, y=rnd()*1.6, r=0.05+rnd()*0.22; s+='<ellipse cx="'+n3(x)+'" cy="'+n3(y)+'" rx="'+n3(r)+'" ry="'+n3(r*(0.5+rnd()*0.6))+'" fill="'+(rnd()<0.5?"#000":"#fff")+'" fill-opacity="'+n3(0.04+rnd()*0.06)+'"/>'; }
+  for(var j=0;j<5;j++){ var x0=rnd()*1.6, y0=rnd()*1.6, d="M"+n3(x0)+" "+n3(y0); for(var q=0;q<4;q++){ x0+=(rnd()-0.5)*0.35; y0+=rnd()*0.3; d+="L"+n3(x0)+" "+n3(y0); } s+='<path d="'+d+'" stroke="#3a3125" stroke-opacity=".28" stroke-width="0.012" fill="none"/>'; }
+  return ROCKP=s+'</pattern>'; }
+function boltPattern(dark){ return '<pattern id="bolts'+(dark?"d":"")+'" patternUnits="userSpaceOnUse" width="0.2" height="0.4"><circle cx="0.1" cy="0.1" r="0.011" fill="'+(dark?"#fff":"#000")+'" fill-opacity="'+(dark?0.28:0.3)+'"/><circle cx="0" cy="0.3" r="0.011" fill="'+(dark?"#fff":"#000")+'" fill-opacity="'+(dark?0.28:0.3)+'"/><circle cx="0.2" cy="0.3" r="0.011" fill="'+(dark?"#fff":"#000")+'" fill-opacity="'+(dark?0.28:0.3)+'"/></pattern>'; }
+function txt(x,y,str,size,anchor,fill,weight,extra){ return '<text x="'+n3(x)+'" y="'+n3(y)+'" font-size="'+size+'" text-anchor="'+(anchor||"middle")+'" fill="'+fill+'" font-family="Nunito,Gotham Rounded,system-ui,sans-serif" font-weight="'+(weight||800)+'" '+(extra||"")+'>'+esc(str)+'</text>'; }
+function tag(x,y,str,col,size){ var w=str.length*size*0.62+size*0.7, h=size*1.35, fg=lum(col)>0.62?"#111":"#fff";
+  return '<g pointer-events="none"><rect x="'+n3(x)+'" y="'+n3(y-h/2)+'" width="'+n3(w)+'" height="'+n3(h)+'" rx="'+n3(h*0.3)+'" fill="'+col+'" stroke="rgba(0,0,0,.35)" stroke-width="1" vector-effect="non-scaling-stroke"/>'+txt(x+w/2,y+size*0.36,str,n3(size),"middle",fg,900)+'</g>'; }
+/* the whole wall, laid flat. opts: {exp:true} for a saved picture; ink/muted colours */
+function wallSVG(p,o){
+  o=o||{}; var xs=secX0s(p), W=xs[xs.length-1], S=secs(p), ML=maxLen(p);
+  var ink=o.ink||"#111", muted=o.muted||"#777", fs=0.15, out="";
+  var cur=o.thumb?null:shownRoute(p), focusOn=p.focus&&cur;
+  // defs
+  var defs=rockPattern()+boltPattern(false)+boltPattern(true)+'<clipPath id="wclip">';
+  S.forEach(function(sc,i){ defs+='<rect x="'+n3(xs[i])+'" y="'+n3(-secProf(p,sc).L)+'" width="'+n3(sc.w)+'" height="'+n3(secProf(p,sc).L)+'"/>'; });
+  defs+='</clipPath>';
+  // floor
+  out+='<rect x="-0.6" y="0" width="'+n3(W+1.2)+'" height="0.08" fill="'+muted+'" opacity="0.45"/>';
+  // panels
+  S.forEach(function(sc,i){ var pr=secProf(p,sc), L=pr.L, sf=SURF[sc.c]||SURF.wood, x0=xs[i];
+    out+='<rect class="secr" data-sec="'+sc.id+'" x="'+n3(x0)+'" y="'+n3(-L)+'" width="'+n3(sc.w)+'" height="'+n3(L)+'" fill="'+sf.c+'"/>';
+    if(sf.rock) out+='<rect x="'+n3(x0)+'" y="'+n3(-L)+'" width="'+n3(sc.w)+'" height="'+n3(L)+'" fill="url(#rockp)" pointer-events="none"/>';
+  });
+  // paint (clipped to the panels)
+  out+='<g clip-path="url(#wclip)" pointer-events="none">';
+  p.items.forEach(function(it){ if(it.k!=="paint") return; out+='<g transform="translate('+n3(it.x)+','+n3(-it.s)+') rotate('+(-(it.rot||0))+')" opacity="'+(focusOn?0.55:1)+'">'+paintShape(it)+'</g>'; });
+  out+='</g>';
+  // bolts, seams, bends
+  S.forEach(function(sc,i){ var pr=secProf(p,sc), L=pr.L, x0=xs[i], sf=SURF[sc.c]||SURF.wood, dk=lum(sf.c)<0.45;
+    if(!o.exp) out+='<rect x="'+n3(x0)+'" y="'+n3(-L)+'" width="'+n3(sc.w)+'" height="'+n3(L)+'" fill="url(#bolts'+(dk?"d":"")+')" pointer-events="none"/>';
+    for(var sy=1.22; sy<L-0.05; sy+=1.22) out+='<path d="M'+n3(x0)+' '+n3(-sy)+'h'+n3(sc.w)+'" stroke="'+(dk?"#fff":"#000")+'" stroke-opacity=".12" stroke-width="1" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+    pr.segs.forEach(function(g,j){
+      if(j>0) out+='<path d="M'+n3(x0)+' '+n3(-g.s0)+'h'+n3(sc.w)+'" stroke="'+(dk?"#fff":"#000")+'" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+    });
+    out+='<rect x="'+n3(x0)+'" y="'+n3(-L)+'" width="'+n3(sc.w)+'" height="'+n3(L)+'" fill="none" stroke="#2B2B2B" stroke-opacity=".55" stroke-width="1.2" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+  });
+  // volumes
+  p.items.forEach(function(it){ if(it.k!=="vol") return; var sel=!o.exp&&selection.indexOf(it.id)>=0;
+    out+='<g data-id="'+it.id+'" transform="translate('+n3(it.x)+','+n3(-it.s)+') rotate('+(-(it.rot||0))+')" opacity="'+(focusOn?0.6:1)+'">'+volShape(it)+'</g>'; });
+  // bend labels (angle of each part)
+  S.forEach(function(sc,i){ var pr=secProf(p,sc), dk=lum((SURF[sc.c]||SURF.wood).c)<0.45;
+    pr.segs.forEach(function(g){ if(!o.thumb && g.a!==0 && g.l>0.35){ out+=tag(xs[i]+0.06, -g.s0-0.16, g.a>0? g.a+"° overhang": (-g.a)+"° slab", dk?"#F2F2F2":"#2B2B2B", 0.095); } }); });
+  // ropes
+  p.items.forEach(function(it){ if(it.k!=="rope") return; var L=faceLenAt(p,it.x), auto=it.kind!=="top", rc=auto?"#E8743B":"#2F7BEA", end=auto?1.0:0.15;
+    out+='<g data-id="'+it.id+'"><path d="M'+n3(it.x)+' '+n3(-L+0.12)+'V'+n3(-end)+'" stroke="'+rc+'" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.85" pointer-events="none"/>'+
+      (tool==="rope"&&!o.exp?'<path d="M'+n3(it.x)+' '+n3(-L)+'V'+n3(-end)+'" stroke="#000" stroke-opacity="0.001" stroke-width="0.1"/>':'')+
+      '<rect x="'+n3(it.x-0.2)+'" y="'+n3(-L-0.1)+'" width="0.4" height="0.36" fill="#000" fill-opacity="0.001"/>'+
+      '<rect x="'+n3(it.x-0.13)+'" y="'+n3(-L-0.02)+'" width="0.26" height="0.2" rx="0.04" fill="'+(auto?"#3A3A3A":"#9A9A9A")+'" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke"/>'+
+      (auto?'<circle cx="'+n3(it.x)+'" cy="'+n3(-end+0.05)+'" r="0.05" fill="none" stroke="#3A3A3A" stroke-width="2" vector-effect="non-scaling-stroke" pointer-events="none"/>':'')+'</g>'; });
+  // route lines for the current route (colour shows if a move is too far for who's climbing)
+  var who=whoOf(p.who);
+  if(cur && !o.thumb){ var an=analyse(p,cur);
+    an.moves.forEach(function(m){ var lv=moveLevel(m.d,who.h), col=lv===0?shade(cur.c,-0.15):lv===1?AMBER:RED;
+      var a=m.a.h, b=m.b.h;
+      out+='<path d="M'+n3(a.x)+' '+n3(-a.s)+'L'+n3(b.x)+' '+n3(-b.s)+'" stroke="'+col+'" stroke-width="'+(lv?3:2.2)+'" stroke-dasharray="'+(lv?"7 5":"0")+'" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="'+(lv?0.95:0.6)+'" pointer-events="none"/>';
+      if(lv){ var mx=(a.x+b.x)/2, my=-(a.s+b.s)/2; out+=tag(mx+0.08, my, r1(m.d)+" m"+(lv===2?" too far":""), col, 0.1); }
+    }); }
+  // holds
+  var routeById={}; p.routes.forEach(function(r){ routeById[r.id]=r; });
+  p.items.forEach(function(it){ if(it.k!=="hold") return; var r=routeById[it.r]; if(!r) return; var k=sizeOf(it.z).k, d=holdDims(it);
+    var dim=focusOn&&it.r!==cur.id;
+    out+='<g data-id="'+it.id+'" transform="translate('+n3(it.x)+','+n3(-it.s)+') rotate('+(-(it.rot||0))+')" opacity="'+(dim?0.22:1)+'">'+holdShape(it.t,k,r.c)+
+      '<circle r="'+n3(Math.max(0.11,Math.max(d.w,d.h)/2))+'" fill="#000" fill-opacity="0.001"/></g>'; });
+  // start / top tags
+  if(!o.thumb) p.routes.forEach(function(r){ if(focusOn&&r.id!==cur.id) return; var an=analyse(p,r);
+    if(an.start){ var d=holdDims(an.start.h); out+=tag(an.start.h.x+d.w/2+0.03, -an.start.h.s+0.01, "START", r.c, 0.085); }
+    if(an.top){ var d2=holdDims(an.top.h); out+=tag(an.top.h.x+d2.w/2+0.03, -an.top.h.s+0.01, "TOP", r.c, 0.085); } });
+  // picked things: yellow outline
+  if(!o.exp){
+    selItems().forEach(function(it){ var bx;
+      if(it.k==="hold"){ var d=holdDims(it), rr=Math.max(d.w,d.h)/2+0.04; out+='<circle cx="'+n3(it.x)+'" cy="'+n3(-it.s)+'" r="'+n3(rr)+'" fill="none" stroke="#111" stroke-width="5" vector-effect="non-scaling-stroke" pointer-events="none" opacity=".75"/><circle cx="'+n3(it.x)+'" cy="'+n3(-it.s)+'" r="'+n3(rr)+'" fill="none" stroke="'+YEL+'" stroke-width="3" vector-effect="non-scaling-stroke" pointer-events="none"/>'; }
+      else if(it.k==="rope"){ var L=faceLenAt(p,it.x); out+='<rect x="'+n3(it.x-0.18)+'" y="'+n3(-L-0.08)+'" width="0.36" height="'+n3(L-0.8)+'" rx="0.08" fill="none" stroke="'+YEL+'" stroke-width="3" vector-effect="non-scaling-stroke" pointer-events="none"/>'; }
+      else { out+='<g transform="translate('+n3(it.x)+','+n3(-it.s)+') rotate('+(-(it.rot||0))+')" pointer-events="none"><rect x="'+n3(-it.w/2-0.05)+'" y="'+n3(-it.h/2-0.05)+'" width="'+n3(it.w+0.1)+'" height="'+n3(it.h+0.1)+'" rx="0.06" fill="none" stroke="'+YEL+'" stroke-width="3" stroke-dasharray="8 5" vector-effect="non-scaling-stroke"/></g>'; }
+    });
+    if(selSec){ var si=-1; S.forEach(function(sc,i){ if(sc.id===selSec) si=i; });
+      if(si>=0){ var Ls=secProf(p,S[si]).L; out+='<rect x="'+n3(xs[si])+'" y="'+n3(-Ls)+'" width="'+n3(S[si].w)+'" height="'+n3(Ls)+'" fill="'+YEL+'" fill-opacity=".14" stroke="'+YEL+'" stroke-width="4" vector-effect="non-scaling-stroke" pointer-events="none"/>'; } }
+    if(marquee){ var mq=marqueeNorm(); out+='<rect x="'+n3(mq.x0)+'" y="'+n3(mq.y0)+'" width="'+n3(mq.x1-mq.x0)+'" height="'+n3(mq.y1-mq.y0)+'" fill="'+YEL+'" fill-opacity=".15" stroke="'+YEL+'" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>'; }
+  }
+  if(o.thumb) return {defs:defs, body:out, W:W, ML:ML};
+  // labels under each panel + width
+  S.forEach(function(sc,i){ var x0=xs[i], mid=x0+sc.w/2, nm=sc.p==="custom"?"My shape":(PROFILES[sc.p]?PROFILES[sc.p].name:"");
+    out+=txt(mid, 0.3, nm, fs, "middle", ink, 900, 'pointer-events="none"');
+    out+=txt(mid, 0.5, mFmt(sc.w), fs*0.8, "middle", muted, 800, 'pointer-events="none"'); });
+  // ruler up the left side (metres along the first panel)
+  var L0=secProf(p,S[0]).L; out+='<path d="M-0.18 0V'+n3(-L0)+'" stroke="'+muted+'" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+  for(var m=0;m<=L0+0.001;m+=0.5){ var big=Math.abs(m-Math.round(m))<0.01; out+='<path d="M'+(big?-0.3:-0.25)+' '+n3(-m)+'H-0.18" stroke="'+muted+'" stroke-width="1" vector-effect="non-scaling-stroke"/>'; if(big) out+=txt(-0.36, -m+0.05, String(Math.round(m)), fs*0.9, "end", muted, 800); }
+  out+=txt(-0.36, -L0-0.18, "m", fs*0.9, "end", muted, 800);
+  return {defs:defs, body:out, W:W, ML:ML};
+}
+
+/* =========================================================================
+   WALL VIEW (pan / zoom / pick / drag)
+   ========================================================================= */
+var paneW={el:document.getElementById("paneW"), svg:document.getElementById("surfaceW"), view:{z:60,x:40,y:40}};
+var pane3el=document.getElementById("pane3");
+function wallBounds(p){ var W=wallW(p), ML=maxLen(p); return {x0:-0.7, y0:-ML-0.45, x1:W+0.3, y1:0.75}; }
+function fitWall(){ var p=active(), b=wallBounds(p), r=paneW.el.getBoundingClientRect(); if(r.width<20) return; paneW.lw=r.width; paneW.lh=r.height;
+  var padT=64, padB=64, padX=18, z=Math.min((r.width-2*padX)/(b.x1-b.x0), (r.height-padT-padB)/(b.y1-b.y0));
+  paneW.view.z=clamp(z,8,600); paneW.view.x=(r.width-(b.x1-b.x0)*paneW.view.z)/2-b.x0*paneW.view.z; paneW.view.y=padT+((r.height-padT-padB)-(b.y1-b.y0)*paneW.view.z)/2-b.y0*paneW.view.z; applyView(); }
+function applyView(){ var g=paneW.svg.querySelector(".world"); if(g) g.setAttribute("transform","translate("+paneW.view.x+","+paneW.view.y+") scale("+paneW.view.z+")"); }
+function toWorld(cx,cy){ var r=paneW.el.getBoundingClientRect(); return {x:(cx-r.left-paneW.view.x)/paneW.view.z, y:(cy-r.top-paneW.view.y)/paneW.view.z}; }
+function zoomAt(cx,cy,f){ var r=paneW.el.getBoundingClientRect(), mx=cx-r.left, my=cy-r.top, wx=(mx-paneW.view.x)/paneW.view.z, wy=(my-paneW.view.y)/paneW.view.z;
+  paneW.view.z=clamp(paneW.view.z*f,8,600); paneW.view.x=mx-wx*paneW.view.z; paneW.view.y=my-wy*paneW.view.z; applyView(); }
+
+function renderWall(){
+  var p=active(); if(!p||paneW.el.hidden) return;
+  var w=wallSVG(p,{ink:cssVar("--ink")||"#111", muted:cssVar("--muted")||"#777"});
+  paneW.svg.innerHTML='<defs>'+w.defs+'</defs><g class="world" transform="translate('+paneW.view.x+','+paneW.view.y+') scale('+paneW.view.z+')">'+w.body+'</g>';
+}
+var dragging=false;
+function render(light){
+  var p=active(); if(!p) return;
+  syncCard(p); ensurePanel(p);
+  renderWall(); renderFloat(); if(!light) renderSide(); renderStatus();
+  document.getElementById("wTot").textContent=mFmt(wallW(p));
+  V3.markDirty();
+}
+
+var spaceHeld=false, pointers=new Map(), g=null, marquee=null;
+function marqueeNorm(){ return {x0:Math.min(marquee.x0,marquee.x1), y0:Math.min(marquee.y0,marquee.y1), x1:Math.max(marquee.x0,marquee.x1), y1:Math.max(marquee.y0,marquee.y1)}; }
+function onWall(p,x,s){ var W=wallW(p); return x>=0 && x<=W && s>=0 && s<=faceLenAt(p,x); }
+function hitInfo(e){ var t=e.target; if(!t||!t.closest) return {};
+  var it=t.closest("[data-id]"), sc=t.closest("[data-sec]");
+  return {id:it?it.getAttribute("data-id"):null, sec:sc?sc.getAttribute("data-sec"):null}; }
+
+// make a new thing with the current tool at (x, s); returns it
+function makeAt(p,x,s){
+  var it=null;
+  if(tool==="hold"){ var r=ensureRoute(p); var q=p.snap?snapBolt(x,s):{x:n3(x),s:n3(s)};
+    it={id:uid("i"),k:"hold",t:brush.t,z:brush.z,x:q.x,s:q.s,rot:0,r:r.id}; }
+  else if(tool==="vol"){ var v=VSHAPES[brush.vsh]; it={id:uid("i"),k:"vol",sh:brush.vsh,x:n3(x),s:n3(s),w:v.w,h:v.h,rot:0,c:brush.vc}; }
+  else if(tool==="paint"){ var ps=PSHAPES[brush.psh]; it={id:uid("i"),k:"paint",sh:brush.psh,x:n3(x),s:n3(s),w:ps.w,h:ps.h,rot:ps.rot,c:brush.pc}; }
+  else if(tool==="rope"){ it={id:uid("i"),k:"rope",x:n3(x),kind:brush.rope}; }
+  if(!it) return null;
+  if(it.k==="paint") p.items.unshift(it); else p.items.push(it);
+  keepOnWall(p,it); return it;
+}
+function ensureRoute(p){ var r=p.cur&&findRoute(p,p.cur); if(r) return r; if(p.routes.length){ p.cur=p.routes[0].id; return p.routes[0]; } return addRoute(p,true); }
+function nextRouteColour(p){ var used={}; p.routes.forEach(function(r){ used[r.c]=1; }); for(var i=0;i<RCOLS.length;i++) if(!used[RCOLS[i]]) return RCOLS[i]; return RCOLS[p.routes.length%RCOLS.length]; }
+function addRoute(p,quiet){ var c=nextRouteColour(p); var r={id:uid("r"), name:(RNAMES[c]||"New")+" route", c:c, g:"4C"}; p.routes.push(r); p.cur=r.id; return r; }
+
+function startDrag(p,items,x0,y0,snapStr){
+  g={type:"drag", items:items.map(function(it){ return {it:it, x:it.x, s:it.s}; }), wx:x0, wy:y0, moved:false, snap:snapStr}; }
+function onDown(e){
+  var p=active(); if(!p) return;
+  try{ paneW.el.setPointerCapture(e.pointerId); }catch(_){}
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){ if(g&&g.type==="drag"&&g.moved){ finishDrag(); } var a=[...pointers.values()]; g={type:"pinch", d:dist(a[0],a[1]), z:paneW.view.z, mid:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}}; render(true); return; }
+  if(pointers.size>2) return;
+  var w=toWorld(e.clientX,e.clientY), info=hitInfo(e);
+  if(spaceHeld||e.button===1||e.button===2){ e.preventDefault(); g={type:"pan", lx:e.clientX, ly:e.clientY, moved:true}; document.body.classList.add("panning"); return; }
+  var x=w.x, s=-w.y;
+  var it=info.id?findItem(p,info.id):null;
+  if(it && !(tool==="paint"&&it.k==="paint"&&false)){
+    var additive=e.shiftKey||e.metaKey||e.ctrlKey;
+    if(additive){ if(selection.indexOf(it.id)>=0){ selection=selection.filter(function(id){ return id!==it.id; }); render(); return; } selection.push(it.id); }
+    else if(selection.indexOf(it.id)<0) selection=[it.id];
+    selSec=null; pickedItem(p,it);
+    startDrag(p, selItems(), w.x, w.y, snap()); render(); return;
+  }
+  if(tool!=="select" && onWall(p,x,s) && !(tool!=="hold" && selection.length)){
+    var before=snap(); var n=makeAt(p,x,s);
+    if(n){ selection=[n.id]; selSec=null; startDrag(p,[n],w.x,w.y,null); g.made=before; save(); render(); }
+    return;
+  }
+  if(e.shiftKey){ marquee={x0:w.x,y0:w.y,x1:w.x,y1:w.y}; g={type:"marquee"}; return; }
+  g={type:"pan", lx:e.clientX, ly:e.clientY, x0:e.clientX, y0:e.clientY, moved:false, sec:info.sec};
+}
+function onMove(e){
+  if(pointers.has(e.pointerId)) pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!g) return; var p=active();
+  if(g.type==="pinch"){ var a=[...pointers.values()]; if(a.length<2) return; var nd=dist(a[0],a[1]), m={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};
+    zoomAt(m.x,m.y,(nd/g.d)); g.d=nd; paneW.view.x+=m.x-g.mid.x; paneW.view.y+=m.y-g.mid.y; g.mid=m; applyView(); return; }
+  if(g.type==="pan"){ if(!g.moved){ if(Math.hypot(e.clientX-g.x0,e.clientY-g.y0)<6) return; g.moved=true; document.body.classList.add("panning"); }
+    paneW.view.x+=e.clientX-g.lx; paneW.view.y+=e.clientY-g.ly; g.lx=e.clientX; g.ly=e.clientY; applyView(); return; }
+  var w=toWorld(e.clientX,e.clientY);
+  if(g.type==="marquee"){ marquee.x1=w.x; marquee.y1=w.y; renderWall(); return; }
+  if(g.type==="drag"){
+    var dx=w.x-g.wx, dy=w.y-g.wy;
+    if(!g.moved){ if(Math.hypot(dx,dy)*paneW.view.z<4) return; g.moved=true; dragging=true; }
+    if(e.shiftKey){ if(Math.abs(dx)>=Math.abs(dy)) dy=0; else dx=0; }
+    g.items.forEach(function(o){ var it=o.it; it.x=o.x+dx; if(it.k!=="rope") it.s=o.s-dy;
+      if(it.k==="hold" && p.snap){ var q=snapBolt(it.x,it.s); it.x=q.x; it.s=q.s; }
+      else { it.x=n3(it.x); if(it.s!=null) it.s=n3(it.s); }
+      keepOnWall(p,it); });
+    render(true);
+  }
+}
+function finishDrag(){ var p=active(); if(!g) return;
+  if(g.type==="drag"){ if(g.made) pushSnap(g.made); else if(g.moved&&g.snap) pushSnap(g.snap); }
+  dragging=false; save(); }
+function onUp(e){
+  pointers.delete(e.pointerId);
+  if(!g) return;
+  if(g.type==="pinch"){ if(pointers.size<2) g=null; return; }
+  var t=g; g=null; document.body.classList.remove("panning");
+  var p=active();
+  if(t.type==="marquee"){ var mq=marqueeNorm(); marquee=null;
+    p.items.forEach(function(it){ var X=it.x, Y=it.k==="rope"? -faceLenAt(p,it.x)+0.3 : -it.s; if(X>=mq.x0&&X<=mq.x1&&Y>=mq.y0&&Y<=mq.y1 && selection.indexOf(it.id)<0) selection.push(it.id); });
+    selSec=null; render(); return; }
+  if(t.type==="drag"){ g=t; finishDrag(); g=null; render(); return; }
+  if(t.type==="pan"&&!t.moved){
+    // a tap on empty space or a panel
+    if(t.sec && tool==="select"){ selection=[]; pickPanel(t.sec); return; }
+    if(selection.length||selSec){ selection=[]; selSec=null; render(); }
+  }
+}
+paneW.el.addEventListener("pointerdown",onDown);
+paneW.el.addEventListener("pointermove",onMove);
+paneW.el.addEventListener("pointerup",onUp);
+paneW.el.addEventListener("pointercancel",onUp);
+paneW.el.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+paneW.el.addEventListener("wheel",function(e){ e.preventDefault();
+  if(e.ctrlKey||e.metaKey||e.deltaMode!==0||Math.abs(e.deltaY)>=50&&Math.abs(e.deltaX)<1){ var dy=e.deltaY*(e.deltaMode===1?16:1); zoomAt(e.clientX,e.clientY,Math.exp(-dy*0.0022)); }
+  else { paneW.view.x-=e.deltaX; paneW.view.y-=e.deltaY; applyView(); } },{passive:false});
+
+/* =========================================================================
+   FLOATING BAR (what you picked)
+   ========================================================================= */
+var floatEl=document.getElementById("float");
+var IC={
+  turn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8"/><path d="M21 3v5h-5"/></svg>',
+  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h7"/><path d="M19 5v14"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M12 12h7"/><path d="M5 5v14"/></svg>'
+};
+function fbtn(label,act,cls,title){ return '<button data-act="'+act+'"'+(cls?' class="'+cls+'"':'')+(title?' title="'+esc(title)+'"':'')+'>'+label+'</button>'; }
+function renderFloat(){
+  var p=active(), items=selItems(), h="";
+  if(items.length===1){ var it=items[0];
+    if(it.k==="hold"){ var r=findRoute(p,it.r);
+      h+='<span class="fname">'+HOLDS[it.t].name+'</span>';
+      HTYPES.forEach(function(t){ h+=fbtn(holdIcon(t,r?r.c:null),"type:"+t,"hico"+(t===it.t?" on":""),HOLDS[t].name); });
+      h+='<span class="fsep"></span>'+fbtn("−","size:-1","sq","Smaller")+'<span class="fval">'+it.z+'</span>'+fbtn("＋","size:1","sq","Bigger");
+      h+='<span class="fsep"></span>'+fbtn(IC.turn+"Turn","turn","","Turn (R)");
+      if(p.routes.length>1){ h+='<span class="fsep"></span>'; p.routes.forEach(function(rr){ h+='<button class="dot'+(rr.id===it.r?" on":"")+'" data-act="route:'+rr.id+'" title="Move to '+esc(rr.name)+'" style="background:'+rr.c+'"></button>'; }); }
+    } else if(it.k==="vol"||it.k==="paint"){ var isV=it.k==="vol", SH=isV?VSHAPES:PSHAPES, ORD=isV?VORDER:PORDER2, cols=isV?VCOLS:PCOLS;
+      h+='<span class="fname">'+(isV?"Volume":"Paint")+'</span>';
+      ORD.forEach(function(sh){ h+=fbtn(isV?volIcon(sh,it.c):paintIcon(sh),"shape:"+sh,"hico"+(sh===it.sh?" on":""),SH[sh].name); });
+      h+='<span class="fsep"></span><span class="flab">Wide</span>'+fbtn("−","w:-1","sq")+'<span class="fval">'+r1(it.w)+'</span>'+fbtn("＋","w:1","sq");
+      h+='<span class="flab">Tall</span>'+fbtn("−","h:-1","sq")+'<span class="fval">'+r1(it.h)+'</span>'+fbtn("＋","h:1","sq");
+      h+='<span class="fsep"></span>'+fbtn(IC.turn+"Turn","turn","","Turn (R)")+'<span class="fsep"></span>';
+      cols.forEach(function(c){ h+='<button class="dot'+(c===it.c?" on":"")+'" data-act="col:'+c+'" style="background:'+c+'"></button>'; });
+    } else if(it.k==="rope"){
+      h+='<span class="fname">Rope</span>'+fbtn("Auto-belay","kind:auto",it.kind!=="top"?"on":"","Catches you by itself")+fbtn("Top rope","kind:top",it.kind==="top"?"on":"","A friend holds the rope (belays)");
+    }
+    h+='<span class="fsep"></span>'+fbtn(IC.copy,"dup","","Copy it (Ctrl/⌘ D)")+fbtn(IC.del,"del","del","Remove (Delete)");
+  } else if(items.length>1){
+    h='<span class="fname">'+items.length+' things</span><span class="fsep"></span>'+fbtn(IC.turn+"Turn","turn")+fbtn(IC.copy,"dup","","Copy them")+fbtn(IC.del,"del","del","Remove");
+  }
+  floatEl.innerHTML=h; floatEl.classList.toggle("show",!!h);
+}
+floatEl.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return; var act=b.getAttribute("data-act"); if(!act) return;
+  var p=active(), items=selItems(), parts=act.split(":"), a=parts[0], v=parts.slice(1).join(":");
+  if(a==="del"){ doDelete(); return; }
+  if(a==="dup"){ doDuplicate(); return; }
+  if(a==="sw"||a==="addL"||a==="addR"||a==="secDel"){ secAction(a,+v); return; }
+  pushUndo();
+  items.forEach(function(it){
+    if(a==="type"&&it.k==="hold"){ it.t=v; brush.t=v; }
+    else if(a==="size"&&it.k==="hold"){ var i=SIZES.indexOf(sizeOf(it.z)); it.z=SIZES[clamp(i+(+v),0,SIZES.length-1)].id; brush.z=it.z; }
+    else if(a==="turn"){ it.rot=(((it.rot||0)+(it.k==="hold"?45:15))%360); }
+    else if(a==="route"&&it.k==="hold"){ it.r=v; p.cur=v; }
+    else if(a==="shape"){ it.sh=v; if(it.k==="vol") brush.vsh=v; else brush.psh=v; }
+    else if(a==="w"){ it.w=r2(clamp(it.w+(+v)*0.1,0.2,8)); }
+    else if(a==="h"){ it.h=r2(clamp(it.h+(+v)*0.1,0.2,8)); }
+    else if(a==="col"){ it.c=v; if(it.k==="vol") brush.vc=v; else brush.pc=v; }
+    else if(a==="kind"&&it.k==="rope"){ it.kind=v; brush.rope=v; }
+  });
+  saveBrush(); save(); render();
+});
+function secAction(a,v){ var p=active(), sc=findSec(p,selSec); if(!sc) return; var S=secs(p), i=S.indexOf(sc);
+  if(a==="secDel"&&S.length<2) return;
+  pushUndo();
+  var xs=secX0s(p), oldX0=xs[i], oldW=sc.w;
+  if(a==="sw"){ var nw=r2(clamp(sc.w+v*0.25,0.5,4)), d=nw-sc.w; sc.w=nw;
+    // things on this panel stretch with it; things to the right slide along
+    p.items.forEach(function(it){ if(it.x>=oldX0+oldW) it.x=n3(it.x+d); else if(it.x>=oldX0) it.x=n3(oldX0+(it.x-oldX0)*nw/oldW); }); }
+  else if(a==="addL"||a==="addR"){ var ns=JSON.parse(JSON.stringify(sc)); ns.id=uid("s"); var at=a==="addL"?i:i+1, edge=a==="addL"?oldX0:oldX0+oldW;
+    S.splice(at,0,ns); p.items.forEach(function(it){ if(it.x>=edge-1e-9) it.x=n3(it.x+ns.w); }); selSec=ns.id; }
+  else if(a==="secDel"){ if(S.length<2) return;
+    p.items=p.items.filter(function(it){ return !(it.x>=oldX0&&it.x<oldX0+oldW); });
+    p.items.forEach(function(it){ if(it.x>=oldX0+oldW) it.x=n3(it.x-oldW); });
+    S.splice(i,1); selSec=S[Math.max(0,i-1)].id; flashHint("Panel removed. Undo brings it back"); }
+  keepAll(p); save(); render();
+}
+function doDelete(){ var p=active();
+  if(!selection.length) return; pushUndo();
+  p.items=p.items.filter(function(it){ return selection.indexOf(it.id)<0; }); selection=[]; save(); render(); }
+function doDuplicate(){ var p=active(), items=selItems(); if(!items.length) return; pushUndo(); var made=[];
+  items.forEach(function(it){ var n=JSON.parse(JSON.stringify(it)); n.id=uid("i"); n.x=n3(n.x+0.3); if(n.s!=null) n.s=n3(n.s+(n.k==="hold"?0.2:0.3)); if(n.k==="hold"&&p.snap){ var q=snapBolt(n.x,n.s); n.x=q.x; n.s=q.s; } keepOnWall(p,n); p.items.push(n); made.push(n.id); });
+  selection=made; save(); render(); }
+
+/* =========================================================================
+   SIDE RAIL: the Wall card, then one card per route. Only one card is open
+   at a time. An open route = adding holds to it. Open Wall = panels,
+   volumes, paint or ropes. Nothing open = a clean wall to look at.
+   ========================================================================= */
+var sideEl=document.getElementById("side");
+var sideTab="routes";                // which tab the side rail shows: "wall" or "routes"
+var openCard=null;                   // the open route card (a route id) or null
+var wallTool="select";               // the Wall tab's tool: select (panels), vol, paint, rope
+var CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+var TI={
+  wall:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/><circle cx="6" cy="16" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="18" cy="6" r="1"/></svg>',
+  select:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l5 3v13"/><path d="M9 21V8l5-4v17"/><path d="M14 21V4l6 7v10"/><path d="M2 21h20"/></svg>',
+  vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 20h18Z"/><path d="M12 3l1.5 11L3 20M13.5 14 21 20"/></svg>',
+  paint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L14 12.8l-3-3Z"/><path d="M11 9.8 7.5 13.3c-1.6 1.6-1 3.2-2.5 4.7S2 20 2 20s4 1 6.5-1.5c1.5-1.5 3.1-.9 4.7-2.5L14 12.8"/></svg>',
+  routes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="19" r="2"/><circle cx="16" cy="12.5" r="2"/><circle cx="9" cy="5.5" r="2"/><path d="m8.7 17.8 5.6-4.1M14.5 11 10.6 7"/></svg>',
+  rope:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2.5" width="8" height="5" rx="1.5"/><path d="M12 7.5v8.5"/><path d="M10 16h4l-.6 5h-2.8Z"/></svg>'
+};
+var WTOOLS=[["select","Panels","V"],["vol","Volumes","B"],["paint","Paint","P"],["rope","Ropes","O"]];
+
+function setTool(t){ tool=t; document.body.classList.toggle("placing", t!=="select"); V3.cursor(); }
+function openWall(t){ sideTab="wall"; if(t) wallTool=t; setTool(wallTool); if(tool!=="select") selSec=null; render(); }
+function openRoutesTab(){ sideTab="routes"; selSec=null; setTool(openCard?"hold":"select"); render(); }
+function openRoute(p,id){ sideTab="routes"; openCard=id; p.cur=id; selSec=null; setTool("hold"); save(); render(); }
+function openRouteKey(){ var p=active(); if(sideTab==="routes"&&openCard) return;
+  var r=(openCard&&findRoute(p,openCard))||(p.cur&&findRoute(p,p.cur))||p.routes[0]; if(!r){ pushUndo(); r=addRoute(p); } openRoute(p,r.id); }
+function closeCards(){ if(sideTab==="wall") wallTool="select"; else openCard=null; selSec=null; setTool("select"); render(); }
+var lastSec=null;                    // the panel you last picked, so Panels opens on it again
+function ensurePanel(p){ if(sideTab==="wall"&&tool==="select"&&!(selSec&&findSec(p,selSec))) selSec=(lastSec&&findSec(p,lastSec))?lastSec:secs(p)[0].id;
+  if(selSec) lastSec=selSec; }
+function resetSide(){ openCard=null; wallTool="select"; setTool("select"); }
+function pickPanel(id){ if(sideTab!=="wall"||tool!=="select"){ sideTab="wall"; wallTool="select"; setTool("select"); } selSec=id; render(); }
+// picking something switches the side rail to it: a hold opens its route, anything else its Wall tool
+function pickedItem(p,it){
+  if(it.k==="hold"){ brush.t=it.t; brush.z=it.z; } else if(it.k==="vol"){ brush.vsh=it.sh; brush.vc=it.c; } else if(it.k==="paint"){ brush.psh=it.sh; brush.pc=it.c; } else if(it.k==="rope"){ brush.rope=it.kind==="top"?"top":"auto"; }
+  if(it.k==="hold"){ p.cur=it.r; sideTab="routes"; openCard=it.r; setTool("hold"); } else { sideTab="wall"; wallTool=it.k; setTool(it.k); } }
+// the route being built (open), or the one whose hold is picked
+function shownRoute(p){ if(sideTab==="routes"&&openCard){ var r=findRoute(p,openCard); if(r) return r; }
+  if(selection.length===1){ var it=findItem(p,selection[0]); if(it&&it.k==="hold") return findRoute(p,it.r); } return null; }
+function syncCard(p){ if(openCard&&!findRoute(p,openCard)){ openCard=null; if(sideTab==="routes") setTool("select"); } }
+
+function sideViewSVG(p,sc){
+  var S=secs(p), H=p.wall.H, C=p.wall.ceil, zmax=0; S.forEach(function(s){ zmax=Math.max(zmax,secProf(p,s).zMax); });
+  var top=Math.max(H,C)+0.4, wid=Math.max(zmax+1.6, top*0.75), k=200/Math.max(wid*1.25, top), ox=22, oy=k*top+8, Wd=ox+wid*k+10, Hd=oy+26;
+  var s='<svg viewBox="0 0 '+n3(Wd)+' '+n3(Hd)+'" xmlns="'+SVGNS+'">';
+  s+='<rect x="0" y="0" width="'+n3(ox-2)+'" height="'+n3(oy)+'" fill="#9A9A9A" opacity=".35"/>';
+  s+='<path d="M0 '+n3(oy)+'H'+n3(Wd)+'" stroke="#888" stroke-width="2"/>';
+  var cy=oy-C*k, over=H>C+1e-6;
+  s+='<path d="M'+(ox-2)+' '+n3(cy)+'H'+n3(Wd)+'" stroke="'+(over?RED:"#888")+'" stroke-width="1.5" stroke-dasharray="5 4"/>'+txt(Wd-4, cy-4, "Ceiling "+mFmt(C), 9, "end", over?RED:"#777", 800);
+  S.forEach(function(o){ if(o===sc) return; s+='<path d="'+profPath(secProf(p,o),ox,oy,k)+'" fill="none" stroke="#999" stroke-width="1.5" opacity=".5"/>'; });
+  var pr=secProf(p,sc), sf=SURF[sc.c]||SURF.wood;
+  var poly=profPath(pr,ox,oy,k)+"L"+ox+" "+n3(oy-pr.H*k)+"L"+ox+" "+oy+"Z";
+  s+='<path d="'+poly+'" fill="'+sf.side+'" opacity=".55"/><path d="'+profPath(pr,ox,oy,k)+'" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  pr.segs.forEach(function(gg){ var mx=ox+(gg.z0+gg.z1)/2*k+8, my=oy-(gg.y0+gg.y1)/2*k+3; s+=txt(mx,my,gg.a===0?"0°":(gg.a>0?gg.a+"°":(gg.a)+"°"),10,"start","#111",900); });
+  if(pr.zMax-pr.zBase>0.05) s+=txt(ox+2, oy+17, "Sticks out "+mFmt(pr.zMax)+" at the most", 9.5, "start", "#555", 800);
+  return s+'</svg>';
+}
+function panelEditor(p,sc){ var pr=secProf(p,sc), h="", n=secs(p).length;
+  h+='<div class="prow"><span>Width</span><span class="stepper"><button data-b="sw:-1" aria-label="Narrower">−</button><span>'+mFmt(sc.w)+'</span><button data-b="sw:1" aria-label="Wider">＋</button></span></div>';
+  h+='<div class="smallbtns pbtns"><button class="sbtn" data-b="addL" title="Add a panel on the left">'+IC.left+'Add left</button><button class="sbtn" data-b="addR" title="Add a panel on the right">'+IC.right+'Add right</button>'+
+     (n>1?'<button class="sbtn danger" data-b="secDel" title="Remove this panel" aria-label="Remove this panel">'+IC.del+'</button>':'')+'</div>';
+  h+='<div class="side-h">Shape</div><div class="hgrid four">';
+  PORDER.forEach(function(pid){ h+='<button class="hbtn" data-b="prof:'+pid+'" aria-pressed="'+(sc.p===pid)+'" title="'+PROFILES[pid].name+'">'+profIcon(PROFILES[pid].segs)+'<span class="nm">'+PROFILES[pid].name+'</span></button>'; });
+  h+='</div><div class="sidecard">'+sideViewSVG(p,sc)+'</div>';
+  h+='<div class="side-h">Bends, from the top</div><div class="segrow">';
+  for(var j=pr.segs.length-1;j>=0;j--){ var gg=pr.segs[j], nm=pr.segs.length===1?"Whole panel":(j===pr.segs.length-1?"Top":(j===0?"Bottom":"Middle"));
+    h+='<span class="sl">'+nm+' · '+mFmt(gg.h)+' tall</span><span></span>';
+    h+='<span class="stepper"><button data-b="ang:'+j+':-5" aria-label="Lean back">−</button><span>'+angleWords(gg.a)+'</span><button data-b="ang:'+j+':5" aria-label="Lean out">＋</button></span>';
+    h+=pr.segs.length>1?'<span class="stepper"><button data-b="seg:'+j+':-1" aria-label="Shorter">−</button><span>'+mFmt(gg.h)+'</span><button data-b="seg:'+j+':1" aria-label="Taller">＋</button></span>':'<span></span>'; }
+  h+='</div><div class="smallbtns"><button class="sbtn" data-b="bend:1">＋ Add a bend</button>'+(pr.segs.length>1?'<button class="sbtn" data-b="bend:-1">− Remove a bend</button>':'')+'</div>';
+  h+='<div class="side-h">Surface</div><div class="swrow">';
+  SORDER.forEach(function(c){ h+='<button class="sw sq" data-b="surf:'+c+'" aria-pressed="'+(sc.c===c)+'" title="'+SURF[c].name+'" style="background:'+SURF[c].c+'"></button>'; });
+  h+='</div>';
+  if(p.wall.H>p.wall.ceil+1e-6) h+='<p class="note" style="color:'+RED+';font-weight:800;margin:0;font-size:.72rem">The wall is taller than the ceiling!</p>';
+  return h; }
+function wallOptions(p){ var h="";
+  if(tool==="vol"){
+    h+='<div class="hgrid four">'; VORDER.forEach(function(sh){ h+='<button class="hbtn" data-b="vsh:'+sh+'" aria-pressed="'+(brush.vsh===sh)+'">'+volIcon(sh,brush.vc)+'<span class="nm">'+VSHAPES[sh].name+'</span></button>'; });
+    h+='</div><div class="swrow">'; VCOLS.forEach(function(c){ h+='<button class="sw" data-b="vc:'+c+'" aria-pressed="'+(brush.vc===c)+'" style="background:'+c+'"></button>'; }); h+='</div>';
+  } else if(tool==="paint"){
+    h+='<div class="hgrid four">'; PORDER2.forEach(function(sh){ h+='<button class="hbtn" data-b="psh:'+sh+'" aria-pressed="'+(brush.psh===sh)+'" style="color:'+brush.pc+'">'+paintIcon(sh)+'<span class="nm" style="color:var(--ink)">'+PSHAPES[sh].name+'</span></button>'; });
+    h+='</div><div class="swrow">'; PCOLS.forEach(function(c){ h+='<button class="sw" data-b="pc:'+c+'" aria-pressed="'+(brush.pc===c)+'" style="background:'+c+'"></button>'; }); h+='</div>';
+  } else if(tool==="rope"){
+    h+='<div class="sseg"><button data-b="rope:auto" aria-pressed="'+(brush.rope!=="top")+'">Auto-belay</button><button data-b="rope:top" aria-pressed="'+(brush.rope==="top")+'">Top rope</button></div>';
+  } else {
+    h+='<div class="sub-h">Panel</div><div class="sseg panseg">'; secs(p).forEach(function(sc,i){ h+='<button data-b="psel:'+sc.id+'" aria-pressed="'+(selSec===sc.id)+'" title="Panel '+(i+1)+'">'+(i+1)+'</button>'; }); h+='</div>';
+    var sc=selSec&&findSec(p,selSec); if(sc) h+=panelEditor(p,sc);
+  }
+  return h; }
+function routeCard(p,r){ var op=openCard===r.id, h="";
+  h+='<div class="route'+(op?" open":"")+'" data-r="'+r.id+'"><button class="rhead" data-ra="toggle"><span class="rdot" style="background:'+r.c+'"></span><span class="rname">'+esc(r.name)+'</span><span class="rgrade">'+esc(r.g)+'</span>'+CHEV+'</button>';
+  if(op){
+    h+='<div class="rbody"><input type="text" value="'+esc(r.name)+'" data-ra="name" maxlength="40" aria-label="Route name">';
+    h+='<div class="rrow">Grade <select data-ra="grade">'+GRADES.map(function(gr){ return '<option'+(gr===r.g?" selected":"")+' value="'+gr+'">'+gr+' · '+gradeWord(gr)+'</option>'; }).join("")+'</select></div>';
+    h+='<div class="swrow">'+RCOLS.map(function(c){ return '<button class="sw" data-ra="col:'+c+'" aria-pressed="'+(r.c===c)+'" style="background:'+c+'" title="'+(RNAMES[c]||"")+'"></button>'; }).join("")+'</div>';
+    h+='<div class="side-h" style="margin-top:2px">Holds</div><div class="hgrid">';
+    HTYPES.forEach(function(t){ h+='<button class="hbtn" data-b="t:'+t+'" aria-pressed="'+(brush.t===t)+'" title="'+HOLDS[t].name+'">'+holdIcon(t,r.c)+'<span class="nm">'+HOLDS[t].name+'</span></button>'; });
+    h+='</div><div class="sseg">'; SIZES.forEach(function(z){ h+='<button data-b="z:'+z.id+'" aria-pressed="'+(brush.z===z.id)+'">'+z.id+'</button>'; });
+    h+='</div><label class="chk"><input type="checkbox" data-ra="snap"'+(p.snap?" checked":"")+'> Snap to bolt holes</label>';
+    h+='<div class="smallbtns"><button class="sbtn" data-ra="focus" aria-pressed="'+(!!p.focus)+'">'+(p.focus?"Show all routes":"Show only this route")+'</button><button class="sbtn danger" data-ra="del">Delete route</button></div></div>';
+  }
+  return h+'</div>'; }
+function renderSide(){
+  var p=active(), h="";
+  h+='<div class="seg sidetabs" role="tablist"><button data-wa="tab:wall" aria-pressed="'+(sideTab==="wall")+'">'+TI.wall+'<span>Wall</span></button>'+
+     '<button data-wa="tab:routes" aria-pressed="'+(sideTab==="routes")+'">'+TI.routes+'<span>Routes</span>'+(p.routes.length?'<span class="cnt">'+p.routes.length+'</span>':'')+'</button></div>';
+  if(sideTab==="wall"){
+    h+='<div class="toolrow four">';
+    WTOOLS.forEach(function(t){ h+='<button class="tbtn" data-wa="tool:'+t[0]+'" aria-pressed="'+(tool===t[0])+'" title="'+t[1]+' ('+t[2]+')"><span class="key">'+t[2]+'</span><span class="ic">'+TI[t[0]]+'</span><span class="lb">'+t[1]+'</span></button>'; });
+    h+='</div>'+wallOptions(p);
+  } else {
+    h+='<div class="sub-h">Check for</div><div class="sseg whoseg">';
+    WHO.forEach(function(w){ h+='<button data-who="'+w.id+'" aria-pressed="'+(p.who===w.id)+'" title="'+esc(w.name)+' ('+r2(w.h)+' m tall)">'+esc(w.short)+'</button>'; });
+    h+='</div><div class="routes">';
+    p.routes.forEach(function(r){ h+=routeCard(p,r); });
+    h+='<button class="newroute" data-wa="newroute">＋ New route</button></div>';
+  }
+  sideEl.innerHTML=h;
+}
+sideEl.addEventListener("click",function(e){
+  var p=active(), b;
+  if((b=e.target.closest("[data-who]"))){ p.who=b.getAttribute("data-who"); save(); render(); return; }
+  if((b=e.target.closest("[data-wa]"))){ var wa=b.getAttribute("data-wa");
+    if(wa==="tab:wall"){ openWall(); return; }
+    if(wa==="tab:routes"){ openRoutesTab(); return; }
+    if(wa.indexOf("tool:")===0){ openWall(wa.slice(5)); return; }
+    if(wa==="newroute"){ pushUndo(); var nr=addRoute(p); openRoute(p,nr.id); return; }
+    return; }
+  if((b=e.target.closest("[data-ra]"))){ var rEl=b.closest("[data-r]"), r=rEl&&findRoute(p,rEl.getAttribute("data-r")), a=b.getAttribute("data-ra"); if(!r) return;
+    if(a==="toggle"){ if(openCard===r.id) closeCards(); else openRoute(p,r.id); return; }
+    if(a==="focus"){ p.focus=!p.focus; save(); render(); return; }
+    if(a.indexOf("col:")===0){ pushUndo(); var c=a.slice(4), old=RNAMES[r.c]; r.c=c; if(old&&r.name===old+" route") r.name=(RNAMES[c]||"New")+" route"; save(); render(); return; }
+    if(a==="del"){ pushUndo(); p.items=p.items.filter(function(it){ return !(it.k==="hold"&&it.r===r.id); }); p.routes=p.routes.filter(function(x){ return x!==r; }); p.cur=p.routes.length?p.routes[0].id:null; selection=[]; openCard=null; setTool("select"); save(); render(); flashHint("Route deleted. Undo brings it back"); }
+    return; }
+  if(!(b=e.target.closest("[data-b]"))) return;
+  var parts=b.getAttribute("data-b").split(":"), a2=parts[0], v=parts[1];
+  if(a2==="t"||a2==="z"||a2==="vsh"||a2==="vc"||a2==="psh"||a2==="pc"||a2==="rope"){ brush[a2]=v; saveBrush(); renderSide(); return; }
+  if(a2==="psel"){ selection=[]; selSec=v; render(); return; }
+  if(a2==="sw"||a2==="addL"||a2==="addR"||a2==="secDel"){ secAction(a2,+v); return; }
+  var sc=findSec(p,selSec); if(!sc) return; pushUndo();
+  var H=p.wall.H;
+  if(a2==="prof"){ sc.p=v; sc.segs=JSON.parse(JSON.stringify(PROFILES[v].segs)); }
+  else if(a2==="surf"){ sc.c=v; }
+  else if(a2==="ang"){ var j=+v, d=+parts[2]; sc.segs[j][1]=clamp(sc.segs[j][1]+d,-30,60); sc.p="custom"; }
+  else if(a2==="seg"){ var j2=+v, d2=+parts[2]*0.25/H, other=j2<sc.segs.length-1?j2+1:j2-1;
+    var nf=sc.segs[j2][0]+d2, of=sc.segs[other][0]-d2; if(nf*H>=0.249&&of*H>=0.249){ sc.segs[j2][0]=nf; sc.segs[other][0]=of; sc.p="custom"; } }
+  else if(a2==="bend"){
+    if(v==="1"){ var bi=0; sc.segs.forEach(function(gg,i){ if(gg[0]>sc.segs[bi][0]) bi=i; }); var half=sc.segs[bi][0]/2;
+      if(half*H<0.25){ flashHint("Too short to bend again"); } else { sc.segs.splice(bi,1,[half,sc.segs[bi][1]],[half,clamp(sc.segs[bi][1]+20,-30,60)]); sc.p="custom"; } }
+    else if(sc.segs.length>1){ var last=sc.segs.pop(); sc.segs[sc.segs.length-1][0]+=last[0]; sc.p="custom"; } }
+  // tidy the fractions so they always add up to the whole height
+  var tot=0; sc.segs.forEach(function(gg){ tot+=gg[0]; }); sc.segs.forEach(function(gg){ gg[0]=Math.round(gg[0]/tot*10000)/10000; });
+  for(var pid in PROFILES) if(JSON.stringify(PROFILES[pid].segs)===JSON.stringify(sc.segs)) sc.p=pid;
+  keepAll(p); save(); render();
+});
+sideEl.addEventListener("input",function(e){ var p=active(), rEl=e.target.closest("[data-r]"); if(!rEl) return; var r=findRoute(p,rEl.getAttribute("data-r")); if(!r) return;
+  if(e.target.getAttribute("data-ra")==="name"){ r.name=e.target.value.slice(0,40)||"Route"; rEl.querySelector(".rname").textContent=r.name; save(); renderStatus(); } });
+sideEl.addEventListener("change",function(e){ var p=active(), a=e.target.getAttribute("data-ra");
+  if(a==="snap"){ p.snap=e.target.checked; save(); return; }
+  var rEl=e.target.closest("[data-r]"); if(!rEl) return; var r=findRoute(p,rEl.getAttribute("data-r")); if(!r) return;
+  if(a==="grade"){ pushUndo(); r.g=e.target.value; save(); render(); } });
+
+/* ---- status: checks for the route being built (bottom left) ---- */
+var statusEl=document.getElementById("status"), statusMin=false;
+function checksHTML(p,r,an,who){ var h="";
+  if(!an.holds) return '<li class="info"><span class="ic">0</span><span>No holds yet</span></li>';
+  h+='<li class="info"><span class="ic">'+an.holds+'</span><span>'+an.hands.length+' hand hold'+(an.hands.length===1?"":"s")+(an.feet.length?', '+an.feet.length+' foot chip'+(an.feet.length===1?"":"s"):"")+'</span></li>';
+  if(an.guess) h+='<li class="'+(Math.abs(GRADES.indexOf(an.guess)-GRADES.indexOf(r.g))<=2?"ok":"warn")+'"><span class="ic">≈</span><span>Our guess: <b>'+an.guess+'</b> ('+gradeWord(an.guess).toLowerCase()+'). Yours: <b>'+esc(r.g)+'</b></span></li>';
+  if(an.start){ var okS=an.start.y<=reachUp(who.h); h+='<li class="'+(okS?"ok":"bad")+'"><span class="ic">'+(okS?"✓":"!")+'</span><span>'+(okS?"The START hold is in reach from the floor":"Too high to start for "+who.name+": the START hold is at "+mFmt(an.start.y))+'</span></li>'; }
+  if(an.moves.length){ var lv=moveLevel(an.maxD,who.h); h+='<li class="'+(["ok","warn","bad"][lv])+'"><span class="ic">'+(lv?"!":"✓")+'</span><span>Biggest move: <b>'+mFmt(an.maxD)+'</b>, '+(lv===0?"an easy reach for "+who.name:lv===1?"a big stretch for "+who.name:"too far for "+who.name)+'</span></li>'; }
+  h+='<li class="'+(an.fitIdx<0?"warn":an.fitIdx===0?"ok":"info")+'"><span class="ic">'+(an.fitIdx<0?"!":"★")+'</span><span>'+(an.fitIdx<0?"Even a grown-up can't reach every move":"Fits <b>"+(an.fitIdx===0?"everyone from Grade 1 up":WHO[an.fitIdx].name+" and up")+"</b>")+'</span></li>';
+  if(!p.boulder) h+='<li class="'+(an.rope?"ok":"bad")+'"><span class="ic">'+(an.rope?"✓":"!")+'</span><span>'+(an.rope?"There's a rope above it":"No rope above this route")+'</span></li>';
+  return h; }
+function renderStatus(){ var p=active(), r=p&&shownRoute(p);
+  if(!r){ statusEl.classList.remove("show"); statusEl.innerHTML=""; return; }
+  statusEl.innerHTML='<button class="st-head" data-st="min" title="Show or hide the checks"><span class="rdot" style="background:'+r.c+'"></span><span class="rname">'+esc(r.name)+'</span><span class="rgrade">'+esc(r.g)+'</span>'+CHEV+'</button><ul class="checks">'+checksHTML(p,r,analyse(p,r),whoOf(p.who))+'</ul>';
+  statusEl.classList.add("show"); statusEl.classList.toggle("min",statusMin); }
+statusEl.addEventListener("click",function(e){ if(e.target.closest("[data-st]")){ statusMin=!statusMin; statusEl.classList.toggle("min",statusMin); } });
+
+/* =========================================================================
+   3D VIEW — the real shape of the wall, built with three.js (loaded the first
+   time someone opens 3D). x across, y up, z out from the concrete wall. Metres.
+   ========================================================================= */
+var V3=(function(){
+  var URL3="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+  var T=null, loading=false, shown=false, needReset=true, lastPid=null;
+  var host=document.getElementById("v3host"), msgEl=document.getElementById("v3msg");
+  var renderer, scene, cam, ray, sun, root=null, GEO={}, MATS={}, TEXC={}, TEMP=[], pick=[], faces=[];
+  var dirty=true, raf=0;
+  var orbit={tx:3,ty:2.5,tz:0.8,r:12,th:-0.45,ph:1.38};
+  var ptrs=new Map(), gg=null;
+  function msg(t){ msgEl.textContent=t||""; msgEl.classList.toggle("show",!!t); }
+  function load(){ if(T||loading) return; loading=true; msg("Building your wall in 3D…");
+    import(URL3).then(function(mod){ loading=false; try{ T=mod; init(); msg(""); }catch(err){ T=null; renderer=null; msg("Sorry — 3D can't start on this device."); } })
+      .catch(function(){ loading=false; msg("The 3D view needs the internet. Check you're online, then tap 3D again."); }); }
+  function init(){
+    renderer=new T.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
+    host.appendChild(renderer.domElement);
+    scene=new T.Scene(); cam=new T.PerspectiveCamera(50,1,0.05,400); ray=new T.Raycaster();
+    scene.add(new T.HemisphereLight(0xffffff,0xa8a8a8,2.2));
+    sun=new T.DirectionalLight(0xffffff,1.5); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.02;
+    scene.add(sun); scene.add(sun.target);
+    if(window.ResizeObserver) new ResizeObserver(function(){ size(); draw(); }).observe(host);
+    size(); dirty=true; draw();
+  }
+  function size(){ if(!renderer) return; var w=host.clientWidth, h=host.clientHeight; if(w<2||h<2) return; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+  function draw(){ if(!raf) raf=requestAnimationFrame(frame); }
+  function frame(){ raf=0; if(!T||!renderer||!shown||host.clientWidth<2) return;
+    if(dirty){ dirty=false; rebuild(); }
+    if(needReset) resetView();
+    placeCam(); renderer.setClearColor(new T.Color(document.documentElement.getAttribute("data-theme")==="light"?"#E9E9E9":"#1A1A1A"));
+    renderer.render(scene,cam); }
+  function placeCam(){ var o=orbit, sp=Math.sin(o.ph);
+    cam.position.set(o.tx+o.r*sp*Math.sin(o.th), Math.max(0.15,o.ty+o.r*Math.cos(o.ph)), o.tz+o.r*sp*Math.cos(o.th));
+    cam.lookAt(o.tx,o.ty,o.tz); cam.updateMatrixWorld(); }
+
+  /* ---- building blocks ---- */
+  function mat(col,opt){ opt=opt||{}; var key=col+"|"+(opt.sel?1:0)+"|"+(opt.op||1)+"|"+(opt.flat?1:0)+"|"+(opt.ds?1:0); if(MATS[key]) return MATS[key];
+    var m=new T.MeshStandardMaterial({color:new T.Color(col), roughness:0.8, metalness:0, flatShading:!!opt.flat, side:opt.ds?T.DoubleSide:T.FrontSide});
+    if(opt.sel){ m.emissive=new T.Color(YEL); m.emissiveIntensity=0.55; }
+    if(opt.op&&opt.op<1){ m.transparent=true; m.opacity=opt.op; m.depthWrite=false; }
+    return MATS[key]=m; }
+  function geo(k,make){ return GEO[k]||(GEO[k]=make()); }
+  function temp(g){ TEMP.push(g); return g; }
+  function quad(a,b,c,d,uv){ var gm=new T.BufferGeometry(); gm.setAttribute("position",new T.Float32BufferAttribute([].concat(a,b,c,a,c,d),3));
+    if(uv) gm.setAttribute("uv",new T.Float32BufferAttribute([uv[0],uv[1],uv[2],uv[3],uv[4],uv[5],uv[0],uv[1],uv[4],uv[5],uv[6],uv[7]],2));
+    gm.computeVertexNormals(); return temp(gm); }
+  function mesh(gm,m,pk,shadow){ var o=new T.Mesh(gm,m); o.castShadow=shadow!==false; o.receiveShadow=true; if(pk){ o.userData.pick=pk; pick.push(o); } root.add(o); return o; }
+  function basis(f){ var X=new T.Vector3(1,0,0), U=new T.Vector3(0,Math.cos(f.ar),Math.sin(f.ar)), N=new T.Vector3(0,-Math.sin(f.ar),Math.cos(f.ar)); return {X:X,U:U,N:N}; }
+  function placeOnFace(o,p,x,s,rot,lift){ var f=faceAt(p,x,s), b=basis(f), m=new T.Matrix4().makeBasis(b.X,b.U,b.N);
+    o.quaternion.setFromRotationMatrix(m); o.rotateZ((rot||0)*Math.PI/180);
+    o.position.set(f.x,f.y,f.z).addScaledVector(b.N,lift||0); return f; }
+
+  // the face of a panel is one picture (canvas): colour, rock, bolts, seams and paint
+  function panelTex(p,i,sc,pr,x0){
+    var PPM=110, w=Math.max(8,Math.round(sc.w*PPM)), h=Math.max(8,Math.round(pr.L*PPM));
+    var paints=p.items.filter(function(it){ return it.k==="paint"; });
+    var key=JSON.stringify([sc.c,sc.w,r2(pr.L),x0,paints]); if(TEXC[i]&&TEXC[i].key===key) return TEXC[i].tex;
+    var c=document.createElement("canvas"); c.width=w; c.height=h; var x=c.getContext("2d"), sf=SURF[sc.c]||SURF.wood;
+    x.fillStyle=sf.c; x.fillRect(0,0,w,h);
+    var seed=(i+3)*977; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+    if(sf.rock){ for(var q=0;q<Math.round(sc.w*pr.L*26);q++){ x.fillStyle=rnd()<0.5?"rgba(0,0,0,"+(0.04+rnd()*0.07)+")":"rgba(255,255,255,"+(0.04+rnd()*0.07)+")"; x.beginPath(); x.ellipse(rnd()*w,rnd()*h,(0.05+rnd()*0.2)*PPM,(0.03+rnd()*0.12)*PPM,rnd()*3,0,7); x.fill(); }
+      x.strokeStyle="rgba(58,49,37,.3)"; x.lineWidth=1.4; for(var cr=0;cr<Math.round(sc.w*pr.L*1.2);cr++){ var cx=rnd()*w, cy=rnd()*h; x.beginPath(); x.moveTo(cx,cy); for(var st=0;st<4;st++){ cx+=(rnd()-0.5)*0.35*PPM; cy+=rnd()*0.3*PPM; x.lineTo(cx,cy); } x.stroke(); } }
+    else { for(var gr=0;gr<Math.round(sc.w*pr.L*60);gr++){ x.fillStyle="rgba(0,0,0,"+(rnd()*0.035)+")"; x.fillRect(rnd()*w,rnd()*h,rnd()*0.3*PPM,1); } }
+    // paint
+    x.save(); paints.forEach(function(it){ x.save(); x.translate((it.x-x0)*PPM,(pr.L-it.s)*PPM); x.rotate(-(it.rot||0)*Math.PI/180); x.fillStyle=it.c; var W=it.w*PPM, H=it.h*PPM; x.beginPath();
+      if(it.sh==="tri"){ x.moveTo(0,-H/2); x.lineTo(W/2,H/2); x.lineTo(-W/2,H/2); x.closePath(); }
+      else if(it.sh==="circle"){ x.ellipse(0,0,W/2,H/2,0,0,7); }
+      else if(it.sh==="blob"){ x.moveTo(-W*0.5,H*0.05); x.bezierCurveTo(-W*0.52,-H*0.45,-W*0.1,-H*0.55,W*0.12,-H*0.42); x.bezierCurveTo(W*0.42,-H*0.3,W*0.55,-H*0.12,W*0.48,H*0.18); x.bezierCurveTo(W*0.4,H*0.52,-W*0.05,H*0.55,-W*0.3,H*0.42); x.bezierCurveTo(-W*0.48,H*0.33,-W*0.49,H*0.2,-W*0.5,H*0.05); }
+      else x.rect(-W/2,-H/2,W,H);
+      x.fill(); x.restore(); }); x.restore();
+    // bolt holes and panel seams
+    var dk=lum(sf.c)<0.45; x.fillStyle=dk?"rgba(255,255,255,.28)":"rgba(0,0,0,.3)";
+    for(var j=0;0.1+j*BOLT<pr.L;j++){ var sy=0.1+j*BOLT, off=j%2===0?0:0.1; for(var bx=Math.ceil((x0-off)/BOLT)*BOLT+off; bx<x0+sc.w; bx+=BOLT){ x.beginPath(); x.arc((bx-x0)*PPM,(pr.L-sy)*PPM,1.3,0,7); x.fill(); } }
+    x.strokeStyle=dk?"rgba(255,255,255,.14)":"rgba(0,0,0,.13)"; x.lineWidth=1; for(var sy2=1.22; sy2<pr.L; sy2+=1.22){ x.beginPath(); x.moveTo(0,(pr.L-sy2)*PPM); x.lineTo(w,(pr.L-sy2)*PPM); x.stroke(); }
+    x.strokeStyle="rgba(0,0,0,.35)"; x.lineWidth=2; x.strokeRect(0,0,w,h);
+    if(TEXC[i]) TEXC[i].tex.dispose();
+    var tex=new T.CanvasTexture(c); tex.colorSpace=T.SRGBColorSpace; tex.anisotropy=4;
+    TEXC[i]={key:key, tex:tex}; return tex; }
+
+  function buildPanels(p){
+    var S=secs(p), xs=secX0s(p), H=p.wall.H, W=xs[xs.length-1];
+    S.forEach(function(sc,i){ var pr=secProf(p,sc), x0=xs[i], x1=x0+sc.w, tex=panelTex(p,i,sc,pr,x0);
+      var fm=new T.MeshStandardMaterial({map:tex, roughness:0.9}); TEMP.push(fm);
+      if(selSec===sc.id){ fm.emissive=new T.Color(YEL); fm.emissiveIntensity=0.22; }
+      pr.segs.forEach(function(gs,j){ var v0=gs.s0/pr.L, v1=gs.s1/pr.L;
+        var o=mesh(quad([x0,gs.y0,gs.z0],[x1,gs.y0,gs.z0],[x1,gs.y1,gs.z1],[x0,gs.y1,gs.z1],[0,v0,1,v0,1,v1,0,v1]), fm, {kind:"face",sec:i,seg:j});
+        o.userData.face={i:i,j:j}; faces.push(o); });
+      // the top of the panel
+      var sm=mat((SURF[sc.c]||SURF.wood).side);
+      if(pr.zTop>0.02) mesh(quad([x0,H,pr.zTop],[x1,H,pr.zTop],[x1,H,0],[x0,H,0]), sm);
+    });
+    // side pieces where two panels meet (and at both ends)
+    for(var b=0;b<=S.length;b++){ var A=b>0?secProf(p,S[b-1]):null, B=b<S.length?secProf(p,S[b]):null, xb=xs[b];
+      var ys={0:1}; ys[H]=1; [A,B].forEach(function(pr){ if(pr) pr.segs.forEach(function(gs){ ys[r2(gs.y0)]=1; ys[r2(gs.y1)]=1; }); });
+      for(var yy=0;yy<H;yy+=0.1) ys[r2(yy)]=1;
+      var L=Object.keys(ys).map(Number).filter(function(y){ return y>=0&&y<=H+1e-9; }).sort(function(a,c){ return a-c; });
+      var pos=[];
+      for(var q=0;q<L.length-1;q++){ var ya=L[q], yb=L[q+1];
+        var za=A?zAtY(A,ya):0, zb=A?zAtY(A,yb):0, wa=B?zAtY(B,ya):0, wb=B?zAtY(B,yb):0;
+        if(Math.abs(za-wa)<1e-4&&Math.abs(zb-wb)<1e-4) continue;
+        pos.push(xb,ya,za, xb,ya,wa, xb,yb,wb, xb,ya,za, xb,yb,wb, xb,yb,zb); }
+      if(pos.length){ var gm=new T.BufferGeometry(); gm.setAttribute("position",new T.Float32BufferAttribute(pos,3)); gm.computeVertexNormals(); temp(gm);
+        var col=(SURF[(S[b]||S[b-1]).c]||SURF.wood).side; mesh(gm, mat(col,{ds:true})); } }
+  }
+  function holdGeo(t,z){ var H=HOLDS[t]||HOLDS.jug, k=sizeOf(z).k, w=H.w*k, h=H.h*k;
+    return geo("h"+t+z, function(){ var gm;
+      if(t==="crimp"){ gm=new T.BoxGeometry(w,h,0.028); gm.translate(0,0,0.014); return gm; }
+      gm=new T.SphereGeometry(1,18,10,0,Math.PI*2,0,Math.PI/2); gm.rotateX(Math.PI/2);
+      var d={jug:0.085,sloper:0.055,pocket:0.065,pinch:0.065,foot:0.028}[t]||0.06;
+      gm.scale(w/2,h/2,d*Math.sqrt(k)); return gm; }); }
+  function volGeo(it){ var key="v"+it.sh+r2(it.w)+"_"+r2(it.h); return geo(key,function(){
+    var P=volPoly(it.sh,it.w,it.h), n=P.length, d=Math.min(0.45,0.42*Math.min(it.w,it.h)), k=(VSHAPES[it.sh]||VSHAPES.tri).k, pos=[], inside=[0,0,d*0.3];
+    function tri(a,b,c){ var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2], vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+      var nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, mx=(a[0]+b[0]+c[0])/3-inside[0], my=(a[1]+b[1]+c[1])/3-inside[1], mz=(a[2]+b[2]+c[2])/3-inside[2];
+      if(nx*mx+ny*my+nz*mz<0){ var t=b; b=c; c=t; } pos.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]); }
+    if(it.sh==="wedge"){ var w=it.w/2,h=it.h/2, bl=[-w,-h,0],br=[w,-h,0],tr=[w,h,0],tl=[-w,h,0],Tr=[w,h,d],Tl=[-w,h,d];
+      tri(bl,br,Tr); tri(bl,Tr,Tl); tri(tr,tl,Tl); tri(tr,Tl,Tr); tri(br,tr,Tr); tri(bl,Tl,tl); }
+    else { var top=P.map(function(q){ return [q[0]*k,q[1]*k,d]; });
+      for(var i=0;i<n;i++){ var a=[P[i][0],P[i][1],0], b=[P[(i+1)%n][0],P[(i+1)%n][1],0];
+        if(k>0){ tri(a,b,top[(i+1)%n]); tri(a,top[(i+1)%n],top[i]); } else tri(a,b,[0,0,d]); }
+      if(k>0) for(var j=1;j<n-1;j++) tri(top[0],top[j],top[j+1]); }
+    var gm=new T.BufferGeometry(); gm.setAttribute("position",new T.Float32BufferAttribute(pos,3)); gm.computeVertexNormals(); return gm; }); }
+  function rod(a,b,r,m){ var dx=b.x-a.x, dy=b.y-a.y, dz=b.z-a.z, L=Math.hypot(dx,dy,dz); if(L<1e-4) return;
+    var o=new T.Mesh(geo("rod"+r,function(){ return new T.CylinderGeometry(r,r,1,8); }),m); o.scale.set(1,L,1);
+    o.position.set((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2); o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0), new T.Vector3(dx/L,dy/L,dz/L)); root.add(o); return o; }
+  function rebuild(){
+    var p=active(); if(!p) return;
+    if(root){ scene.remove(root); }
+    TEMP.forEach(function(x){ x.dispose(); }); TEMP=[]; pick=[]; faces=[];
+    root=new T.Group(); scene.add(root);
+    var S=secs(p), W=wallW(p), H=p.wall.H, C=p.wall.ceil, zmax=0; S.forEach(function(s){ zmax=Math.max(zmax,secProf(p,s).zMax); });
+    // room: concrete wall behind, floor, soft mats in front
+    mesh(quad([-2,0,-0.01],[W+2,0,-0.01],[W+2,C+0.6,-0.01],[-2,C+0.6,-0.01]), mat("#C9C8C4"), null, false);
+    mesh(quad([-2,0,-0.01],[-2,0,zmax+5],[W+2,0,zmax+5],[W+2,0,-0.01]), mat("#D5D3CE"), {kind:"floor"}, false);
+    var mth=p.boulder?0.3:0.06, mt=new T.Mesh(geo("mat"+r2(W)+"_"+r2(zmax)+"_"+mth,function(){ var gm=new T.BoxGeometry(W+0.6,mth,zmax+2.2); gm.translate(W/2,mth/2,(zmax+2.2)/2); return gm; }), mat(p.boulder?"#3E5A7E":"#5B6B86"));
+    mt.receiveShadow=true; root.add(mt);
+    // the lowest beam
+    var bm=new T.Mesh(geo("beam"+r2(W),function(){ var gm=new T.BoxGeometry(W+4,0.35,0.4); gm.translate(W/2,0.175,0.2); return gm; }), mat(H>C+1e-6?"#E0474C":"#B9B7B2")); bm.position.y=C; root.add(bm);
+    buildPanels(p);
+    // things on the wall
+    var cur=shownRoute(p), focusOn=p.focus&&cur, routeById={}; p.routes.forEach(function(r){ routeById[r.id]=r; });
+    p.items.forEach(function(it){ var sel=selection.indexOf(it.id)>=0;
+      if(it.k==="hold"){ var r=routeById[it.r]; if(!r) return; var dim=focusOn&&it.r!==cur.id;
+        var o=new T.Mesh(holdGeo(it.t,it.z), mat(r.c,{sel:sel,op:dim?0.18:1})); o.castShadow=!dim; placeOnFace(o,p,it.x,it.s,it.rot,0.002); o.userData.pick={kind:"item",id:it.id}; pick.push(o); root.add(o);
+        if(it.t==="pocket"){ var hl=new T.Mesh(geo("phole",function(){ return new T.CircleGeometry(1,20); }), mat("#1a1a1a",{op:dim?0.18:1})); var hd=holdDims(it); hl.scale.set(hd.w*0.25,hd.h*0.2,1); placeOnFace(hl,p,it.x,it.s,it.rot,0.066*Math.sqrt(sizeOf(it.z).k)); hl.position.y+=0; root.add(hl); } }
+      else if(it.k==="vol"){ var vo=new T.Mesh(volGeo(it), mat(it.c,{sel:sel,flat:true,op:focusOn?0.7:1})); vo.castShadow=true; vo.receiveShadow=true; placeOnFace(vo,p,it.x,it.s,it.rot,0.003); vo.userData.pick={kind:"item",id:it.id}; pick.push(vo); root.add(vo); }
+      else if(it.k==="rope"){ var i=secIndexAt(p,it.x), pr=secProf(p,S[i]), auto=it.kind!=="top", top=new T.Vector3(it.x,H+0.05,pr.zTop+0.18);
+        var box=new T.Mesh(geo("abox",function(){ return new T.BoxGeometry(0.3,0.22,0.3); }), mat(auto?"#3A3A3A":"#9A9A9A",{sel:sel})); box.position.set(it.x,H+0.1,pr.zTop+0.16); box.castShadow=true; box.userData.pick={kind:"item",id:it.id}; pick.push(box); root.add(box);
+        var rm=mat(auto?"#E8743B":"#2F7BEA",{sel:sel}); var rr=rod(top,new T.Vector3(it.x,auto?1.0:0.12,top.z),0.011,rm); if(rr){ rr.userData.pick={kind:"item",id:it.id}; pick.push(rr); }
+        if(auto){ var cb=new T.Mesh(geo("tor",function(){ return new T.TorusGeometry(0.045,0.01,8,16); }), mat("#3A3A3A")); cb.position.set(it.x,0.95,top.z); root.add(cb); } }
+    });
+    // lines between the holds of the current route
+    if(cur){ var an=analyse(p,cur), who=whoOf(p.who);
+      an.moves.forEach(function(m){ var lv=moveLevel(m.d,who.h), col=lv===0?shade(cur.c,-0.1):lv===1?AMBER:RED;
+        var fa=faceAt(p,m.a.h.x,m.a.h.s), fb=faceAt(p,m.b.h.x,m.b.h.s), na=basis(fa).N, nb=basis(fb).N;
+        rod(new T.Vector3(fa.x,fa.y,fa.z).addScaledVector(na,0.05), new T.Vector3(fb.x,fb.y,fb.z).addScaledVector(nb,0.05), lv?0.014:0.009, mat(col,{op:lv?0.95:0.75})); }); }
+    // light from the front, above and to the left; shadows cover the wall
+    sun.position.set(W*0.2-3, H+6, zmax+7); sun.target.position.set(W/2,H/2,0);
+    var sc2=sun.shadow.camera, ext=Math.max(W,H)*0.75+2; sc2.left=-ext; sc2.right=ext; sc2.top=ext; sc2.bottom=-ext; sc2.near=0.5; sc2.far=60; sc2.updateProjectionMatrix();
+    if(p.id!==lastPid){ lastPid=p.id; needReset=true; }
+  }
+  function maxZ(p){ var m=0; secs(p).forEach(function(s){ m=Math.max(m,secProf(p,s).zMax); }); return m; }
+  function fitR(){ var p=active(); if(!p||!cam) return; var W=wallW(p), H=Math.max(p.wall.H,p.wall.ceil), v=new T.Vector3(), corners=[], zm=maxZ(p);
+    [-0.4,W+0.4].forEach(function(x){ [0,H+0.3].forEach(function(y){ [0,zm+0.5].forEach(function(z){ corners.push([x,y,z]); }); }); });
+    var lo=1, hi=80; for(var i=0;i<24;i++){ orbit.r=(lo+hi)/2; placeCam(); var ok=corners.every(function(c){ v.set(c[0],c[1],c[2]).project(cam); return Math.abs(v.x)<=0.92&&Math.abs(v.y)<=0.86&&v.z<1; }); if(ok) hi=orbit.r; else lo=orbit.r; }
+    orbit.r=hi; }
+  function resetView(){ if(!T||!cam){ needReset=true; return; } needReset=false; view("front3"); }
+  function view(kind){ var p=active(); if(!p||!T) return; var W=wallW(p), H=p.wall.H, zm=maxZ(p);
+    orbit.tx=W/2; orbit.ty=H*0.48; orbit.tz=zm*0.4;
+    if(kind==="front"){ orbit.th=0; orbit.ph=1.5; fitR(); }
+    else if(kind==="front3"){ orbit.th=-0.5; orbit.ph=1.36; fitR(); }
+    else if(kind==="side"){ orbit.th=-1.05; orbit.ph=1.5; orbit.tx=W*0.5; fitR(); }
+    else if(kind==="floor"){ var x=clamp(W*0.3,0.2,W-0.2); orbit.tx=x+0.5; orbit.tz=zm*0.3; orbit.ty=H*0.6; orbit.th=0.12; orbit.ph=2.0; orbit.r=H*0.85; }
+    draw(); }
+  function panBy(dx,dy){ var k=orbit.r*2*Math.tan(25*Math.PI/180)/Math.max(200,host.clientHeight), p=active();
+    var rx=Math.cos(orbit.th), rz=-Math.sin(orbit.th);
+    orbit.tx-=dx*rx*k; orbit.tz-=dx*rz*k; orbit.ty+=dy*k;
+    if(p){ orbit.tx=clamp(orbit.tx,-3,wallW(p)+3); orbit.ty=clamp(orbit.ty,0,p.wall.ceil+2); } }
+  function ndc(x,y){ var r=host.getBoundingClientRect(); return new T.Vector2((x-r.left)/r.width*2-1, -(y-r.top)/r.height*2+1); }
+  function cast(x,y,list){ ray.setFromCamera(ndc(x,y),cam); var hs=ray.intersectObjects(list||pick,false); return hs[0]||null; }
+  function faceHit(x,y){ var h=cast(x,y,faces); if(!h) return null; var fi=h.object.userData.face, p=active(), pr=secProf(p,secs(p)[fi.i]), gs=pr.segs[fi.j];
+    return {x:h.point.x, s:gs.s0+(h.point.y-gs.y0)/Math.cos(gs.ar)}; }
+  function two(){ var a=[]; ptrs.forEach(function(v){ a.push(v); }); return a; }
+  function onDown3(e){
+    if(!T||!cam) return; try{ pane3el.setPointerCapture(e.pointerId); }catch(_){}
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===2){ if(gg&&gg.type==="drag") endDrag(); var a=two(); gg={type:"pinch", d:dist(a[0],a[1]), mid:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}}; return; }
+    if(ptrs.size>2) return;
+    var x=e.clientX, y=e.clientY, p=active();
+    if(spaceHeld||e.button===1||e.button===2){ e.preventDefault(); gg={type:"pan",lx:x,ly:y,x0:x,y0:y,moved:true}; document.body.classList.add("panning"); return; }
+    placeCam();
+    var h=cast(x,y), info=h?h.object.userData.pick:null;
+    if(info&&info.kind==="item"){ var it=findItem(p,info.id); if(it){
+        if(e.shiftKey){ if(selection.indexOf(it.id)<0) selection.push(it.id); } else if(selection.indexOf(it.id)<0) selection=[it.id];
+        selSec=null; pickedItem(p,it);
+        var fh=faceHit(x,y)||{x:it.x,s:it.s||0};
+        gg={type:"drag", items:selItems().map(function(o){ return {it:o,x:o.x,s:o.s}; }), fx:fh.x, fs:fh.s, x0:x, y0:y, moved:false, snap:snap()}; render(); return; } }
+    if(tool!=="select" && !(tool!=="hold" && selection.length) && info&&info.kind==="face"){ var fp=faceHit(x,y); if(fp){ var before=snap(), n=makeAt(p,fp.x,fp.s);
+      if(n){ selection=[n.id]; selSec=null; gg={type:"drag", items:[{it:n,x:n.x,s:n.s}], fx:fp.x, fs:fp.s, x0:x, y0:y, moved:false, made:before}; save(); render(); } return; } }
+    gg={type:"orbit", lx:x, ly:y, x0:x, y0:y, moved:false, info:info};
+  }
+  function onMove3(e){
+    if(!T||!cam) return; if(ptrs.has(e.pointerId)) ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(!gg){ hover(e); return; }
+    var x=e.clientX, y=e.clientY, p=active();
+    if(gg.type==="pinch"){ var a=two(); if(a.length<2) return; var d=dist(a[0],a[1]), m={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};
+      orbit.r=clamp(orbit.r*gg.d/Math.max(1,d),0.8,90); panBy(m.x-gg.mid.x,m.y-gg.mid.y); gg.d=d; gg.mid=m; draw(); return; }
+    if(gg.type==="pan"||gg.type==="orbit"){ if(!gg.moved){ if(Math.hypot(x-gg.x0,y-gg.y0)<6) return; gg.moved=true; }
+      var dx=x-gg.lx, dy=y-gg.ly; gg.lx=x; gg.ly=y;
+      if(gg.type==="pan") panBy(dx,dy); else { orbit.th-=dx*0.0075; orbit.ph=clamp(orbit.ph-dy*0.0075,0.15,2.3); }
+      draw(); return; }
+    if(gg.type==="drag"){ if(!gg.moved){ if(Math.hypot(x-gg.x0,y-gg.y0)<4) return; gg.moved=true; dragging=true; }
+      placeCam(); var fh=faceHit(x,y); if(!fh) return; var dx2=fh.x-gg.fx, ds=fh.s-gg.fs;
+      if(e.shiftKey){ if(Math.abs(dx2)>=Math.abs(ds)) ds=0; else dx2=0; }
+      gg.items.forEach(function(o){ var it=o.it; it.x=o.x+dx2; if(it.k!=="rope") it.s=o.s+ds;
+        if(it.k==="hold"&&p.snap){ var q=snapBolt(it.x,it.s); it.x=q.x; it.s=q.s; } else { it.x=n3(it.x); if(it.s!=null) it.s=n3(it.s); }
+        keepOnWall(p,it); });
+      render(true); }
+  }
+  function endDrag(){ if(gg.made) pushSnap(gg.made); else if(gg.moved&&gg.snap) pushSnap(gg.snap); dragging=false; save(); }
+  function onUp3(e){
+    ptrs.delete(e.pointerId); if(!gg) return;
+    if(gg.type==="pinch"){ if(ptrs.size<2) gg=null; return; }
+    var t=gg; gg=null; document.body.classList.remove("panning");
+    if(t.type==="drag"){ gg=t; endDrag(); gg=null; render(); return; }
+    if(t.moved) return;
+    var p=active();
+    if(t.info&&t.info.kind==="face"&&tool==="select"){ var sc=secs(p)[t.info.sec]; selection=[]; pickPanel(sc.id); return; }
+    if(selection.length||selSec){ selection=[]; selSec=null; render(); }
+  }
+  function hover(e){ if(e.pointerType!=="mouse"||!renderer) return; placeCam(); var h=cast(e.clientX,e.clientY), info=h?h.object.userData.pick:null;
+    renderer.domElement.style.cursor= info&&info.kind==="item"?"move": (tool!=="select"&&info&&info.kind==="face")?"copy":"default"; }
+  pane3el.addEventListener("pointerdown",onDown3);
+  pane3el.addEventListener("pointermove",onMove3);
+  pane3el.addEventListener("pointerup",onUp3);
+  pane3el.addEventListener("pointercancel",onUp3);
+  pane3el.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+  pane3el.addEventListener("wheel",function(e){ e.preventDefault(); if(!T) return; var dy=e.deltaY; if(e.deltaMode===1) dy*=16;
+    orbit.r=clamp(orbit.r*Math.min(2,Math.max(0.5,Math.exp(dy*0.0015))),0.8,90); draw(); },{passive:false});
+  document.getElementById("v3front").addEventListener("click",function(){ view("front"); });
+  document.getElementById("v3side").addEventListener("click",function(){ view("side"); });
+  document.getElementById("v3floor").addEventListener("click",function(){ view("floor"); });
+  return {
+    show:function(){ shown=true; if(!T) load(); else { size(); dirty=true; draw(); } },
+    hide:function(){ shown=false; gg=null; ptrs.clear(); },
+    markDirty:function(){ dirty=true; if(shown) draw(); },
+    reset:function(){ needReset=true; if(shown) draw(); },
+    cursor:function(){},
+    shown:function(){ return shown&&!!renderer; },
+    png:function(){ if(!renderer||!shown) return null; placeCam(); renderer.render(scene,cam); return renderer.domElement.toDataURL("image/png"); }
+  };
+})();
+
+/* =========================================================================
+   MODES, SIZES, THEME
+   ========================================================================= */
+function setMode(m){
+  state.mode=m;
+  ["modeWall","modeBoth","mode3d"].forEach(function(id){ document.getElementById(id).setAttribute("aria-pressed", ({modeWall:"wall",modeBoth:"both",mode3d:"3d"})[id]===m?"true":"false"); });
+  paneW.el.hidden=(m==="3d"); pane3el.hidden=(m==="wall");
+  document.getElementById("panes").classList.toggle("both", m==="both");
+  document.getElementById("v3bar").hidden=(m==="wall"); document.getElementById("zoombar").hidden=(m==="3d");
+  document.getElementById("tagW").hidden=(m!=="both");
+  if(m==="wall") V3.hide(); else V3.show();
+  requestAnimationFrame(function(){ fitWall(); render(); });
+}
+document.getElementById("modeWall").addEventListener("click",function(){ setMode("wall"); });
+document.getElementById("modeBoth").addEventListener("click",function(){ setMode("both"); });
+document.getElementById("mode3d").addEventListener("click",function(){ setMode("3d"); });
+function syncInputs(){ var p=active(); document.getElementById("wallH").value=p.wall.H; document.getElementById("ceilH").value=p.wall.ceil; }
+function onSize(){ var p=active(), h=parseFloat(document.getElementById("wallH").value), c=parseFloat(document.getElementById("ceilH").value);
+  if(!(h>=2&&h<=12)) h=p.wall.H; if(!(c>=2&&c<=15)) c=p.wall.ceil; h=r1(h); c=r1(c);
+  if(h===p.wall.H&&c===p.wall.ceil){ syncInputs(); return; }
+  pushUndo(); var k=h/p.wall.H;
+  p.items.forEach(function(it){ if(it.s!=null && it.k!=="hold") it.s=n3(it.s*k); else if(it.k==="hold"){ it.s=n3(it.s*k); if(p.snap){ var q=snapBolt(it.x,it.s); it.x=q.x; it.s=q.s; } } });
+  p.wall.H=h; p.wall.ceil=c; if(h>c) flashHint("The wall is taller than the ceiling!",2600);
+  keepAll(p); save(); syncInputs(); fitWall(); render(); }
+["wallH","ceilH"].forEach(function(id){ var el=document.getElementById(id); el.addEventListener("change",onSize); el.addEventListener("keydown",function(e){ if(e.key==="Enter"){ el.blur(); } }); });
+
+(function(){
+  var btn=document.getElementById("themeBtn");
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  function isDark(){ return document.documentElement.getAttribute("data-theme")==="dark"; }
+  function icon(){ btn.innerHTML=isDark()?SUN:MOON; }
+  var st=null; try{ st=localStorage.getItem("climbwall.theme"); }catch(e){}
+  document.documentElement.setAttribute("data-theme", st||"dark"); icon();
+  btn.addEventListener("click",function(){ var nx=isDark()?"light":"dark"; document.documentElement.setAttribute("data-theme",nx); try{ localStorage.setItem("climbwall.theme",nx); }catch(e){} icon(); render(); });
+})();
+
+/* ---- hints ---- */
+var hintEl=document.getElementById("hint"), hintT=null;
+function flashHint(m,ms){ hintEl.textContent=m; hintEl.className="hint show"; if(hintT) clearTimeout(hintT); hintT=setTimeout(function(){ hintEl.className="hint"; },ms||2000); }
+
+/* ---- keyboard ---- */
+window.addEventListener("keydown",function(e){
+  if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if(filesShown()||newShown()) return;
+  if(e.key===" "){ e.preventDefault(); if(!spaceHeld){ spaceHeld=true; document.body.classList.add("space-pan"); } return; }
+  var meta=e.ctrlKey||e.metaKey, k=e.key.toLowerCase();
+  if(meta&&k==="z"){ e.preventDefault(); if(e.shiftKey) redo(); else undo(); return; }
+  if(meta&&k==="y"){ e.preventDefault(); redo(); return; }
+  if(meta&&k==="a"){ e.preventDefault(); selection=active().items.map(function(it){ return it.id; }); selSec=null; render(); return; }
+  if(meta&&k==="c"){ e.preventDefault(); clipboard=selItems().map(function(it){ return JSON.parse(JSON.stringify(it)); }); if(clipboard.length) flashHint(clipboard.length+" copied — Ctrl/⌘ V to paste"); return; }
+  if(meta&&k==="v"){ e.preventDefault(); if(!clipboard.length) return; var p=active(); pushUndo(); selection=[]; clipboard.forEach(function(c){ var n=JSON.parse(JSON.stringify(c)); n.id=uid("i"); n.x=n3(n.x+0.4); if(n.k==="hold"&&!findRoute(p,n.r)) n.r=ensureRoute(p).id; keepOnWall(p,n); p.items.push(n); selection.push(n.id); }); save(); render(); return; }
+  if(meta&&k==="d"){ e.preventDefault(); doDuplicate(); return; }
+  if(meta) return;
+  if(e.key==="Escape"){ selection=[]; closeCards(); return; }
+  if(e.key==="Delete"||e.key==="Backspace"){ e.preventDefault(); doDelete(); return; }
+  if(k==="v") openWall("select"); else if(k==="h") openRouteKey(); else if(k==="b") openWall("vol"); else if(k==="p") openWall("paint"); else if(k==="o") openWall("rope");
+  else if(k==="r"){ var its=selItems(); if(its.length){ pushUndo(); its.forEach(function(it){ it.rot=(((it.rot||0)+(it.k==="hold"?45:15))%360); }); save(); render(); } }
+  else if(e.key.indexOf("Arrow")===0){ var its2=selItems(); if(!its2.length) return; e.preventDefault(); var p2=active(), st=e.shiftKey?0.5:(p2.snap?0.2:0.05); pushUndo();
+    its2.forEach(function(it){ if(e.key==="ArrowLeft") it.x-=st; else if(e.key==="ArrowRight") it.x+=st; else if(it.k!=="rope"){ it.s+=(e.key==="ArrowUp"?st:-st); }
+      if(it.k==="hold"&&p2.snap){ var q=snapBolt(it.x,it.s); it.x=q.x; it.s=q.s; } keepOnWall(p2,it); }); save(); render(); }
+});
+window.addEventListener("keyup",function(e){ if(e.key===" "){ spaceHeld=false; document.body.classList.remove("space-pan"); } });
+window.addEventListener("blur",function(){ spaceHeld=false; document.body.classList.remove("space-pan"); });
+
+document.getElementById("undoBtn").addEventListener("click",undo);
+document.getElementById("redoBtn").addEventListener("click",redo);
+document.getElementById("fitBtn").addEventListener("click",function(){ fitWall(); V3.reset(); });
+document.getElementById("zoomIn").addEventListener("click",function(){ var r=paneW.el.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,1.25); });
+document.getElementById("zoomOut").addEventListener("click",function(){ var r=paneW.el.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,0.8); });
+document.getElementById("cheatsBtn").addEventListener("click",function(){ document.getElementById("cheats").className="sheet show"; });
+document.getElementById("cheatsClose").addEventListener("click",function(){ document.getElementById("cheats").className="sheet"; });
+document.getElementById("cheats").addEventListener("click",function(e){ if(e.target.id==="cheats") this.className="sheet"; });
+// the page itself never zooms on an iPad (only the wall does)
+["gesturestart","gesturechange","gestureend"].forEach(function(t){ document.addEventListener(t,function(e){ e.preventDefault(); },{passive:false}); });
+document.addEventListener("dblclick",function(e){ if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); },{passive:false});
+
+/* =========================================================================
+   SAVE PICTURE — the wall laid flat with a list of routes (or the 3D view)
+   ========================================================================= */
+function stamp(){ var d=new Date(), z=function(v){ return ("0"+v).slice(-2); }; return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+" at "+z(d.getHours())+"."+z(d.getMinutes())+"."+z(d.getSeconds()); }
+function download(url,name){ var a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },500); }
+function savePicture(){
+  var p=active(), fname=(p.name||"Wall").replace(/[\\/:*?"<>|]+/g," ").trim()+" "+stamp()+".png";
+  if(state.mode==="3d"){ var u=V3.png(); if(u){ download(u,fname); flashHint("Saved a picture of the 3D view"); return; } }
+  var oldSel=selection, oldSec=selSec; selection=[]; selSec=null;
+  var w=wallSVG(p,{exp:true, ink:"#111", muted:"#666"}); selection=oldSel; selSec=oldSec;
+  var b=wallBounds(p), lx=b.x1+0.4, who=whoOf(p.who), rows=p.routes.length;
+  var lw=4.2, vbW=(lx+lw)-b.x0+0.3, top=b.y0-1.0, vbH=Math.max(b.y1-top, rows*0.62+1.6)+0.2;
+  var leg='';
+  leg+=txt(b.x0+0.1, top+0.5, p.name, 0.36, "start", "#111", 900);
+  leg+=txt(b.x0+0.1, top+0.82, mFmt(wallW(p))+" wide · "+mFmt(p.wall.H)+" tall · checked for "+who.name+" ("+r2(who.h)+" m)", 0.17, "start", "#666", 800);
+  var ly=top+1.5;
+  p.routes.forEach(function(r,i){ var an=analyse(p,r), y=ly+i*0.62;
+    leg+='<circle cx="'+n3(lx+0.15)+'" cy="'+n3(y-0.06)+'" r="0.15" fill="'+r.c+'" stroke="rgba(0,0,0,.3)" stroke-width="0.02"/>';
+    leg+=txt(lx+0.42, y, r.name+"  ·  "+r.g+" "+gradeWord(r.g).toLowerCase(), 0.19, "start", "#111", 900);
+    leg+=txt(lx+0.42, y+0.24, an.holds+" holds · "+(an.fitIdx<0?"too far even for a grown-up":(an.fitIdx===0?"fits everyone from Grade 1 up":"fits "+WHO[an.fitIdx].name+" and up")), 0.15, "start", "#666", 800); });
+  var svg='<svg xmlns="'+SVGNS+'" viewBox="'+n3(b.x0-0.3)+' '+n3(top)+' '+n3(vbW)+' '+n3(vbH)+'" width="'+Math.round(vbW*130)+'" height="'+Math.round(vbH*130)+'"><defs>'+w.defs+'</defs><rect x="'+n3(b.x0-0.3)+'" y="'+n3(top)+'" width="'+n3(vbW)+'" height="'+n3(vbH)+'" fill="#FFFFFF"/>'+w.body+leg+'</svg>';
+  var img=new Image(), url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
+  img.onload=function(){ var c=document.createElement("canvas"); c.width=img.width; c.height=img.height; var x=c.getContext("2d"); x.drawImage(img,0,0); URL.revokeObjectURL(url);
+    c.toBlob(function(bl){ var u2=URL.createObjectURL(bl); download(u2,fname); setTimeout(function(){ URL.revokeObjectURL(u2); },4000); flashHint("Saved "+fname); },"image/png"); };
+  img.onerror=function(){ URL.revokeObjectURL(url); flashHint("Sorry — the picture didn't save. Try again?"); };
+  img.src=url;
+}
+document.getElementById("saveBtn").addEventListener("click",savePicture);
+
+/* =========================================================================
+   TABS, ALL WALLS, BIN, NEW WALL
+   ========================================================================= */
+function isOpenP(p){ return p.open!==false && !inBin(p); }
+function openProjects(){ return state.projects.filter(isOpenP); }
+function isBlankP(p){ return !(p.items&&p.items.some(function(it){ return it.k!=="rope"; })); }
+function projById(id){ for(var i=0;i<state.projects.length;i++) if(state.projects[i].id===id) return state.projects[i]; return null; }
+function renderTabs(){
+  var host=document.getElementById("tabs"); host.innerHTML=""; var openP=openProjects();
+  openP.forEach(function(p){
+    var tab=document.createElement("div"); tab.className="tab"; tab.setAttribute("role","tab"); tab.setAttribute("aria-selected",p.id===state.activeId?"true":"false");
+    var nm=document.createElement("button"); nm.className="tabname"; nm.textContent=p.name; nm.title="Tap to open · tap again to rename";
+    nm.addEventListener("click",function(){ if(p.id!==state.activeId) switchProject(p.id); else startRename(tab,p); });
+    var x=document.createElement("button"); x.className="tabx"; x.textContent="✕"; x.title="Close tab (it stays in All walls)"; x.setAttribute("aria-label","Close tab");
+    x.addEventListener("click",function(ev){ ev.stopPropagation(); closeTab(p.id); });
+    tab.appendChild(nm); if(openP.length>1) tab.appendChild(x); host.appendChild(tab); });
+}
+function startRename(tab,p){ tab.innerHTML=""; var inp=document.createElement("input"); inp.className="tabedit"; inp.value=p.name; tab.appendChild(inp); inp.focus(); inp.select();
+  var done=false; function commit(){ if(done) return; done=true; var v=inp.value.trim(); if(v) p.name=v.slice(0,50); save(); renderTabs(); }
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") commit(); else if(e.key==="Escape"){ done=true; renderTabs(); } }); inp.addEventListener("blur",commit); }
+function switchProject(id){ state.activeId=id; selection=[]; selSec=null; resetSide(); var p=active(); p.open=true; save(); renderTabs(); syncInputs(); updateUndoUI(); fitWall(); V3.reset(); render(); }
+function closeTab(id){ var open=openProjects(); if(open.length<=1) return; var p=projById(id); if(!p) return; var idx=open.indexOf(p);
+  if(isBlankP(p)) state.projects=state.projects.filter(function(x){ return x!==p; }); else p.open=false;
+  if(state.activeId===id){ var rest=openProjects(); switchProject(rest[Math.min(idx,rest.length-1)].id); } else { save(); renderTabs(); } }
+function deleteProject(id){ var p=projById(id); if(!p) return; var oi=openProjects().indexOf(p), wasActive=state.activeId===id;
+  if(isBlankP(p)) state.projects=state.projects.filter(function(x){ return x!==p; }); else { p.binnedAt=Date.now(); p.open=false; }
+  if(!openProjects().length){ var np=basementProject(); state.projects.push(np); wasActive=true; oi=0; }
+  if(wasActive){ var rest=openProjects(); switchProject(rest[Math.max(0,Math.min(oi,rest.length-1))].id); } else { save(); renderTabs(); }
+  renderFiles(); }
+function restoreFromBin(id){ var p=projById(id); if(!p) return; delete p.binnedAt; save(); renderFiles(); }
+function deleteForGood(id){ var p=projById(id); if(!p) return; if(!confirm('Delete "'+p.name+'" for good? This can\'t be undone.')) return; state.projects=state.projects.filter(function(x){ return x!==p; }); save(); renderFiles(); }
+function wallThumb(p){ var oldSel=selection, oldSec=selSec; selection=[]; selSec=null; var w=wallSVG(p,{exp:true,thumb:true,ink:"#111",muted:"#888"}); selection=oldSel; selSec=oldSec;
+  var W=wallW(p), ML=maxLen(p), pad=0.25; return '<svg xmlns="'+SVGNS+'" viewBox="'+n3(-pad)+' '+n3(-ML-pad)+' '+n3(W+2*pad)+' '+n3(ML+pad*2)+'" preserveAspectRatio="xMidYMid meet"><defs>'+w.defs.replace(/id="/g,'id="t'+p.id).replace(/url\(#/g,"url(#t"+p.id)+'</defs>'+w.body.replace(/url\(#/g,"url(#t"+p.id)+'</svg>'; }
+var filesEl=document.getElementById("files"), filesList=document.getElementById("filesList");
+function filesShown(){ return filesEl.classList.contains("show"); }
+var TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>';
+function renderFiles(){ if(!filesShown()) return; filesList.innerHTML="";
+  liveProjects().forEach(function(p){
+    var card=document.createElement("div"); card.className="fcard"+(p.id===state.activeId?" active":"");
+    var th=document.createElement("button"); th.className="fthumb"; th.title='Open "'+p.name+'"'; th.innerHTML=wallThumb(p); th.addEventListener("click",function(){ openFromFiles(p.id); });
+    var meta=document.createElement("div"); meta.className="fmeta"; var nm=document.createElement("div"); nm.className="fname";
+    var b=document.createElement("b"); b.textContent=p.name; var sm=document.createElement("small"); var nr=p.routes.length;
+    sm.textContent=mFmt(wallW(p))+" × "+mFmt(p.wall.H)+" · "+nr+(nr===1?" route":" routes")+(p.id===state.activeId?" · showing now":(isOpenP(p)?" · in a tab":""));
+    nm.appendChild(b); nm.appendChild(sm);
+    var del=document.createElement("button"); del.className="fdel"; del.innerHTML=TRASH; del.title='Delete "'+p.name+'" (it waits in the Bin for 15 days)'; del.addEventListener("click",function(){ deleteProject(p.id); });
+    meta.appendChild(nm); meta.appendChild(del); card.appendChild(th); card.appendChild(meta); filesList.appendChild(card); });
+  var binned=state.projects.filter(inBin).sort(function(a,b){ return b.binnedAt-a.binnedAt; }), binBox=document.getElementById("binBox"), binList=document.getElementById("binList");
+  binBox.hidden=!binned.length; binList.innerHTML="";
+  binned.forEach(function(p){ var card=document.createElement("div"); card.className="fcard binned"; var th=document.createElement("div"); th.className="fthumb"; th.innerHTML=wallThumb(p);
+    var meta=document.createElement("div"); meta.className="fmeta"; var nm=document.createElement("div"); nm.className="fname"; var b=document.createElement("b"); b.textContent=p.name;
+    var d=binDaysLeft(p), sm=document.createElement("small"); sm.textContent=d<=1?"Last day in the Bin":("Gone for good in "+d+" days"); nm.appendChild(b); nm.appendChild(sm); meta.appendChild(nm);
+    var acts=document.createElement("div"); acts.className="fbin-acts"; var r=document.createElement("button"); r.className="restore"; r.textContent="Restore"; r.addEventListener("click",function(){ restoreFromBin(p.id); });
+    var gn=document.createElement("button"); gn.textContent="Delete now"; gn.addEventListener("click",function(){ deleteForGood(p.id); });
+    acts.appendChild(r); acts.appendChild(gn); card.appendChild(th); card.appendChild(meta); card.appendChild(acts); binList.appendChild(card); });
+}
+function openFiles(){ if(emptyOldBin()) save(); filesEl.classList.add("show"); filesEl.setAttribute("aria-hidden","false"); renderFiles(); }
+function closeFiles(){ filesEl.classList.remove("show"); filesEl.setAttribute("aria-hidden","true"); }
+function openFromFiles(id){ var p=projById(id); if(!p) return; p.open=true; closeFiles(); if(id===state.activeId){ save(); renderTabs(); } else switchProject(id); }
+document.getElementById("filesBtn").addEventListener("click",openFiles);
+document.getElementById("filesClose").addEventListener("click",closeFiles);
+document.getElementById("filesNew").addEventListener("click",function(){ closeFiles(); openNew(); });
+filesEl.addEventListener("click",function(e){ if(e.target===filesEl) closeFiles(); });
+
+var newEl=document.getElementById("newWall");
+function newShown(){ return newEl.classList.contains("show"); }
+var PRESETS=[
+  {id:"sample", name:"Sample wall", desc:"A finished wall with two routes, to see what you can make.", make:sampleProject},
+  {id:"basement", name:"Basement wall", desc:"The real wall on the stair core in the Next Mulund basement: 7.5 m wide, 5 m tall, beams at 5.2 m. Five panels and five ropes, ready for your routes.", make:basementProject},
+  {id:"boulder", name:"Low wall", desc:"A bouldering wall, 3 m tall: no ropes, you climb low over thick mats. Good for people who don't love heights.", make:boulderProject},
+  {id:"blank", name:"Blank wall", desc:"Four straight panels, 6 m × 4 m. Shape it any way you like.", make:blankProject}
+];
+function uniqueName(base){ var names={}; liveProjects().forEach(function(p){ names[p.name]=1; }); if(!names[base]) return base; for(var n=2;;n++) if(!names[base+" "+n]) return base+" "+n; }
+function openNew(){ var list=document.getElementById("presetList"); list.innerHTML="";
+  PRESETS.forEach(function(pr){ var p=pr.make(pr.name); var card=document.createElement("div"); card.className="fcard";
+    var th=document.createElement("button"); th.className="fthumb"; th.innerHTML=wallThumb(p); th.title="Start a "+pr.name;
+    th.addEventListener("click",function(){ var np=pr.make(uniqueName(pr.name)); np.open=true; state.projects.push(np); closeNew(); switchProject(np.id); });
+    var meta=document.createElement("div"); meta.className="fmeta"; meta.innerHTML='<div class="fname"><b>'+esc(pr.name)+'</b><small>'+mFmt(wallW(p))+' × '+mFmt(p.wall.H)+'</small></div>';
+    var ds=document.createElement("p"); ds.className="fdesc"; ds.textContent=pr.desc;
+    card.appendChild(th); card.appendChild(meta); card.appendChild(ds); list.appendChild(card); });
+  newEl.classList.add("show"); newEl.setAttribute("aria-hidden","false"); }
+function closeNew(){ newEl.classList.remove("show"); newEl.setAttribute("aria-hidden","true"); }
+document.getElementById("newTab").addEventListener("click",openNew);
+document.getElementById("newWallClose").addEventListener("click",closeNew);
+newEl.addEventListener("click",function(e){ if(e.target===newEl) closeNew(); });
+document.addEventListener("keydown",function(e){ if(e.key!=="Escape") return; if(newShown()){ closeNew(); e.stopImmediatePropagation(); } else if(filesShown()){ closeFiles(); e.stopImmediatePropagation(); } else if(document.getElementById("cheats").classList.contains("show")){ document.getElementById("cheats").className="sheet"; e.stopImmediatePropagation(); } },true);
+
+/* =========================================================================
+   BOOT
+   ========================================================================= */
+function boot(){
+  NextAccount.register({
+    app:"climbing-wall", label:"Climbing Wall Designer", key:KEY, noun:["wall","walls"],
+    mount:document.getElementById("naMount"),
+    flush:function(){ save(); },
+    reload:function(){ closeFiles(); selection=[]; selSec=null; resetSide(); histories={}; state.projects=[]; state.activeId=null; state.seq=0; load(); renderTabs(); syncInputs(); fitWall(); V3.reset(); render(); updateUndoUI(); },
+    isBlank:function(p){ return !(p.items&&p.items.some(function(it){ return it.k!=="rope"; })); },
+    thumb:function(p){ if(!p.wall) return null; var d=document.createElement("div"); d.innerHTML=wallThumb(p); return d.firstChild; },
+    showAll:function(){ openFiles(); }
+  });
+  load(); renderTabs(); syncInputs(); updateUndoUI(); setTool("select"); renderSide();
+  setMode("wall");
+  // when the side rail grows or shrinks (phones), keep the wall where it was
+  if(window.ResizeObserver){ new ResizeObserver(function(){ var r=paneW.el.getBoundingClientRect(); if(r.width<20||r.height<20) return;
+    if(paneW.lw&&paneW.lh){ paneW.view.x+=(r.width-paneW.lw)/2; paneW.view.y+=(r.height-paneW.lh)/2; applyView(); } paneW.lw=r.width; paneW.lh=r.height; }).observe(paneW.el); }
+  var rt=null; window.addEventListener("resize",function(){ if(rt) clearTimeout(rt); rt=setTimeout(function(){ fitWall(); },120); });
+}
+boot();
+</script>
+</body>
+</html>
